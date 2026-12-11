@@ -6,7 +6,9 @@ The design system for the t-minus website. Read this before changing a page, and
 
 **The page behaves like a launch status poll.** Before a launch, every system answers Go or Hold, and one Hold stops the clock. t-minus does the same for an app, so the site borrows the language and objects of a launch pad: a countdown clock, a status board, a poll, a hold, the black and white roll markings painted on rockets.
 
-Spend boldness in one place: the status board under the home page title. Everything else is quiet, left aligned and disciplined.
+Spend boldness in one place. On the home page that is the before-and-after example cards, dark board panels with the roll pattern on top. On the docs page it is the status board. Everything else is quiet, left aligned and disciplined.
+
+**The home page answers three questions and stops** (2026-12-11, after a friend said the old one held too much): what is this, what does it do for me, how do I start. It has, in order: the title and one-paragraph answer with three facts (for, you get, costs), what it looks for (six areas), three real before-and-after examples, how it works in three steps with the report image, two benchmark numbers with their caveat, install, four questions, credits. Everything else (modes, the status board, the sample report sheet, the full FAQ, every benchmark table) lives in the docs and is linked from the home page. Before adding a section to the home page, ask whether a newcomer needs it to decide to install; if not, it goes in the docs.
 
 ## 2. The mark
 
@@ -93,13 +95,13 @@ Rules:
 - Everything is **left aligned**. Nothing is centered except inside buttons.
 - Grids collapse to one column under 760 or 900 px. Every grid track is `minmax(0, 1fr)` so nothing widens a 360 px screen.
 - Radius: 4 px for controls and sheets, 6 px for the board and picker, 999 px only for chips. Not the same radius on everything.
-- Shadows: only the board and the report sheet, one soft shadow each, to lift the two "objects" off the pad.
+- Shadows: only the board, the report sheet and the example images, one soft shadow each, to lift the "objects" off the pad.
 
 ## 6. Components
 
 **Buttons.** Primary: solid ink with background-colored text. Secondary (ghost): ink outline. On devices that hover, the primary inverts to paper with an ink outline and the ghost fills with ink. Touch screens get no hover color, so a tap never leaves a button stuck in its hover look. Pressed moves the button down 1 px. 48 px tall.
 
-**Status board** (home page). Dark panel with the roll pattern along the top edge. Left: the clock, `T-10:00` in condensed figures with an orange T, a label for the built-in hold, and the verdict. Right: the poll table, one row per system with Found, Fixed and a status. Statuses: Go (green dot), Owner (grey dot, left for the owner on purpose), Hold (orange dot). Numbers come only from a real benchmark write-up.
+**Status board** (docs page, Benchmarks). Dark panel with the roll pattern along the top edge. Left: the clock, `T-10:00` in condensed figures with an orange T, a label for the built-in hold, and the verdict. Right: the poll table, one row per system with Found, Fixed and a status. Statuses: Go (green dot), Owner (grey dot, left for the owner on purpose), Hold (orange dot). Numbers come only from a real benchmark write-up.
 
 **Command line.** Paper box with the command in a `pre` and a Copy button on the right. The button is hidden without JavaScript, and falls back to "Select it" where the clipboard is blocked.
 
@@ -108,6 +110,10 @@ Rules:
 **Mode table.** Grouped by when you'd use it (before launch, before each deploy, look don't touch, after a review). Command, the question it answers, what it covers. Under 600 px each row stacks. The mode picker highlights a row with an orange left edge and a light orange tint.
 
 **Report sheet.** A paper sheet with the file name in monospace, a summary table, a rotated No-Go stamp in `--orange-ink`, and a source line under it.
+
+**Example image** (home page). A WebP picture drawn from real benchmark data: the request and response lines are copied word for word from a scoring transcript, the report image is a shortened real report. Each has a wide version and a narrow stacked version for screens under 700 px (a `picture` with a `source`), `width` and `height` set so nothing jumps, a caption that says the result in one line, and alt text that says everything the image says. Indonesian pages use Indonesian versions of the cards; the report image stays English because the report is. Never draw an example from numbers that no run produced.
+
+**Language switch.** A bordered link in the header, outside the phone menu so it's always one tap away: "Bahasa Indonesia" on English pages ("Indonesia" under 480 px), "English" on Indonesian pages. It links to the same page in the other language, with `hreflang` and `lang` on the link. Every page pair also has `rel="alternate"` hreflang links (en, id, x-default) and its own canonical address.
 
 **Code pair** (field guide and docs). Two panels: "Before" with an orange dot and orange highlight marks on the broken lines, "After" with a green dot and green marks. The After panel has a Copy button.
 
@@ -119,7 +125,7 @@ Rules:
 
 ## 7. Motion
 
-One orchestrated moment: on the home page, the poll. Rows light up one by one, each status appears as its row is polled, then the verdict appears. It's pure CSS with `animation-delay`, so it needs no script, and the final state is the default. Under `prefers-reduced-motion: reduce` there is no animation at all. A "Replay the poll" button appears only when motion is allowed.
+One orchestrated moment: the poll on the docs page's status board. Rows light up one by one, each status appears as its row is polled, then the verdict appears. It's pure CSS with `animation-delay`, so it needs no script, and the final state is the default. Under `prefers-reduced-motion: reduce` there is no animation at all. A "Replay the poll" button appears only when motion is allowed.
 
 No scroll reveals, no hover fades on cards, no parallax.
 
@@ -130,6 +136,7 @@ No scroll reveals, no hover fades on cards, no parallax.
 - Say the limits in the same place as the claim: self-tests, one run, one model.
 - Unreleased work is always labelled with its version and "in development" or "built, not released". Released work can carry "new in X.Y" while it is the newest release.
 - No personal details: the only identity is the GitHub name VikDevarStudio.
+- Indonesian pages use "kamu", short sentences and everyday words. Keep established English tech words (branch, commit, request, deploy, plugin) and every command, file name, mode name and status word (Go, No-Go, Fixed, Open) exactly as in English, because that's what the tool prints.
 
 ## 9. Accessibility (WCAG 2.2 AA)
 
@@ -144,7 +151,14 @@ No scroll reveals, no hover fades on cards, no parallax.
 - Static files only: HTML, one CSS file, one small JS file, one font. No framework, no CDN, no trackers, no cookies.
 - Content Security Policy in a meta tag: `default-src 'self'`, `script-src 'self'`, `style-src 'self'`, no inline script or style attributes (the JSON-LD block is data, not script), `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`.
 - `referrer` set to `strict-origin-when-cross-origin`.
-- Everything works without JavaScript: copy buttons and the mode picker are the only things that need it, and they're hidden until it runs.
+- Everything works without JavaScript: copy buttons and the poll replay are the only things that need it, and they're hidden until it runs. The script reads the page's `lang` to pick English or Indonesian words.
+
+## 12. Two languages
+
+- English pages are at the root (`index.html`, `docs.html`, `guide.html`); Indonesian pages are the same file names under `id/`. Section ids are the same in both, so `docs.html#benchmarks` works in either.
+- The header, footer and hreflang links are shared. Change them in one place and apply them to all seven pages the same way, so the two languages never drift.
+- The 404 page is English with one Indonesian line and a link to the Indonesian home page, since GitHub Pages serves one 404 page.
+- When an English page changes, change its Indonesian page in the same commit.
 
 ## 11. Do and don't
 

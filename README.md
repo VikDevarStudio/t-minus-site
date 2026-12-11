@@ -1,20 +1,21 @@
 # t-minus website
 
-The website for [t-minus](https://github.com/VikDevarStudio/t-minus): a home page, a full documentation page and a field guide with twelve before-and-after lessons. Plain HTML, one CSS file, one small JavaScript file and a self-hosted font. No build step, no framework, no trackers, and every page works without JavaScript.
+The website for [t-minus](https://github.com/VikDevarStudio/t-minus), in English and Indonesian: a short home page, a full documentation page and a field guide with twelve before-and-after lessons. Plain HTML, one CSS file, one small JavaScript file and a self-hosted font. No build step, no framework, no trackers, and every page works without JavaScript.
 
 ## What's in the folder
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page: what t-minus is, how a run works, the modes, a sample report, benchmarks, install, limits, FAQ, credits |
-| `docs.html` | Documentation for 3.2.0: install, all twenty-nine modes and their arguments, what each checklist covers, stack packs, reading the report, proof statuses and the verdict, the fix/verify workflow, live checks, red-team, CI, safety rules, what's new in 2.1, 3.0 and 3.2, contributing, limits |
+| `index.html` | Home page: what t-minus is, who it's for, what it looks for, three real before-and-after examples, three steps, two benchmark numbers, install, four questions, credits |
+| `docs.html` | Documentation for 3.2.0: install, all twenty-nine modes and their arguments, what each checklist covers, stack packs, reading the report with a sample, proof statuses and the verdict, the fix/verify workflow, live checks, red-team, CI, safety rules, what's new in 2.1, 3.0 and 3.2, benchmarks with the area-by-area status board, questions, contributing, limits |
 | `guide.html` | Field guide: twelve launch problems, each with broken code, fixed code and how t-minus proves the fix |
+| `id/` | The same three pages in Indonesian (`id/index.html`, `id/docs.html`, `id/guide.html`) |
 | `404.html` | Page-not-found page. GitHub Pages uses it automatically |
 | `DESIGN.md` | The design system: the mark, colors with measured contrast, type, layout, components, motion, accessibility and security rules |
 | `assets/site.css` | All styles, light and dark |
-| `assets/site.js` | Copy buttons, the mode picker and the poll replay. Optional: the site works without it |
+| `assets/site.js` | Copy buttons, the poll replay and the phone menu, in English or Indonesian. Optional: the site works without it |
 | `assets/fonts/` | Archivo variable font and its license (SIL Open Font License 1.1) |
-| `assets/img/` | Favicon, touch icon and the link-preview image |
+| `assets/img/` | Favicon, touch icon, the link-preview image, and `examples/` with the before-and-after images (WebP, from the 2.1.0 benchmark transcripts) |
 | `robots.txt`, `sitemap.xml` | For search engines |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 | `.gitattributes` | Keeps line endings and binary files right on Windows |

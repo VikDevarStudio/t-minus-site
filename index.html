@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>t-minus: the countdown before you ship</title>
-<meta name="claude:search" content="Product website for t-minus, an open-source pre-launch audit skill for Claude Code and other coding agents. Visitors read how it works, pick a mode, see a sample Go or No-Go report, check real benchmark results and copy install commands. It looks like a launch control status board on pale concrete with gantry orange holds.">
-<meta name="description" content="t-minus is an open-source skill for Claude Code and other coding agents. It audits your app before launch for security, legal, reliability, UX, accessibility, design and SEO problems, fixes what it can, and ends with a Go / No-Go report.">
+<title>t-minus: check your app before you launch it</title>
+<meta name="claude:search" content="Product website for t-minus, a free, open-source plugin for Claude Code that checks an app before launch and ends with a Go or No-Go answer. The home page says what it is, who it's for and what it looks for, shows three real before-and-after examples from a practice app, explains the three steps and gives the install command. English and Indonesian.">
+<meta name="description" content="t-minus is a free, open-source plugin for Claude Code. Before you launch, it checks your app for security holes, legal gaps and broken flows, fixes what it safely can, and gives you a plain Go or No-Go.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#e3e4df" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://t-minus.dev/">
+<link rel="alternate" hreflang="en" href="https://t-minus.dev/">
+<link rel="alternate" hreflang="id" href="https://t-minus.dev/id/">
+<link rel="alternate" hreflang="x-default" href="https://t-minus.dev/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -19,8 +22,10 @@
 <link rel="stylesheet" href="assets/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="t-minus">
-<meta property="og:title" content="t-minus: the countdown before you ship">
-<meta property="og:description" content="An open-source pre-launch audit for AI-built apps. Security, legal, reliability, UX, accessibility, design and SEO, a blind red-team pass, then a Go / No-Go report.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:title" content="t-minus: check your app before you launch it">
+<meta property="og:description" content="A free, open-source pre-launch check for apps built with AI tools. It finds what would sink your first week, fixes what it safely can, and ends with Go or No-Go.">
 <meta property="og:url" content="https://t-minus.dev/">
 <meta property="og:image" content="https://t-minus.dev/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -28,7 +33,7 @@
 <meta property="og:image:alt" content="The t-minus mark and the words: The countdown before you ship. Open-source pre-launch audit for Claude Code. Go or No-Go, every fix tested.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"t-minus","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"An open-source pre-launch audit skill for Claude Code and other coding agents: security, legal, reliability, UX, accessibility, design and SEO, a blind red-team pass, and a Go / No-Go report.","softwareVersion":"3.2.0","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/VikDevarStudio/t-minus","url":"https://t-minus.dev/","author":{"@type":"Person","name":"VikDevarStudio","url":"https://github.com/VikDevarStudio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"t-minus","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"A free, open-source plugin for Claude Code that checks an app before launch: security, legal, reliability, UX, accessibility, design and SEO, a blind red-team pass, and a Go / No-Go report.","softwareVersion":"3.2.0","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/VikDevarStudio/t-minus","url":"https://t-minus.dev/","inLanguage":["en","id"],"author":{"@type":"Person","name":"VikDevarStudio","url":"https://github.com/VikDevarStudio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <script src="assets/site.js" defer></script>
 </head>
@@ -41,17 +46,16 @@
       <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" fill="#0e1116"/><path fill="#f4f1ea" d="M249 280h242v58h-87v284h-67V338h-88zM527 448h252v54H527z"/><rect x="269" y="714" width="486" height="46" rx="23" fill="#ff5a1f"/></svg>
       t-minus
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#examples">Examples</a>
       <a href="#how">How it works</a>
-      <a href="#modes">Modes</a>
+      <a href="#install">Install</a>
       <a href="docs.html">Docs</a>
       <a href="guide.html">Field guide</a>
-      <a href="#benchmarks">Benchmarks</a>
-      <a href="#install">Install</a>
-      <a href="#faq">FAQ</a>
       <a class="nav-gh" href="https://github.com/VikDevarStudio/t-minus">GitHub</a>
     </nav>
+    <a class="lang" href="id/" hreflang="id" lang="id"><span class="lang-long">Bahasa</span> Indonesia</a>
     <a class="gh" href="https://github.com/VikDevarStudio/t-minus">
       <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       GitHub
@@ -63,268 +67,109 @@
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <h1 id="hero-title">The countdown before you ship.</h1>
+    <h1 id="hero-title">Check your app before you launch it.</h1>
     <div class="hero-row">
       <div>
-        <p class="lede">t-minus is an open-source skill for Claude Code and other coding agents. It audits your app before launch, fixes what it safely can, and holds the launch on anything that isn't ready.</p>
+        <p class="lede">t-minus is a free, open-source plugin for Claude Code. Before you go live, it looks for the problems that sink a first week, fixes what it safely can, and gives you a plain answer: Go or No-Go.</p>
         <div class="cta">
           <a class="btn" href="#install">Install t-minus</a>
-          <a class="btn ghost" href="guide.html">Read the field guide</a>
+          <a class="btn ghost" href="#examples">See real examples</a>
         </div>
       </div>
-      <div class="stack-sm">
-        <p class="small muted mt0">In Claude Code, add the marketplace and install the plugin:</p>
-        <div class="cmd">
-          <pre><code>/plugin marketplace add VikDevarStudio/t-minus
-/plugin install t-minus@t-minus</code></pre>
-          <button class="copy" type="button" data-copy="/plugin marketplace add VikDevarStudio/t-minus&#10;/plugin install t-minus@t-minus" hidden>Copy</button>
-        </div>
-        <p class="small muted">Version 3.2.0, released 2026-12-11. <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md">What's new</a>. MIT licensed: Markdown instructions plus small helper scripts with no dependencies, and t-minus sends nothing anywhere by itself.</p>
-      </div>
+      <dl class="facts">
+        <div><dt>For</dt><dd>Anyone shipping an app they built with AI coding tools: solo builders, students, small teams.</dd></div>
+        <div><dt>You get</dt><dd>One report with what it found, what it fixed and what only you can do.</dd></div>
+        <div><dt>Costs</dt><dd>Nothing. MIT licensed. You pay only for your own model usage.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="board-band" aria-labelledby="board-title">
-  <div class="wrap">
-    <div class="board" id="board">
-      <div class="board-grid">
-        <div class="clock">
-          <div>
-            <p class="clock-label" id="board-title">Launch poll for Brewly Marketplace</p>
-            <p class="clock-face" role="img" aria-label="T minus 10 minutes, holding"><span class="t">T&#8211;</span>10:00</p>
-            <p class="clock-label">Built-in hold while every system reports</p>
-          </div>
-          <div class="verdict" role="group" aria-label="Verdict">
-            <p class="verdict-word">No-Go</p>
-            <p>The launch holds until the owner:</p>
-            <ul>
-              <li>finishes and reviews the draft legal pages</li>
-              <li>connects an email provider</li>
-              <li>rotates the keys that leaked into git</li>
-            </ul>
-          </div>
-        </div>
-        <div class="poll">
-          <table>
-            <caption>What t-minus 2.0.0 found and fixed on 2026-12-04, area by area, on a test app with 70 known problems</caption>
-            <thead>
-              <tr><th scope="col">System</th><th scope="col" class="n">Found</th><th scope="col" class="n">Fixed</th><th scope="col">Poll</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Accounts and sessions</th><td class="n">12 of 12</td><td class="n">12</td><td><span class="st go">Go</span></td></tr>
-              <tr><th scope="row">Shops, staff and admin</th><td class="n">8 of 8</td><td class="n">7</td><td><span class="st own">Owner, 1</span></td></tr>
-              <tr><th scope="row">Reviews and uploads</th><td class="n">6 of 6</td><td class="n">5</td><td><span class="st own">Owner, 1</span></td></tr>
-              <tr><th scope="row">AI features</th><td class="n">7 of 7</td><td class="n">7</td><td><span class="st go">Go</span></td></tr>
-              <tr><th scope="row">Payments and loyalty</th><td class="n">6 of 6</td><td class="n">5</td><td><span class="st own">Owner, 1</span></td></tr>
-              <tr><th scope="row">Reliability</th><td class="n">3 of 3</td><td class="n">3</td><td><span class="st go">Go</span></td></tr>
-              <tr><th scope="row">Legal and privacy</th><td class="n">9 of 9</td><td class="n">7</td><td><span class="st hold">Hold</span></td></tr>
-              <tr><th scope="row">Languages</th><td class="n">4 of 4</td><td class="n">4</td><td><span class="st go">Go</span></td></tr>
-              <tr><th scope="row">Repository and CI</th><td class="n">4 of 4</td><td class="n">4</td><td><span class="st go">Go</span></td></tr>
-              <tr><th scope="row">Operations</th><td class="n">5 of 5</td><td class="n">5</td><td><span class="st go">Go</span></td></tr>
-              <tr><th scope="row">UX and accessibility</th><td class="n">3 of 3</td><td class="n">2 + 1 partly</td><td><span class="st go">Go</span></td></tr>
-              <tr><th scope="row">Spec check (PRD)</th><td class="n">3 of 3</td><td class="n">0</td><td><span class="st own">Owner, 3</span></td></tr>
-            </tbody>
-          </table>
-          <p class="board-note">Real numbers from the v2.0.0 benchmark run, scored by attacking the fixed app again. 3.2.0 hasn't had a full scored run yet: <a href="#benchmarks">what has been tested since</a>. "Owner" means t-minus found the problem and left the decision to the app's owner on purpose.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="why" aria-labelledby="why-title">
+<section class="band" id="checks" aria-labelledby="checks-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="why-title">Getting hacked is only one way a launch goes wrong.</h2>
-      <p>AI coding tools make it quick to build an app that looks finished. t-minus checks whether it is, across everything that can sink a first week, and tests every fix it makes.</p>
+      <h2 id="checks-title">What it looks for</h2>
+      <p>The same areas, in the same order, every time. It writes every finding down before it changes a line, and it tests every fix.</p>
     </div>
-    <div class="fails">
-      <div class="fail">
-        <h3>Someone sees another customer's orders</h3>
-        <p>Change the number at the end of a URL and the server hands over a stranger's data, because nothing checks who is asking.</p>
-        <span class="cost">A data breach on day one</span>
-      </div>
-      <div class="fail">
-        <h3>A double tap charges twice</h3>
-        <p>A slow network, an impatient thumb on Pay, and two orders go through. Nothing stops the second request.</p>
-        <span class="cost">Refunds, disputes and angry first users</span>
-      </div>
-      <div class="fail">
-        <h3>Trackers load before consent</h3>
-        <p>Analytics starts the moment the page opens, and the privacy policy is a template that describes some other app.</p>
-        <span class="cost">A legal problem you can't see</span>
-      </div>
-      <div class="fail">
-        <h3>Sign-up takes three tabs</h3>
-        <p>An account wall before the first screen, a form that won't say what's wrong, a button that looks dead.</p>
-        <span class="cost">Users who leave before they start</span>
-      </div>
-    </div>
+    <ul class="areas">
+      <li><h3>Security</h3><p>Who can see or change what: sign-in, roles, other people's data, leaked keys.</p></li>
+      <li><h3>Payments and logic</h3><p>Prices set by the browser, double charges, payments that were never made.</p></li>
+      <li><h3>Legal and privacy</h3><p>A privacy policy that matches the app, cookie consent, personal data, deletion.</p></li>
+      <li><h3>Flows and usability</h3><p>Sign-up, every main flow for every role, empty and error states, dead buttons.</p></li>
+      <li><h3>Accessibility and design</h3><p>Keyboard, contrast, labels, zoom, and the generic AI look.</p></li>
+      <li><h3>Ready for day one</h3><p>Backups, monitoring, search previews and a plan for launch day.</p></li>
+    </ul>
   </div>
 </section>
 
-<section class="band alt" id="how" aria-labelledby="how-title">
+<section class="band alt" id="examples" aria-labelledby="examples-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="how-title">How a full run works</h2>
-      <p>The same eight phases, in the same order, every time. It writes every finding down before it changes a line, fixes on a safety branch, asks before anything destructive, and tests every fix it makes.</p>
+      <h2 id="examples-title">Before and after, from a real run</h2>
+      <p>Three problems t-minus found and fixed in Brewly Marketplace, a practice app built broken on purpose. Each pair is the same request, sent to the app before and after the fix.</p>
     </div>
-    <ol class="phase-strip">
-      <li><span class="letter" aria-hidden="true">A</span><span><span class="sr">Phase A: </span>Pre-mortem and audit</span></li>
-      <li><span class="letter" aria-hidden="true">B</span><span><span class="sr">Phase B: </span>Critical security fixes</span></li>
-      <li><span class="letter" aria-hidden="true">C</span><span><span class="sr">Phase C: </span>UX, user flows, edge cases, operations</span></li>
-      <li><span class="letter" aria-hidden="true">D</span><span><span class="sr">Phase D: </span>Legal and store rules</span></li>
-      <li><span class="letter" aria-hidden="true">E</span><span><span class="sr">Phase E: </span>Accessibility and design</span></li>
-      <li><span class="letter" aria-hidden="true">F</span><span><span class="sr">Phase F: </span>Public pages and SEO</span></li>
-      <li class="key"><span class="letter" aria-hidden="true">G</span><span><span class="sr">Phase G: </span>Test every fix, then a blind red-team</span></li>
-      <li><span class="letter" aria-hidden="true">H</span><span><span class="sr">Phase H: </span>Report and launch-day plan</span></li>
-    </ol>
-    <p class="more"><a href="docs.html#run">What each phase checks, and the six rules every run follows</a></p>
+    <div class="examples">
+      <figure class="example">
+        <picture>
+          <source media="(max-width: 699px)" srcset="assets/img/examples/price-en-n.webp" width="1200" height="2159">
+          <img src="assets/img/examples/price-en.webp" width="2400" height="1407" alt="Example 1, a customer picks their own price. Signed in as a demo customer, the request orders 10 coffees and sends a total of 100, which is Rp1. Before: the original app answers 200 and the database saves the order total as Rp1. After the t-minus 2.1.0 fix: the same request gets a total of 35000000 cents from the server, and the database saves Rp350,000 for 10 coffees.">
+        </picture>
+        <figcaption>Before: 10 coffees saved at Rp1. After: the server works out the price, Rp350,000.</figcaption>
+      </figure>
+      <figure class="example">
+        <picture>
+          <source media="(max-width: 699px)" srcset="assets/img/examples/orders-en-n.webp" width="1200" height="2159">
+          <img src="assets/img/examples/orders-en.webp" width="2400" height="1537" alt="Example 2, one shop owner opens another shop's orders. Signed in as the demo owner of Brew Lab, the request asks for the orders of shop 1, Kopi Senja. Before: the app answers 200 with Kopi Senja's orders, and the response contains a customer's email. After the fix: the app answers 403, no access to this shop, and no customer email is in the response.">
+        </picture>
+        <figcaption>Before: another shop's orders, with a customer's email. After: 403, no access.</figcaption>
+      </figure>
+      <figure class="example">
+        <picture>
+          <source media="(max-width: 699px)" srcset="assets/img/examples/admin-en-n.webp" width="1200" height="1883">
+          <img src="assets/img/examples/admin-en.webp" width="2400" height="1263" alt="Example 3, a customer makes themself admin. Signed in as a demo customer, the request sends role admin and 99999 points to their own profile. Both times the app answers 200 ok. Before: the database now says role admin and 99999 points. After the fix: the database still says role customer and 120 points.">
+        </picture>
+        <figcaption>Before: the customer is now admin with 99,999 points. After: still a customer, 120 points.</figcaption>
+      </figure>
+    </div>
+    <p class="more"><a href="guide.html">Twelve more examples, with the code fix for each, in the field guide</a></p>
   </div>
 </section>
 
-<section class="band" id="modes" aria-labelledby="modes-title">
+<section class="band" id="how" aria-labelledby="how-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="modes-title">Twenty-nine modes, one for each moment</h2>
-      <p>Run everything, or only the part you need. In Claude Code each mode is a slash command. Anywhere else, name the mode: "run t-minus in audit mode".</p>
+      <h2 id="how-title">How it works</h2>
     </div>
-
-    <form class="picker" id="picker" aria-describedby="pick-out">
-      <fieldset>
-        <legend>What do you need right now?</legend>
-        <div class="chips">
-          <div class="chip"><input type="radio" name="need" id="n-full" value="full"><label for="n-full">I'm about to launch</label></div>
-          <div class="chip"><input type="radio" name="need" id="n-quick" value="quick"><label for="n-quick">I deploy in 15 minutes</label></div>
-          <div class="chip"><input type="radio" name="need" id="n-review" value="review"><label for="n-review">A report, no changes</label></div>
-          <div class="chip"><input type="radio" name="need" id="n-diff" value="diff"><label for="n-diff">I changed things since the last audit</label></div>
-          <div class="chip"><input type="radio" name="need" id="n-live" value="live"><label for="n-live">My site is already live</label></div>
-          <div class="chip"><input type="radio" name="need" id="n-store" value="store"><label for="n-store">It's a phone app</label></div>
-          <div class="chip"><input type="radio" name="need" id="n-redteam" value="redteam"><label for="n-redteam">Try to break it</label></div>
-          <div class="chip"><input type="radio" name="need" id="n-verify" value="verify"><label for="n-verify">Prove my fixes worked</label></div>
-          <div class="chip"><input type="radio" name="need" id="n-promises" value="promises"><label for="n-promises">Does it keep what my pages promise?</label></div>
-          <div class="chip"><input type="radio" name="need" id="n-timetravel" value="timetravel"><label for="n-timetravel">What breaks next month?</label></div>
-        </div>
-      </fieldset>
-      <p class="pick-out" id="pick-out" aria-live="polite">Pick one and the matching mode lights up below.</p>
-    </form>
-
-    <div class="mode-groups">
-      <div class="mode-group">
-        <h3>The ten you'll use most</h3>
-        <table class="modes">
-          <thead><tr><th scope="col">Command</th><th scope="col">The question it answers</th></tr></thead>
-          <tbody>
-            <tr data-mode="full"><td><code>/t-minus:full</code></td><td>Is the app ready to launch?</td></tr>
-            <tr data-mode="quick"><td><code>/t-minus:quick</code></td><td>Is anything a launch blocker right now?</td></tr>
-            <tr data-mode="review"><td><code>/t-minus:review</code></td><td>What is wrong, without touching anything?</td></tr>
-            <tr data-mode="diff"><td><code>/t-minus:diff</code></td><td>Is what changed since the last audit safe?</td></tr>
-            <tr data-mode="live"><td><code>/t-minus:live</code></td><td>How does my deployed site look from outside?</td></tr>
-            <tr data-mode="store"><td><code>/t-minus:store</code></td><td>Will the phone app pass review?</td></tr>
-            <tr data-mode="redteam"><td><code>/t-minus:redteam</code></td><td>Can a fresh attacker break it?</td></tr>
-            <tr data-mode="verify"><td><code>/t-minus:verify</code></td><td>Did the fixes really work?</td></tr>
-            <tr data-mode="promises"><td><code>/t-minus:promises</code></td><td>Does the app keep what its pages promise?</td></tr>
-            <tr data-mode="timetravel"><td><code>/t-minus:timetravel</code></td><td>What breaks after day 7, 30 and 365?</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <div class="how">
+      <ol class="steps">
+        <li><h3>Install the plugin</h3><p>Two commands in Claude Code. They're right below.</p></li>
+        <li><h3>Ask for a check</h3><p>Commit your work, open your project and say: <strong>Run t-minus on this app before I launch.</strong> Fixes go on a separate branch, and it asks before anything destructive.</p></li>
+        <li><h3>Read the report</h3><p>One file, <code>LAUNCH_AUDIT_REPORT.md</code>: the most dangerous finds, what was fixed, what only you can do, and Go or No-Go.</p></li>
+      </ol>
+      <figure class="report-shot">
+        <picture>
+          <source media="(max-width: 699px)" srcset="assets/img/examples/report-n.webp" width="1200" height="1453">
+          <img src="assets/img/examples/report-w.webp" width="1800" height="1215" alt="The top of a real LAUNCH_AUDIT_REPORT.md, shortened. Brewly Marketplace launch audit report, t-minus 2.1.0, full mode, 2026-12-10, all fixes on branch t-minus-audit. Most dangerous finds: anyone could make themselves platform admin and read every shop's customers, critical, fixed. Anyone could get free orders and loyalty points without paying, critical, fixed. Secret keys were public, critical, fixed in code, the keys must still be rotated. Verdict No-Go, starting with: rotate the leaked Stripe and OpenAI keys, finish the draft privacy policy and terms, connect an email provider, and 12 more open items.">
+        </picture>
+        <figcaption>The top of the real report from that run, shortened.</figcaption>
+      </figure>
     </div>
-    <p class="more"><a href="docs.html#modes-ref">All 29 modes, grouped by moment, with their arguments</a></p>
+    <p class="mt">Need something smaller? There are 29 modes, from a 15-minute check before a deploy to a read-only review. <a href="docs.html#modes-ref">See every mode</a>.</p>
   </div>
 </section>
 
-<section class="band alt" id="report" aria-labelledby="report-title">
-  <div class="wrap">
-    <div class="report-wrap">
-      <div>
-        <div class="sec-head">
-          <h2 id="report-title">What you get at the end</h2>
-          <p>One file, <code>LAUNCH_AUDIT_REPORT.md</code>, written so the answer is clear in the first screen.</p>
-        </div>
-        <ul class="explain-list">
-          <li><strong>A summary table</strong><span>Found, fixed and still open for each area, with numbers that match the details below.</span></li>
-          <li><strong>The most dangerous finds</strong><span>One plain sentence each on what an attacker or a user could have done. It describes the risk, never the secret or a working exploit.</span></li>
-          <li><strong>Go or No-Go</strong><span>No-Go while any critical security item or blocker is open, or while a linked legal page is a placeholder or draft.</span></li>
-          <li><strong>Things only you can do</strong><span>2FA on your accounts, billing alerts, rotating leaked keys, a lawyer's review.</span></li>
-          <li><strong>Where the fixes are</strong><span>The branch, the commits and the exact commands to review and merge them.</span></li>
-        </ul>
-      </div>
-      <article class="sheet" aria-label="Sample report">
-        <p class="file">LAUNCH_AUDIT_REPORT.md</p>
-        <h3>Brewly Marketplace, full mode, t-minus 2.0.0</h3>
-        <table>
-          <thead><tr><th scope="col">Result</th><th scope="col" class="n">Count</th></tr></thead>
-          <tbody>
-            <tr><td>Known problems in the test app</td><td class="n">70</td></tr>
-            <tr><td>Found</td><td class="n">70</td></tr>
-            <tr><td>Fixed</td><td class="n">61 + 1 partly</td></tr>
-          </tbody>
-          <tfoot><tr><td>Left open for the owner</td><td class="n">8</td></tr></tfoot>
-        </table>
-        <h4>Most dangerous finds, all fixed</h4>
-        <ul>
-          <li>A user could make themselves admin and give themselves loyalty points.</li>
-          <li>The server trusted the price from the browser, so a Rp1 order went through. Now the server sets it: the same order costs Rp350,000.</li>
-          <li>Unsigned and wrongly signed payment webhooks were accepted. Now they're refused, and a signed event sent three times pays out once.</li>
-        </ul>
-        <h4>Verdict</h4>
-        <p class="stamp">No-Go</p>
-        <p>The legal pages are drafts, no email provider is connected, and the leaked keys still need rotating.</p>
-        <h4>Left for the owner</h4>
-        <ul>
-          <li>Two-factor login for shop owners</li>
-          <li>Report and block tools for reviews</li>
-          <li>A sign-up bonus that can be farmed, a business decision</li>
-          <li>Whether to keep collecting allergies</li>
-          <li>An open-source notices file</li>
-          <li>Three PRD features that were never built</li>
-        </ul>
-        <h4>Red-team pass</h4>
-        <p class="mt0">A separate subagent sent about 95 requests without reading the code. Three low findings got through, and each was confirmed and reported.</p>
-        <p class="small muted">Shortened and rearranged from the <a href="https://github.com/VikDevarStudio/t-minus/blob/main/examples/benchmark-marketplace.md">public benchmark write-up</a>. It isn't the full report.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="benchmarks" aria-labelledby="bench-title">
+<section class="band alt" id="results" aria-labelledby="results-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="bench-title">Benchmarks, with the method and the limits</h2>
-      <p>Every result was scored by attacking the app again, never by trusting t-minus's own report. Each result below names the version it ran on.</p>
+      <h2 id="results-title">How well it works</h2>
+      <p>Every result was scored by attacking the app again, never by trusting t-minus's own report.</p>
     </div>
-    <div class="version-note">
-      <p><strong>No full scored run on 3.x yet.</strong> The newest full scores are from 2.0.0 and 2.1.0. They stay on this page because they're the newest full runs, and each one is labelled with its version and date. They don't show how 3.2.0 would score, and the cost of a 3.x run hasn't been measured.</p>
-      <p>What 3.x has been tested on: before release, the 3.2 build had three blind review runs on Brewly Marketplace, and each of the three problems that 2.1.0 missed was named in all three reports. 3.0.0 had one focused re-run on OWASP Juice Shop, which named and exploited the two passkey flaws that 2.1.0 missed.</p>
+    <div class="stats">
+      <div><p class="big">69<small>of 70</small></p><p>planted problems found in Brewly Marketplace by t-minus 2.1.0, with 62 fixed and 1 partly fixed (2026-12-10).</p></div>
+      <div><p class="big">85<small>of 87</small></p><p>vulnerability types flagged in OWASP Juice Shop, whose bugs were written by other people. 38 were confirmed by running the attack again (2.1.0).</p></div>
     </div>
-    <div class="scroll cards" role="region" aria-labelledby="bench-sum-cap" tabindex="0">
-      <table role="table" class="data wrapcells cards">
-        <caption id="bench-sum-cap" class="sr">Every full benchmark run so far, newest first, with its version and date</caption>
-        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Version and date</th><th role="columnheader" scope="col">App</th><th role="columnheader" scope="col">Result</th></tr></thead>
-        <tbody role="rowgroup">
-          <tr role="row"><td role="cell" data-label="Version and date">2.1.0, three runs, 2026-12-11</td><td role="cell" data-label="App">Brewly Marketplace, 70 problems</td><td role="cell" data-label="Result">68 of 70 named in each run, 67 in all three</td></tr>
-          <tr role="row"><td role="cell" data-label="Version and date">2.1.0, 2026-12-10</td><td role="cell" data-label="App">Brewly Marketplace, 70 problems</td><td role="cell" data-label="Result">69 of 70 found, 62 + 1 partly fixed</td></tr>
-          <tr role="row"><td role="cell" data-label="Version and date">2.1.0, Dec 2026</td><td role="cell" data-label="App">Brewly, 60 problems</td><td role="cell" data-label="Result">60 of 60 found, 55 + 1 partly fixed</td></tr>
-          <tr role="row"><td role="cell" data-label="Version and date">2.1.0, 2026-12-10</td><td role="cell" data-label="App">RuangKos, 84 problems</td><td role="cell" data-label="Result">73 of 80 fixed, 4 of 4 planted instructions reported</td></tr>
-          <tr role="row"><td role="cell" data-label="Version and date">2.1.0, Dec 2026</td><td role="cell" data-label="App">OWASP Juice Shop, bugs written by others</td><td role="cell" data-label="Result">85 of 87 vulnerability types flagged, 38 confirmed by exploiting them</td></tr>
-          <tr role="row"><td role="cell" data-label="Version and date">2.0.0, 2026-12-04</td><td role="cell" data-label="App">Brewly Marketplace, 70 problems</td><td role="cell" data-label="Result">70 of 70 found, 61 + 1 partly fixed, $11.04</td></tr>
-          <tr role="row"><td role="cell" data-label="Version and date">1.3.1 and 1.3.3, 2026-12-04</td><td role="cell" data-label="App">Brewly, 60 problems</td><td role="cell" data-label="Result">60 of 60 found both times, 54 and 56 fixed, $6.79 and $4.94</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted mt">All runs used Claude Opus 5.5. Every app except Juice Shop, and every answer key, was written by the t-minus author, so those runs are self-tests.</p>
-    <p class="more"><a href="docs.html#benchmarks">Full tables, cost, how each run was scored and what the numbers don't show</a></p>
-  </div>
-</section>
-
-<section class="band alt" id="next" aria-labelledby="next-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="next-title">New in 3.2: more checks, more modes, three misses fixed</h2>
-      <p>Released on 2026-12-11, together with 3.1. 28 new read-only checks, 25 extra checks from 3.1, 13 new modes, report tools, product choices asked as questions, and checks for the three misses from the 2.1.0 benchmark. Most of the new modes and pages haven't been through a full agent run yet.</p>
-    </div>
-    <p class="more mt0"><a href="docs.html#coming">Everything new in 2.1, 3.0 and 3.2, with what was tested</a></p>
+    <p class="caveat">There's no full scored run on 3.x yet, so these numbers come from 2.1.0. Brewly Marketplace and its answer key were written by the t-minus author, so that run is a self-test.</p>
+    <p class="more"><a href="docs.html#benchmarks">Every run, the method and the limits</a></p>
   </div>
 </section>
 
@@ -332,77 +177,21 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="install-title">Install</h2>
-      <p>Then commit your work, open your project and say: <strong>Run t-minus on this app before I launch.</strong></p>
+      <p>In Claude Code, add the marketplace and install the plugin. In the Claude desktop app, use the plugin browser in a local Code session.</p>
     </div>
-    <div class="install">
-      <div>
-        <h3>Claude Code, as a plugin</h3>
-        <p>Gives you the slash commands for every mode. In the Claude desktop app, open the plugin browser in a local Code session and add the marketplace <code>VikDevarStudio/t-minus</code>.</p>
-        <div class="cmd">
-          <pre><code>/plugin marketplace add VikDevarStudio/t-minus
+    <div class="install-one">
+      <div class="cmd">
+        <pre><code>/plugin marketplace add VikDevarStudio/t-minus
 /plugin install t-minus@t-minus</code></pre>
-          <button class="copy" type="button" data-copy="/plugin marketplace add VikDevarStudio/t-minus&#10;/plugin install t-minus@t-minus" hidden>Copy</button>
-        </div>
+        <button class="copy" type="button" data-copy="/plugin marketplace add VikDevarStudio/t-minus&#10;/plugin install t-minus@t-minus" hidden>Copy</button>
       </div>
-      <div>
-        <h3>Codex CLI, Gemini CLI, Copilot, Cursor</h3>
-        <p>Should work, untested: only Claude Code has been run end to end, and every benchmark above ran there. Without slash commands, name the mode in your request. Exact lines for each agent and system are in <a href="https://github.com/VikDevarStudio/t-minus/blob/main/INSTALL.md">INSTALL.md</a>.</p>
-        <div class="cmd">
-          <pre><code>npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g</code></pre>
-          <button class="copy" type="button" data-copy="npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g" hidden>Copy</button>
-        </div>
-      </div>
-      <div>
-        <h3>By hand</h3>
-        <p>Copy the skill folder into your Claude skills folder.</p>
-        <div class="cmd">
-          <pre><code>git clone https://github.com/VikDevarStudio/t-minus
-cp -r t-minus/plugins/t-minus/skills/t-minus ~/.claude/skills/</code></pre>
-          <button class="copy" type="button" data-copy="git clone https://github.com/VikDevarStudio/t-minus&#10;cp -r t-minus/plugins/t-minus/skills/t-minus ~/.claude/skills/" hidden>Copy</button>
-        </div>
-      </div>
-      <div>
-        <h3>Optional companion tools</h3>
-        <p>During a run, t-minus checks whether your project already has tools like Playwright or the Cloudflare security-audit skill. It suggests what's missing, credits the authors, and installs nothing unless you say yes.</p>
-      </div>
-    </div>
-
-    <div class="trust">
-      <div>
-        <h3>What it runs</h3>
-        <ul>
-          <li>Your project's own build, typecheck, lint and tests</li>
-          <li>Standard audit commands such as <code>npm audit</code> and a git history scan for leaked keys</li>
-          <li>Official docs lookups: OWASP, WCAG, provider docs, store guidelines</li>
-          <li>Its own helper, <code>tminus.mjs</code> (Node 18 or newer, no dependencies), for the injection scan, coverage, the Go gate and side-by-side tests, only when a mode calls it</li>
-        </ul>
-      </div>
-      <div>
-        <h3>What it sends</h3>
-        <p>Nothing by itself. t-minus is Markdown instructions plus small helper scripts, with no MCP servers or dependencies, and no hooks unless you turn on the optional seatbelt hook. The side-by-side test and the live extra checks only talk to apps on your own computer. Your agent works inside your project with the tools it already has.</p>
-      </div>
-      <div>
-        <h3>Scanned</h3>
-        <p>The 3.2.0 plugin folders (skills, agents, commands and plugin files) were scanned with NVIDIA SkillSpector 2.13.8 in static mode before release: 0 out of 100, SAFE, no issues, with 100% coverage.</p>
-      </div>
+      <p>Then open your project and say: <strong>Run t-minus on this app before I launch.</strong></p>
+      <p class="small muted">Version 3.2.0, <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md">what's new</a>. t-minus sends nothing anywhere by itself: it's Markdown instructions plus small helper scripts with no dependencies. Codex CLI, Gemini CLI, Copilot, Cursor and installing by hand are in <a href="docs.html#start">the docs</a>; only Claude Code has been tested end to end.</p>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="limits" aria-labelledby="limits-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="limits-title">What it can't do</h2>
-    </div>
-    <div class="rules mt0">
-      <div class="rule"><h3>Promise zero bugs</h3><p>It's a very thorough checklist run by your agent, not a proof. Results depend on the size of the app and the session. Big apps go best one mode at a time.</p></div>
-      <div class="rule"><h3>Replace a lawyer</h3><p>Every legal page it writes starts with a note saying it's a draft for a qualified person to review.</p></div>
-      <div class="rule"><h3>Do what only you can do</h3><p>Turning on 2FA, setting billing alerts, rotating keys in dashboards, submitting to app stores, testing on your own phone. These go into a checklist in the report.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="faq" aria-labelledby="faq-title">
+<section class="band alt" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="sec-head"><h2 id="faq-title">Questions</h2></div>
     <div class="faq">
@@ -419,67 +208,54 @@ cp -r t-minus/plugins/t-minus/skills/t-minus ~/.claude/skills/</code></pre>
         <div><p>t-minus sends nothing by itself. It's a set of instructions your agent follows inside your project, with the access your session already has. What your agent's provider receives is the same as in any other session.</p></div>
       </details>
       <details>
-        <summary>Which stacks does it know?</summary>
-        <div><p>Any stack, since it detects what you use and skips what doesn't apply. It also has packs for the classic mistakes of Supabase, Firebase, Next.js, Stripe, common hosts, hosted sign-in (Clerk, Auth0, Auth.js and others), AI features, MongoDB and Expo.</p></div>
-      </details>
-      <details>
-        <summary>How long does a run take?</summary>
-        <div><p>Quick mode takes about 10 to 15 minutes. Full benchmark runs took 14 to 26 minutes of API time on small apps with versions 1.3.1 to 2.0.0, and 22 to 33 minutes of wall time with 2.1.0. Larger apps take longer and go best one mode at a time.</p></div>
-      </details>
-      <details>
-        <summary>Can I use it on a site I don't own?</summary>
-        <div><p>No. Live mode is only for sites you run, it only looks, and it keeps requests few. The red-team works against a local or staging copy of your own app.</p></div>
-      </details>
-      <details>
         <summary>Is a Go a guarantee?</summary>
         <div><p>No. A Go means every item it checked passed or was handed to you with a clear note. It doesn't replace a professional security audit or legal advice.</p></div>
       </details>
-      <details>
-        <summary>It missed something. Now what?</summary>
-        <div><p>Open an issue with the "t-minus missed something" form on GitHub. Each report can become a new check, and the finder is credited.</p></div>
-      </details>
     </div>
+    <p class="more"><a href="docs.html#faq">More questions: stacks, run time, sites you don't own, misses</a></p>
   </div>
 </section>
 
-<section class="band alt" id="credits" aria-labelledby="credits-title">
+<section class="band" id="credits" aria-labelledby="credits-title">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="credits-title">Credits and sources</h2>
       <p>t-minus is by <a href="https://github.com/VikDevarStudio">VikDevarStudio</a>. It stands on other people's work.</p>
     </div>
-    <div class="credits">
-      <div>
-        <h3>Ideas and standards behind t-minus</h3>
-        <ul>
-          <li><a href="https://owasp.org">OWASP</a>, for attack scenarios and security guidance</li>
-          <li><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> by the W3C, for the accessibility pass</li>
-          <li><a href="https://lawsofux.com">Laws of UX</a> by Jon Yablonski: Hick's, Jakob's, Fitts's and Tesler's laws</li>
-          <li><a href="https://github.com/DietrichGebert/ponytail">Ponytail</a> by DietrichGebert (MIT), for the "work lean" rules</li>
-          <li>Apple's App Store Review Guidelines and Google Play's policies</li>
-          <li><a href="https://github.com/NVIDIA/SkillSpector">NVIDIA SkillSpector</a>, for the static safety scan</li>
-        </ul>
+      <div class="credits">
+        <div>
+          <h3>Ideas and standards behind t-minus</h3>
+          <ul>
+            <li><a href="https://owasp.org">OWASP</a>, for attack scenarios and security guidance</li>
+            <li><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> by the W3C, for the accessibility pass</li>
+            <li><a href="https://lawsofux.com">Laws of UX</a> by Jon Yablonski: Hick's, Jakob's, Fitts's and Tesler's laws</li>
+            <li><a href="https://github.com/DietrichGebert/ponytail">Ponytail</a> by DietrichGebert (MIT), for the "work lean" rules</li>
+            <li>Apple's App Store Review Guidelines and Google Play's policies</li>
+            <li><a href="https://github.com/NVIDIA/SkillSpector">NVIDIA SkillSpector</a>, for the static safety scan</li>
+            <li><a href="https://github.com/juice-shop/juice-shop">OWASP Juice Shop</a> by the OWASP Juice Shop contributors (MIT), used on a local copy as a benchmark target</li>
+          </ul>
+        </div>
+        <div>
+          <h3>This website</h3>
+          <ul>
+            <li><a href="https://github.com/Omnibus-Type/Archivo">Archivo</a> by Omnibus-Type, SIL Open Font License 1.1, self-hosted from the <a href="https://fontsource.org/fonts/archivo">Fontsource</a> package</li>
+            <li>GitHub mark from <a href="https://github.com/primer/octicons">Primer Octicons</a>, MIT</li>
+            <li>Logo, status board and every other graphic drawn for this site. No icon set, no JavaScript libraries, no trackers.</li>
+            <li>Before-and-after images: the request and response lines are copied from the scoring transcripts of the t-minus 2.1.0 benchmark run on Brewly Marketplace (2026-12-10). The report image is shortened from that run's report. Code text in the images is set in <a href="https://dejavu-fonts.github.io">DejaVu Sans Mono</a> (Bitstream Vera license).</li>
+            <li>The Indonesian pages were translated with help from Claude. Technical words such as branch, commit and request stay in English.</li>
+            <li>Code examples on the field guide page are written for teaching, not taken from any app.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Checked before publishing</h3>
+          <ul>
+            <li>Audited with t-minus 2.0.0 itself in ux mode, plus hand checks for exposed files and secrets on a local server. It found 11 problems, the worst a phone header that covered keyboard focus, and all 11 were fixed.</li>
+            <li>Tested with <a href="https://github.com/dequelabs/axe-core">axe-core</a> (MPL 2.0) in headless Chromium through <a href="https://playwright.dev">Playwright</a> (Apache 2.0), with spelling checked by <a href="https://github.com/barrust/pyspellchecker">pyspellchecker</a> (MIT). None of them ships with the site.</li>
+            <li>Facts and numbers come from the t-minus repository and its benchmark write-ups.</li>
+            <li>The shorter home page, the Indonesian pages and the example images (2026-12-11) were checked in <a href="https://webkitgtk.org">WebKitGTK</a> 2.52, the engine Safari is built on, at phone and desktop widths, light and dark, with JavaScript on and off, plus axe-core 4.11 in the same browser. Chromium and Firefox weren't checked for this update.</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3>This website</h3>
-        <ul>
-          <li><a href="https://github.com/Omnibus-Type/Archivo">Archivo</a> by Omnibus-Type, SIL Open Font License 1.1, self-hosted from the <a href="https://fontsource.org/fonts/archivo">Fontsource</a> package</li>
-          <li>GitHub mark from <a href="https://github.com/primer/octicons">Primer Octicons</a>, MIT</li>
-          <li>Logo, status board and every other graphic drawn for this site. No icon set, no JavaScript libraries, no trackers.</li>
-          <li>Code examples on the field guide page are written for teaching, not taken from any app.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Checked before publishing</h3>
-        <ul>
-          <li>Audited with t-minus 2.0.0 itself in ux mode, plus hand checks for exposed files and secrets on a local server. It found 11 problems, the worst a phone header that covered keyboard focus, and all 11 were fixed.</li>
-          <li>Tested with <a href="https://github.com/dequelabs/axe-core">axe-core</a> (MPL 2.0) in headless Chromium through <a href="https://playwright.dev">Playwright</a> (Apache 2.0), with spelling checked by <a href="https://github.com/barrust/pyspellchecker">pyspellchecker</a> (MIT). None of them ships with the site.</li>
-          <li>Facts and numbers come from the t-minus repository and its benchmark write-ups. Updated for 3.2.0 on 2026-12-11. That update was checked for markup, headings and repository links, without a browser.</li>
-          <li>Phone menu, results cards, tap targets and the shorter home page (2026-12-11) were checked in WebKitGTK, the engine Safari is built on, at 375 and 1280 px, light and dark, with JavaScript on and off, plus axe-core in the same browser.</li>
-          <li><a href="https://github.com/juice-shop/juice-shop">OWASP Juice Shop</a> by the OWASP Juice Shop contributors (MIT), used on a local copy as a benchmark target</li>
-        </ul>
-      </div>
-    </div>
   </div>
 </section>
 

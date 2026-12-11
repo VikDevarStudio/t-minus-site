@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Dokumentasi | t-minus</title>
+<meta name="claude:search" content="Documentation for t-minus, an open-source pre-launch audit skill for Claude Code and other agents. Covers install, every mode and its arguments, what each checklist area checks, stack packs, how to read the report and verdict, the fix and verify workflow, live checks, the red-team, and what is new in 2.1, 3.0 and 3.2. A sidebar of sections beside long reference text.">
+<meta name="description" content="Cara memasang t-minus, menjalankan tiap mode, membaca laporan Go / No-Go dan menindaklanjutinya. Referensi untuk setiap mode, argumen, area checklist dan stack pack.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e3e4df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://t-minus.dev/id/docs.html">
+<link rel="alternate" hreflang="en" href="https://t-minus.dev/docs.html">
+<link rel="alternate" hreflang="id" href="https://t-minus.dev/id/docs.html">
+<link rel="alternate" hreflang="x-default" href="https://t-minus.dev/docs.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="t-minus">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Dokumentasi t-minus">
+<meta property="og:description" content="Audit pra-launch open-source untuk app buatan AI. Security, legal, reliability, UX, aksesibilitas, desain dan SEO, putaran red-team buta, lalu laporan Go / No-Go.">
+<meta property="og:url" content="https://t-minus.dev/id/docs.html">
+<meta property="og:image" content="https://t-minus.dev/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo t-minus dan tulisan berbahasa Inggris: The countdown before you ship. Open-source pre-launch audit for Claude Code. Go or No-Go, every fix tested.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke isi</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Beranda t-minus">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" fill="#0e1116"/><path fill="#f4f1ea" d="M249 280h242v58h-87v284h-67V338h-88zM527 448h252v54H527z"/><rect x="269" y="714" width="486" height="46" rx="23" fill="#ff5a1f"/></svg>
+      t-minus
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Utama">
+      <a href="./#examples">Contoh</a>
+      <a href="./#how">Cara kerja</a>
+      <a href="./#install">Pasang</a>
+      <a href="docs.html" aria-current="page">Dokumentasi</a>
+      <a href="guide.html">Panduan lapangan</a>
+      <a class="nav-gh" href="https://github.com/VikDevarStudio/t-minus">GitHub</a>
+    </nav>
+    <a class="lang" href="../docs.html" hreflang="en" lang="en">English</a>
+    <a class="gh" href="https://github.com/VikDevarStudio/t-minus">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<header class="guide-head">
+  <div class="wrap">
+    <h1>Dokumentasi</h1>
+    <p class="lede mt">Semua yang kamu butuhkan untuk memasang t-minus, menjalankan mode yang tepat, membaca laporan, lalu menindaklanjutinya. Halaman ini membahas versi 3.2.0, rilis terbaru, dari 2026-12-11. Perubahan di tiap versi ada di <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md">changelog</a>.</p>
+  </div>
+</header>
+<div class="guide-layout wrap">
+  <aside class="toc">
+    <nav aria-labelledby="toc-title">
+      <h2 id="toc-title">Di halaman ini</h2>
+      <ol>
+        <li><a href="#start"><span class="area">Mulai</span>Pasang dan jalankan pertama kali</a></li>
+        <li><a href="#modes-ref"><span class="area">Pakai</span>Mode dan argumen</a></li>
+        <li><a href="#run"><span class="area">Pakai</span>Cara kerja satu run penuh</a></li>
+        <li><a href="#areas"><span class="area">Pakai</span>Yang dicek tiap area</a></li>
+        <li><a href="#packs"><span class="area">Pakai</span>Stack pack</a></li>
+        <li><a href="#reading"><span class="area">Hasil</span>Membaca laporan</a></li>
+        <li><a href="#verdict"><span class="area">Hasil</span>Verdict Go / No-Go</a></li>
+        <li><a href="#files"><span class="area">Hasil</span>File yang ditulis</a></li>
+        <li><a href="#workflow"><span class="area">Alur kerja</span>Review, fix, verify, diff</a></li>
+        <li><a href="#live-ref"><span class="area">Alur kerja</span>Cek live</a></li>
+        <li><a href="#redteam-ref"><span class="area">Alur kerja</span>Red-team buta</a></li>
+        <li><a href="#companions"><span class="area">Alur kerja</span>Tool pendamping</a></li>
+        <li><a href="#ci"><span class="area">Alur kerja</span>Setiap pull request</a></li>
+        <li><a href="#safety"><span class="area">Kepercayaan</span>Yang boleh dan tidak boleh dilakukan</a></li>
+        <li><a href="#coming"><span class="area">Baru</span>Baru di 2.1, 3.0 dan 3.2</a></li>
+        <li><a href="#benchmarks"><span class="area">Bukti</span>Benchmark</a></li>
+        <li><a href="#faq"><span class="area">Bantuan</span>Pertanyaan</a></li>
+        <li><a href="#contributing"><span class="area">Proyek</span>Kontribusi</a></li>
+        <li><a href="#limits-ref"><span class="area">Proyek</span>Batasan</a></li>
+      </ol>
+    </nav>
+  </aside>
+  <div class="doc">
+
+<section class="lesson" id="start" aria-labelledby="start-t">
+  <h2 id="start-t">Pasang dan jalankan pertama kali</h2>
+  <h3>Claude Code, sebagai plugin</h3>
+  <p>Ini cara utama memakai t-minus, dan cara semua benchmark dijalankan. Kamu dapat satu slash command untuk tiap mode.</p>
+  <div class="cmd"><pre><code>/plugin marketplace add VikDevarStudio/t-minus
+/plugin install t-minus@t-minus</code></pre><button class="copy" type="button" data-copy="/plugin marketplace add VikDevarStudio/t-minus&#10;/plugin install t-minus@t-minus" hidden>Salin</button></div>
+  <p class="mt">Di aplikasi desktop Claude, buka plugin browser di sesi Code lokal, lalu tambahkan marketplace <code>VikDevarStudio/t-minus</code>.</p>
+  <h3>Agent lain, dengan skills CLI</h3>
+  <p>Untuk Codex CLI, Gemini CLI, GitHub Copilot, Cursor dan agent lain yang mendukung skills CLI. Di sana tidak ada slash command, jadi sebut nama mode di permintaanmu. Agent-agent ini seharusnya bisa jalan, tapi belum pernah dicoba dari awal sampai akhir dan belum di-benchmark. Baris perintah persis untuk macOS, Linux dan Windows, plus opsi tempel langsung, ada di <a href="https://github.com/VikDevarStudio/t-minus/blob/main/INSTALL.md">INSTALL.md</a>.</p>
+  <div class="cmd"><pre><code>npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g</code></pre><button class="copy" type="button" data-copy="npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g" hidden>Salin</button></div>
+  <h3 class="mt">Secara manual</h3>
+  <div class="cmd"><pre><code>git clone https://github.com/VikDevarStudio/t-minus
+cp -r t-minus/plugins/t-minus/skills/t-minus ~/.claude/skills/</code></pre><button class="copy" type="button" data-copy="git clone https://github.com/VikDevarStudio/t-minus&#10;cp -r t-minus/plugins/t-minus/skills/t-minus ~/.claude/skills/" hidden>Salin</button></div>
+  <h3 class="mt">Run pertamamu</h3>
+  <ol class="steps">
+    <li>Commit pekerjaanmu dulu, supaya setiap perubahan dari t-minus bisa di-review dan dibatalkan.</li>
+    <li>Buka proyekmu di Claude Code lalu ketik <code>/t-minus:full</code>, atau cukup bilang <strong>Jalankan t-minus di app ini sebelum aku launch.</strong></li>
+    <li>t-minus mendeteksi stack kamu, mengaudit semuanya, dan mencatat temuannya sebelum menyentuh kode apa pun.</li>
+    <li>Ia bertanya sekali apakah kamu mau tool pendamping yang belum ada. Kamu boleh menolak semuanya.</li>
+    <li>Ia memperbaiki sesuai urutan risiko di branch bernama kira-kira <code>t-minus-audit</code>, menguji tiap perbaikan, dan berhenti untuk bertanya sebelum melakukan apa pun yang destruktif.</li>
+    <li>Ia menjalankan putaran red-team buta, lalu menulis laporan dan rencana hari launch.</li>
+    <li>Kamu baca verdict-nya, kerjakan item yang hanya bisa kamu lakukan, review branch-nya, lalu merge.</li>
+  </ol>
+  <p class="muted">Tips: di app yang besar, jalankan mode satu per satu (audit, lalu ux, lalu advanced). Masing-masing memberi hasil lebih baik daripada satu run full yang sangat panjang.</p>
+</section>
+
+<section class="lesson" id="modes-ref" aria-labelledby="modes-ref-t">
+  <h2 id="modes-ref-t">Mode dan argumen</h2>
+  <p>Apa pun yang kamu tulis setelah perintah akan diteruskan ke t-minus sebagai catatan. Kalau kamu tidak menyebut mode, yang jalan adalah full. Kalau kamu menyebut satu area ("security saja", "UX saja"), hanya checklist area itu yang dijalankan.</p>
+  <div class="scroll" role="region" aria-labelledby="modes-cap" tabindex="0">
+    <table class="data wrapcells">
+      <caption id="modes-cap" class="sr">Semua dua puluh sembilan mode, argumennya, dan apakah mode itu mengubah kode</caption>
+      <thead><tr><th scope="col">Perintah</th><th scope="col">Argumen</th><th scope="col">Mengubah kode?</th><th scope="col">Fungsinya</th></tr></thead>
+      <tbody>
+        <tr><td><code>/t-minus:full</code></td><td>Opsional: URL yang sudah di-deploy untuk cek live, <code>explain</code>, atau catatan lain</td><td>Ya, di branch</td><td>Semua checklist sesuai urutan fase, putaran red-team, <code>LAUNCH_DAY.md</code>, verdict</td></tr>
+        <tr><td><code>/t-minus:audit</code></td><td>Opsional: fokus atau catatan</td><td>Ya, di branch</td><td>Security, reliability, legal, repository dan CI, stack pack, admin dan konten pengguna kalau ada, aturan store kalau mobile</td></tr>
+        <tr><td><code>/t-minus:ux</code></td><td>Opsional: fokus atau catatan</td><td>Ya, di branch</td><td>UX, user flow, polish, aksesibilitas dan desain, bahasa, halaman publik dan SEO</td></tr>
+        <tr><td><code>/t-minus:advanced</code></td><td>Opsional: fokus atau catatan</td><td>Ya, di branch</td><td>Operasional yang disesuaikan dengan ukuran app, dengan tinjauan lebih dalam ke topik "Later"-nya kalau app-nya sedang tumbuh</td></tr>
+        <tr><td><code>/t-minus:quick</code></td><td>Opsional: fokus atau catatan</td><td>Ya, di branch</td><td>Hanya launch blocker, dalam sekitar 10 sampai 15 menit</td></tr>
+        <tr><td><code>/t-minus:store</code></td><td>Opsional: fokus atau catatan</td><td>Ya, di branch</td><td>Aturan App Store dan Google Play, plus bagian mobile dari cek UX, polish dan aksesibilitas</td></tr>
+        <tr><td><code>/t-minus:review</code></td><td>Opsional: area, misalnya <code>security</code> atau <code>ux</code></td><td>Tidak</td><td>Checklist yang sama dengan full, read-only. Setiap temuan berstatus Open dengan saran perbaikan</td></tr>
+        <tr><td><code>/t-minus:verify</code></td><td>Opsional: catatan</td><td>Hanya untuk memperbaiki fix yang gagal</td><td>Menguji ulang fix dan serangan yang diblokir dari laporan terakhir, menjalankan ulang build dan test, lalu menambahkan bagian Verify</td></tr>
+        <tr><td><code>/t-minus:live</code></td><td>Wajib: <code>https://your-site.com</code>, boleh lebih dari satu URL</td><td>Tidak</td><td>Cek dari luar untuk situs yang kamu kelola</td></tr>
+        <tr><td><code>/t-minus:fix</code></td><td>Opsional: item mana, misalnya <code>all security</code> atau nomor item</td><td>Ya, di branch</td><td>Hanya memperbaiki item open yang kamu setujui dari laporan yang sudah ada</td></tr>
+        <tr><td><code>/t-minus:diff</code></td><td>Opsional: commit atau tag awal, atau <code>review only</code></td><td>Ya, kecuali <code>review only</code></td><td>Hanya mengaudit yang berubah sejak audit terakhir</td></tr>
+        <tr><td><code>/t-minus:redteam</code></td><td>Opsional: area yang jadi fokus</td><td>Tidak</td><td>Penyerang baru yang menyerang app lokalmu; setiap serangan yang berhasil dicatat sebagai temuan Open</td></tr>
+        <tr><td><code>/t-minus:promises</code></td><td>Opsional: halaman atau janji yang jadi fokus</td><td>Hanya kalau kamu minta</td><td>Menguji setiap janji di privacy policy, terms, harga dan materi marketing pada salinan lokal, dengan nilai penanda yang dilacak lewat database, log dan request keluar. Masing-masing jadi Kept, Broken atau Unverifiable</td></tr>
+        <tr><td><code>/t-minus:timetravel</code></td><td>Opsional: flow yang jadi fokus, misalnya trial atau reset password</td><td>Tidak</td><td>Memajukan jam salinan lokal dan memutar ulang pengguna di tiap langkah. Tidak pernah mengubah jam sistem yang sudah di-deploy</td></tr>
+        <tr><td><code>/t-minus:cockpit</code></td><td>Opsional: catatan</td><td>Tidak</td><td>Mengaudit setelan agent, config MCP dan file instruksi: izin berisiko, instruksi yang disusupkan, dan secret yang bisa dibaca agent, dengan perbaikan untuk masing-masing</td></tr>
+        <tr><td><code>/t-minus:slides</code></td><td><code>.pptx</code> yang mau diaudit, atau topik deck baru; opsional <code>--source notes.md</code></td><td>Audit: tidak. Build: hanya setelah kamu setujui</td><td>Menulis <code>SLIDES_AUDIT.md</code> dengan perbaikan per slide, atau merencanakan deck di <code>design.md</code> dan menunggu persetujuanmu sebelum membuatnya</td></tr>
+        <tr><td><code>/t-minus:plan</code></td><td>Build prompt, PRD atau spec, sebagai file atau ditempel</td><td>Tidak</td><td>Me-review rencana sebelum ada kode sama sekali dan menulis <code>PLAN_REVIEW.md</code>, <code>BUILD_PROMPT.md</code> yang lebih aman, dan <code>AGENT_RULES.md</code> di <code>.t-minus/plan/</code></td></tr>
+        <tr><td><code>/t-minus:triage</code></td><td>Laporan kerentanan, ditempel atau sebagai file</td><td>Ya, di branch, kalau laporannya nyata</td><td>Mereproduksi klaimnya di salinan lokal, menyatakan real-serious, real-minor, not reproducible atau spam, lalu menyusun draf balasan. Tidak pernah mengirimnya atau menjanjikan hadiah</td></tr>
+        <tr><td><code>/t-minus:incident</code></td><td>Yang kamu lihat: gejala, kapan mulai, siapa yang terdampak</td><td>Hotfix di branch, diuji secara lokal</td><td>Mengurutkan kemungkinan penyebab dari log, deploy dan commit, dan menyimpan catatan insiden. Tidak pernah deploy, rollback atau restart apa pun tanpa persetujuanmu</td></tr>
+        <tr><td><code>/t-minus:acquire</code></td><td>Folder atau repo app-nya, dan klaim penjual</td><td>Tidak</td><td>Menulis <code>ACQUISITION_REVIEW.md</code> berisi utang security, risiko data pengguna, biaya operasional yang sebenarnya, tabel biaya perbaikan, dan pertanyaan untuk penjual</td></tr>
+        <tr><td><code>/t-minus:judge</code></td><td>Folder submission atau daftar repo, waktu per submission, catatan rubrik</td><td>Tidak</td><td>Menilai setiap submission dengan satu rubrik tetap dan menulis tabel peringkat di <code>JUDGING.md</code></td></tr>
+        <tr><td><code>/t-minus:second-opinion</code></td><td>Laporan yang lain, sebagai file atau ditempel</td><td>Tidak</td><td>Menandai tiap item Confirmed, False alarm atau Can't tell dengan bukti, lalu mencari apa yang terlewat. Menulis <code>SECOND_OPINION.md</code></td></tr>
+        <tr><td><code>/t-minus:manual</code></td><td>Opsional: tempat menyimpannya, atau bagian yang jadi fokus</td><td>Tidak</td><td>Menulis <code>OWNER_MANUAL.md</code>: fungsi tiap bagian, lokasi data, layanan luar dan biayanya, diagram, dan glosarium</td></tr>
+        <tr><td><code>/t-minus:internal</code></td><td>Folder tool-nya, dan kebijakan AI atau data perusahaan kalau ada</td><td>Tidak</td><td>Me-review app atau agent yang dibuat karyawan di atas data perusahaan dan menulis <code>INTERNAL_REVIEW.md</code> dengan satu verdict: OK to share, Needs IT, atau Stop</td></tr>
+        <tr><td><code>/t-minus:ask</code></td><td>Pertanyaanmu, misalnya "boleh launch tanpa memperbaiki SEC-004?"</td><td>Tidak</td><td>Menjawab dari laporan terakhir, ledger dan kodenya, dengan risiko kalau dibiarkan dan seberapa yakin jawabannya</td></tr>
+        <tr><td><code>/t-minus:resume</code></td><td>Opsional: catatan</td><td>Sama seperti mode run yang berhenti</td><td>Melanjutkan run yang berhenti dari checkpoint-nya. Kalau kodenya berubah, file yang berubah dicek ulang dulu</td></tr>
+        <tr><td><code>/t-minus:launch</code></td><td>Opsional: URL situs dan jam mulai launch</td><td>Tidak</td><td>Menjalani <code>LAUNCH_DAY.md</code> di hari launch, memantau dengan tool read-only, dan memberi tindakan persis saat sebuah trigger terpicu. Diakhiri dengan log hari launch dan daftar perbaikan untuk besok</td></tr>
+        <tr><td><code>/t-minus:retro</code></td><td>Opsional: tanggal launch, atau lokasi log hari launch dan catatan support</td><td>Tidak</td><td>Sekitar 30 hari setelah launch, menilai tiap prediksi sebagai benar, salah atau terlewat, dan menyebut cek yang seharusnya menangkap tiap yang terlewat</td></tr>
+        <tr><td><code>/t-minus:rehearse</code></td><td>Perubahan yang direncanakan dalam kata-kata biasa, misalnya harga baru mulai bulan depan</td><td>Tidak, app yang asli tetap read-only</td><td>Menjalankan perubahan itu di salinan lokal atau preview dengan pengguna di setiap kondisi, lalu menulis runbook dengan rollback untuk tiap langkah</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="mt">Kata yang mengubah mode apa pun</h3>
+  <ul>
+    <li><code>explain</code>: menambahkan satu kalimat singkat tanpa jargon tentang "kenapa ini penting" di tiap temuan. "I'm a beginner" juga bisa.</li>
+    <li>Bahasa: laporan, <code>LAUNCH_DAY.md</code> dan draf apa pun ditulis dalam bahasa yang kamu pakai saat menulis ke t-minus. Kode dan nama file tetap apa adanya.</li>
+    <li><code>quality</code>: mematikan model routing, jadi semuanya kecuali red-team jalan di model sesimu.</li>
+  </ul>
+  <p>Review, promises, redteam dan timetravel menjalankan app dari salinan yang dibuat helper script, jadi serangan, race dan lompatan jam tidak pernah menyentuh app atau data aslimu.</p>
+  <p class="caveat">13 mode yang baru di 3.2, dari plan sampai rehearse, belum pernah diuji dalam satu run agent penuh.</p>
+  <p>Mode parsial membuka laporannya dengan menyebut nama mode dan mendaftar area yang tidak dicek. Verdict-nya hanya mencakup yang dicek, dan ia tidak pernah menyebut dirinya Go untuk launch penuh.</p>
+  <h3 class="mt" id="moments">Mode mana untuk momen apa</h3>
+  <p>29 mode yang sama, dikelompokkan berdasarkan kapan kamu memakainya, dengan pertanyaan yang dijawab masing-masing.</p>
+  <div class="mode-groups">
+      <div class="mode-group">
+        <h4>Sebelum launch</h4>
+        <table class="modes">
+          <thead><tr><th scope="col">Perintah</th><th scope="col">Pertanyaan yang dijawab</th><th scope="col">Cakupannya</th></tr></thead>
+          <tbody>
+            <tr><td><code>/t-minus:full</code></td><td>Apakah app ini siap launch?</td><td>Semua yang ada di halaman ini, putaran red-team buta, <code>LAUNCH_DAY.md</code>, dan verdict Go / No-Go. Ini default-nya.</td></tr>
+            <tr><td><code>/t-minus:audit</code></td><td>Bakal kena hack, digugat atau ditolak?</td><td>Security, edge case, legal, repository dan CI, aturan store, dan stack pack yang relevan.</td></tr>
+            <tr><td><code>/t-minus:ux</code></td><td>Apakah app-nya berfungsi baik dan enak dipakai?</td><td>Hukum UX, setiap user flow, state layar, bug dan typo, aksesibilitas, desain, bahasa dan SEO.</td></tr>
+            <tr><td><code>/t-minus:advanced</code></td><td>Apakah app-nya tetap kuat saat tumbuh?</td><td>Timeout, retry yang aman, race condition, index, backup, monitoring, disesuaikan dengan skala nyata app-mu.</td></tr>
+            <tr><td><code>/t-minus:store</code></td><td>Apakah app HP-nya lolos review?</td><td>Aturan App Store dan Google Play, login demo untuk reviewer, penghapusan akun, dan cara kerjanya di HP sungguhan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mode-group">
+        <h4>Sebelum tiap deploy</h4>
+        <table class="modes">
+          <thead><tr><th scope="col">Perintah</th><th scope="col">Pertanyaan yang dijawab</th><th scope="col">Cakupannya</th></tr></thead>
+          <tbody>
+            <tr><td><code>/t-minus:quick</code></td><td>Ada launch blocker saat ini?</td><td>10 sampai 15 menit, blocker saja: secret, login, akses data, pembayaran, crash, flow utama, halaman legal.</td></tr>
+            <tr><td><code>/t-minus:diff</code></td><td>Apakah yang berubah sejak audit terakhir aman?</td><td>Hanya cek yang tersentuh oleh perubahanmu, lalu perbaikan. Cukup cepat untuk setiap rilis.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mode-group">
+        <h4>Lihat saja, jangan sentuh</h4>
+        <table class="modes">
+          <thead><tr><th scope="col">Perintah</th><th scope="col">Pertanyaan yang dijawab</th><th scope="col">Cakupannya</th></tr></thead>
+          <tbody>
+            <tr><td><code>/t-minus:review</code></td><td>Apa yang salah, tanpa menyentuh apa pun?</td><td>Audit penuh, read-only. Menulis laporan dengan saran perbaikan untuk tiap temuan.</td></tr>
+            <tr><td><code>/t-minus:live</code></td><td>Seperti apa situsku yang sudah di-deploy kalau dilihat dari luar?</td><td>HTTPS, header, file yang terekspos, secret di JavaScript-mu, CORS, DNS email, masa berlaku domain, kecepatan. Hanya untuk situs yang kamu kelola. Ia hanya melihat dan tidak pernah menyerang.</td></tr>
+            <tr><td><code>/t-minus:redteam</code></td><td>Bisakah penyerang baru membobolnya?</td><td>Penyerang yang belum melihat perubahan kodemu menyerang app di komputermu sendiri. Read-only.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mode-group">
+        <h4>Setelah review</h4>
+        <table class="modes">
+          <thead><tr><th scope="col">Perintah</th><th scope="col">Pertanyaan yang dijawab</th><th scope="col">Cakupannya</th></tr></thead>
+          <tbody>
+            <tr><td><code>/t-minus:fix</code></td><td>Terapkan perbaikan yang aku setujui</td><td>Mengambil item open dari laporan yang ada dan hanya memperbaiki yang kamu pilih, di safety branch, dengan test.</td></tr>
+            <tr><td><code>/t-minus:verify</code></td><td>Apakah perbaikannya benar-benar berhasil?</td><td>Menguji ulang setiap temuan yang ditandai fixed dan setiap serangan yang ditandai blocked, dan menangkap apa pun yang rusak sejak itu.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mode-group">
+        <h4>Di luar kode <span class="next-tag">baru di 3.0</span></h4>
+        <table class="modes">
+          <thead><tr><th scope="col">Perintah</th><th scope="col">Pertanyaan yang dijawab</th><th scope="col">Cakupannya</th></tr></thead>
+          <tbody>
+            <tr><td><code>/t-minus:promises</code></td><td>Apakah app menepati janji di halaman-halamannya?</td><td>Melacak nilai penanda lewat database, log dan request keluar di salinan lokal, lalu menandai setiap janji di privacy policy, terms, harga dan marketing sebagai Kept, Broken atau Unverifiable. Read-only kecuali kamu minta perbaikan.</td></tr>
+            <tr><td><code>/t-minus:timetravel</code></td><td>Apa yang rusak setelah hari ke-7, 30 dan 365?</td><td>Memajukan jam salinan lokal dan memutar ulang pengguna: trial berakhir, perpanjangan, link kedaluwarsa, scheduled job, penghapusan yang dijanjikan. Tidak pernah menyentuh jam sistem yang sudah di-deploy.</td></tr>
+            <tr><td><code>/t-minus:cockpit</code></td><td>Apakah setup AI di sekitar proyek ini aman?</td><td>File instruksi agent, server MCP, setelan izin, dan secret mana yang bisa dibaca agent, dengan perbaikan untuk masing-masing.</td></tr>
+            <tr><td><code>/t-minus:slides</code></td><td>Apakah deck ini generik atau AI slop?</td><td>Mengaudit .pptx slide demi slide dengan perbaikan untuk masing-masing tanpa mengubah apa pun, atau merencanakan deck baru di <code>design.md</code> yang kamu setujui sebelum apa pun dibuat.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mode-group">
+        <h4>Baru di 3.2 <span class="next-tag">baru di 3.2</span></h4>
+        <p>Sebelum kamu mulai build, saat ada yang salah, dan setelah launch. Mode-mode ini belum pernah diuji dalam satu run agent penuh.</p>
+        <table class="modes">
+          <thead><tr><th scope="col">Perintah</th><th scope="col">Pertanyaan yang dijawab</th><th scope="col">Cakupannya</th></tr></thead>
+          <tbody>
+            <tr><td><code>/t-minus:plan</code></td><td>Apakah rencanaku aman untuk di-build?</td><td>Membaca build prompt, PRD atau daftar fitur sebelum ada kode sama sekali, lalu menulis build prompt yang lebih aman dan aturan untuk coding agent-mu.</td></tr>
+            <tr><td><code>/t-minus:triage</code></td><td>Apakah laporan kerentanan yang masuk lewat email ini nyata?</td><td>Mereproduksinya di salinan lokal, memberi verdict, memperbaiki masalah yang nyata dengan proof test, dan menyusun draf balasan yang kamu kirim sendiri.</td></tr>
+            <tr><td><code>/t-minus:incident</code></td><td>Ada yang rusak di production. Kenapa?</td><td>Mencari kemungkinan penyebab dari log, deploy dan commit, lalu mengusulkan hotfix aman terkecil dengan rollback, diuji di salinan lokal. Ia tidak pernah deploy.</td></tr>
+            <tr><td><code>/t-minus:acquire</code></td><td>Perlukah aku membeli app ini?</td><td>Utang security tersembunyi, risiko data pengguna, biaya operasional nyata dan yang diklaim, akun yang terikat ke satu orang, dan biaya perbaikan. Read-only.</td></tr>
+            <tr><td><code>/t-minus:judge</code></td><td>Entri hackathon mana yang terbaik?</td><td>Menilai banyak submission dengan satu rubrik, dengan waktu yang sama untuk masing-masing, lalu menulis tabel peringkat. Read-only.</td></tr>
+            <tr><td><code>/t-minus:second-opinion</code></td><td>Benarkah laporan yang lain itu?</td><td>Mengecek ulang laporan scanner atau pentester lain terhadap kodenya: tiap item confirmed, false alarm atau can't tell, plus apa yang terlewat. Read-only.</td></tr>
+            <tr><td><code>/t-minus:manual</code></td><td>Bagaimana sebenarnya app-ku bekerja?</td><td>Manual pemilik dalam bahasa sederhana: fungsi tiap bagian, lokasi data, layanan luar dan biayanya, dengan diagram dan glosarium. Tidak mengubah kode.</td></tr>
+            <tr><td><code>/t-minus:internal</code></td><td>Apakah app buatan rekan kerja aman untuk dibagikan?</td><td>Me-review app atau agent AI yang dibuat karyawan di atas data perusahaan. Satu verdict: OK to share, Needs IT, atau Stop. Read-only.</td></tr>
+            <tr><td><code>/t-minus:ask</code></td><td>Boleh launch tanpa memperbaiki yang satu ini?</td><td>Menjawab pertanyaan tentang laporan terakhir dari laporan, ledger dan kodenya, dengan estimasi risiko dan seberapa yakin jawabannya. Tidak mengubah apa pun.</td></tr>
+            <tr><td><code>/t-minus:resume</code></td><td>Bisa lanjut dari tempat run berhenti?</td><td>Melanjutkan run yang berhenti dari checkpoint-nya, setelah memastikan kodenya tidak berubah.</td></tr>
+            <tr><td><code>/t-minus:launch</code></td><td>Apakah hari launch berjalan lancar?</td><td>War room read-only: menjalani <code>LAUNCH_DAY.md</code> bersamamu, memantau dengan tool read-only, dan memberi tindakan persis saat sebuah trigger terpicu. Setiap tindakan di production tetap di tanganmu.</td></tr>
+            <tr><td><code>/t-minus:retro</code></td><td>Bagaimana hasil launch-nya?</td><td>Sekitar sebulan setelah launch, menilai prediksi launch sebagai benar, salah atau terlewat, dan menyebut cek yang seharusnya menangkap tiap yang terlewat.</td></tr>
+            <tr><td><code>/t-minus:rehearse</code></td><td>Apakah perubahan yang aku rencanakan aman?</td><td>Mencoba perubahan harga, penutupan layanan, pindah domain, ganti penyedia pembayaran atau negara baru di salinan lokal, lalu menulis runbook dengan rollback untuk tiap langkah.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+</section>
+
+<section class="lesson" id="run" aria-labelledby="run-t">
+  <h2 id="run-t">Cara kerja satu run penuh</h2>
+  <p>Delapan fase yang sama, dengan urutan yang sama, setiap kali. Tiap fase membaca checklist-nya sendiri saat dimulai, jadi agent tidak perlu membawa semuanya sekaligus.</p>
+  <ol class="phases">
+      <li class="phase">
+        <span class="letter" aria-hidden="true">A</span>
+        <div><h3><span class="sr">Fase A: </span>Pre-mortem dan audit</h3><p>Menulis lima cara paling mungkin launch ini gagal, mengecek app terhadap PRD-nya kalau ada, lalu mengaudit semuanya dan mencatat temuannya sebelum mengubah satu baris pun.</p></div>
+        <p class="files">Stack pack dimuat di sini, hanya untuk yang terdeteksi: <code>supabase</code>, <code>firebase</code>, <code>nextjs</code>, <code>stripe</code> dan lima lainnya.</p>
+      </li>
+      <li class="phase">
+        <span class="letter" aria-hidden="true">B</span>
+        <div><h3><span class="sr">Fase B: </span>Perbaikan security kritis</h3><p>Secret, login, siapa bisa melihat apa, pembayaran dan upload. 35 skenario serangan, dari mengganti ID di URL sampai memalsukan pembayaran, masing-masing dibuktikan terblokir.</p></div>
+        <p class="files"><code>security.md</code></p>
+      </li>
+      <li class="phase">
+        <span class="letter" aria-hidden="true">C</span>
+        <div><h3><span class="sr">Fase C: </span>UX, user flow, edge case, operasional</h3><p>Menyusuri setiap flow untuk setiap role, menyisir tombol mati dan typo, mencoba double tap, zona waktu dan sinyal hilang, lalu menyesuaikan kesiapan production dengan ukuran app.</p></div>
+        <p class="files"><code>ux.md</code> <code>polish-and-flows.md</code> <code>reliability.md</code> <code>operations.md</code></p>
+      </li>
+      <li class="phase">
+        <span class="letter" aria-hidden="true">D</span>
+        <div><h3><span class="sr">Fase D: </span>Legal dan aturan store</h3><p>Menulis privacy policy dari peta data yang benar-benar dikumpulkan dan dibagikan oleh kode, mengecek consent, dan mengecek aturan App Store dan Google Play untuk app mobile. Setiap halaman legal ditandai sebagai draf untuk pengacara.</p></div>
+        <p class="files"><code>legal.md</code> <code>app-store.md</code></p>
+      </li>
+      <li class="phase">
+        <span class="letter" aria-hidden="true">E</span>
+        <div><h3><span class="sr">Fase E: </span>Aksesibilitas dan desain</h3><p>Pengecekan WCAG 2.2 AA, warna yang konsisten dan punya arti, dan ciri-ciri umum desain buatan AI dibuang.</p></div>
+        <p class="files"><code>accessibility-and-design.md</code></p>
+      </li>
+      <li class="phase">
+        <span class="letter" aria-hidden="true">F</span>
+        <div><h3><span class="sr">Fase F: </span>Halaman publik dan SEO</h3><p>Judul, preview link, satu alamat canonical per halaman, dan salinan staging dijauhkan dari mesin pencari. Dilewati untuk tool internal.</p></div>
+        <p class="files"><code>public-pages-seo.md</code></p>
+      </li>
+      <li class="phase key">
+        <span class="letter" aria-hidden="true">G</span>
+        <div><h3><span class="sr">Fase G: </span>Uji setiap perbaikan, lalu red-team buta</h3><p>Menguji ulang tiap perbaikan dan menyusuri flow utama lagi. Lalu penyerang terpisah yang belum melihat perubahan maupun laporannya mencoba membobol app yang sedang jalan, dan apa pun yang berhasil dibobolnya akan diperbaiki.</p></div>
+        <p class="files"><code>redteam.md</code></p>
+      </li>
+      <li class="phase">
+        <span class="letter" aria-hidden="true">H</span>
+        <div><h3><span class="sr">Fase H: </span>Laporan dan rencana hari launch</h3><p>Menulis ledger temuan dan menjalankan Go gate, lalu laporan Go / No-Go, yang dibuka dengan seberapa banyak yang benar-benar dibaca. Setelah itu ada runbook hari launch dengan trigger rollback dan rencana pemantauan minggu pertama, plus satu baris di riwayat skor app.</p></div>
+        <p class="files"><code>.t-minus/ledger.json</code> <code>LAUNCH_AUDIT_REPORT.md</code> <code>LAUNCH_DAY.md</code> <code>T-MINUS-HISTORY.md</code></p>
+      </li>
+    </ol>
+  <h3 class="mt">Aturan yang diikuti setiap run</h3>
+  <div class="rules">
+      <div class="rule"><h3>Audit dulu, baru perbaiki</h3><p>Tidak ada perubahan kode sampai temuan dicatat, bahkan untuk celah kritis.</p></div>
+      <div class="rule"><h3>Di safety branch</h3><p>Perbaikan di-commit di branch tersendiri sambil jalan, jadi kamu bisa me-review setiap perubahan dan membatalkan bagian mana pun.</p></div>
+      <div class="rule"><h3>Bertanya sebelum hal destruktif</h3><p>Menulis ulang riwayat git, migrasi data, rotasi key live: ia berhenti dan bertanya dulu.</p></div>
+      <div class="rule"><h3>Memperbaiki kode, mengusulkan perubahan produk</h3><p>Memindah sign-up, menambah guest checkout atau mengubah data yang kamu kumpulkan adalah keputusanmu. Ia menjelaskan masalahnya dan bertanya.</p></div>
+      <div class="rule"><h3>Tidak ada yang dilewati diam-diam</h3><p>Setiap item checklist berakhir sebagai Fixed, Not applicable dengan alasan, atau Needs human, dan setiap kontrol sebagai Proven, Present but untested, atau Missing.</p></div>
+      <div class="rule"><h3>Tertahan kalau masih draf</h3><p>Privacy policy atau halaman terms yang masih draf berarti No-Go, walaupun semua bug sudah diperbaiki.</p></div>
+</section>
+
+<section class="lesson" id="areas" aria-labelledby="areas-t">
+  <h2 id="areas-t">Yang dicek tiap area</h2>
+  <p>Tiap area adalah checklist Markdown biasa di <a href="https://github.com/VikDevarStudio/t-minus/tree/main/plugins/t-minus/skills/t-minus/references"><code>plugins/t-minus/skills/t-minus/references/</code></a>. Item yang ditandai "if" hanya berlaku untuk app yang punya hal itu.</p>
+  <div class="scroll" role="region" aria-labelledby="areas-cap" tabindex="0">
+    <table class="data wrapcells">
+      <caption id="areas-cap" class="sr">Area checklist</caption>
+      <thead><tr><th scope="col">Area</th><th scope="col">Checklist</th><th scope="col">Sorotan</th></tr></thead>
+      <tbody>
+        <tr><td>Security</td><td><code>security.md</code></td><td>Secret dan riwayat git, login dan sesi, siapa bisa melihat apa, database, input dan output, pembayaran dan logika bisnis, upload, header, dependency, penyalahgunaan dan biaya, fitur AI, logging, realtime, step-up sign-in dan kode sekali pakai, dan 35 skenario serangan yang masing-masing dibuktikan terblokir</td></tr>
+        <tr><td>UX dan produk</td><td><code>ux.md</code></td><td>Sign-up selambat mungkin, onboarding, satu aksi utama per layar, hukum Hick, Jakob, Fitts dan Tesler, state layar, loader, pesan error</td></tr>
+        <tr><td>Polish dan user flow</td><td><code>polish-and-flows.md</code></td><td>Setiap flow untuk setiap role, double tap, error di console, tombol mati, teks placeholder dan typo</td></tr>
+        <tr><td>Reliability</td><td><code>reliability.md</code></td><td>Edge case: foto dari HP, zona waktu, sinyal hilang setelah bayar, banyak pengguna sekaligus</td></tr>
+        <tr><td>Operasional</td><td><code>operations.md</code></td><td>Timeout dan retry yang aman, race condition, index dan pooling, migrasi, CI, rollback, health check, monitoring, perkiraan biaya, disesuaikan dengan tingkat skala app</td></tr>
+        <tr><td>Legal</td><td><code>legal.md</code></td><td>Privacy policy yang ditulis dari peta data, cookie consent, aturan usia, perpanjangan otomatis, link unsubscribe, catatan consent, penghapusan</td></tr>
+        <tr><td>App store (kalau mobile)</td><td><code>app-store.md</code></td><td>Login demo untuk reviewer, penghapusan akun di dalam app, penjelasan izin, report dan block untuk konten pengguna</td></tr>
+        <tr><td>Aksesibilitas dan desain</td><td><code>accessibility-and-design.md</code></td><td>WCAG 2.2 AA: screen reader, keyboard, kontras, label, zoom, reduced motion; warna yang punya arti; ciri umum desain AI dibuang</td></tr>
+        <tr><td>Halaman publik dan SEO (kalau ada halaman publik)</td><td><code>public-pages-seo.md</code></td><td>Judul, preview link, satu URL canonical per halaman, salinan staging dijauhkan dari mesin pencari</td></tr>
+        <tr><td>Repository dan CI</td><td><code>repo-and-ci.md</code></td><td>2FA dan akses, branch protection, secret scanning, token CI dengan hak seminimal mungkin, trigger workflow yang berisiko, action yang di-pin</td></tr>
+        <tr><td>Admin dan pelanggan bisnis (kalau ada)</td><td><code>admin-and-b2b.md</code></td><td>Role di sisi server, izin staf, audit log, impersonation yang aman, isolasi tenant, undangan yang aman</td></tr>
+        <tr><td>Konten dari pengguna (kalau ada)</td><td><code>ugc.md</code></td><td>Report dan block, moderasi, batas spam, penghapusan lokasi dari foto, aturan komunitas</td></tr>
+        <tr><td>Bahasa dan negara</td><td><code>i18n.md</code></td><td>Tidak ada kalimat yang disambung-sambung, bentuk jamak, teks yang lebih panjang, nama internasional, nomor telepon dan alamat, teks kanan ke kiri</td></tr>
+        <tr><td>Situs live</td><td><code>live.md</code></td><td>HTTPS, header dan cookie, file yang terekspos, secret di bundle, CORS, DNS email, masa berlaku domain, kecepatan</td></tr>
+        <tr><td>Red-team</td><td><code>redteam.md</code></td><td>Penyerang baru yang belum melihat perbaikannya</td></tr>
+        <tr><td>Hari launch</td><td><code>launch-day.md</code></td><td>Template untuk <code>LAUNCH_DAY.md</code></td></tr>
+        <tr><td>Bukti dan cakupan</td><td><code>proof.md</code></td><td>Proven, Present atau Missing untuk setiap kontrol, proof test, baris cakupan, ledger temuan dan Go gate</td></tr>
+        <tr><td>Repository berbahaya</td><td><code>hostile-repo.md</code></td><td>Setiap file adalah data; teks yang ditulis untuk menyetir auditor AI dilaporkan sebagai temuan</td></tr>
+        <tr><td>Klik sampai efek</td><td><code>click-to-effect.md</code></td><td>Setiap tombol diikuti sampai efek nyatanya: sebuah baris data, file, email, tagihan</td></tr>
+        <tr><td>Jaring pengaman</td><td><code>safety-net.md</code></td><td>App lama dan yang sudah diperbaiki dijalankan berdampingan; setiap perbedaan yang bukan perbaikan yang dimaksud dilaporkan</td></tr>
+        <tr><td>Unit economics (kalau ada layanan berbayar)</td><td><code>unit-economics.md</code></td><td>Biaya operasional per aksi pengguna dibandingkan dengan halaman harga, per paket, pada pemakaian ringan, normal dan berat</td></tr>
+        <tr><td>Promises, time machine, cockpit, slides</td><td><code>promises.md</code> <code>time-machine.md</code> <code>cockpit.md</code> <code>slides.md</code></td><td>Checklist untuk empat mode yang baru di 3.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt">Lihat dua belas cek ini lengkap dengan kodenya di <a href="guide.html">field guide</a>.</p>
+</section>
+
+<section class="lesson" id="packs" aria-labelledby="packs-t">
+  <h2 id="packs-t">Stack pack</h2>
+  <p>Stack pack menambahkan kesalahan klasik dari satu tool, plus item serangan untuk red-team. t-minus hanya memuat pack untuk tool yang terdeteksi, dan menyebut di laporan pack mana yang dilewati dan kenapa.</p>
+  <ul class="cols">
+    <li><code>supabase</code>: row-level security, function dan view yang melewatinya, secret key, path storage, realtime</li>
+    <li><code>firebase</code>: security rules dan key</li>
+    <li><code>nextjs</code>: environment variable publik dan cek di sisi server</li>
+    <li><code>stripe</code>: webhook yang ditandatangani, tiap event ditangani sekali, idempotency key</li>
+    <li><code>hosting</code>: Vercel, Netlify, Railway, Render, Cloudflare, Fly.io, dan prefix variabel publik</li>
+    <li><code>auth-providers</code>: Clerk, Auth0, Auth.js, Firebase Auth, Supabase Auth</li>
+    <li><code>ai-apps</code>: key dijauhkan dari browser, prompt injection, batas biaya, memberi tahu pengguna bahwa mereka sedang bicara dengan AI</li>
+    <li><code>mongodb</code>: unique index, query injection</li>
+    <li><code>expo-react-native</code>: build mobile dan secret</li>
+  </ul>
+</section>
+
+<section class="lesson" id="reading" aria-labelledby="reading-t">
+  <h2 id="reading-t">Membaca laporan</h2>
+  <p>Semuanya masuk ke <code>LAUNCH_AUDIT_REPORT.md</code> di root proyekmu. Laporan dibuka dengan ringkasan, jadi jawabannya sudah jelas di layar pertama.</p>
+  <h3>1. Tabel ringkasan</h3>
+  <p>Dibuka dengan baris Coverage: berapa file sensitif-security yang dibuka, route yang diuji, tabel yang dipetakan dan flow yang disusuri. Lalu Found, Fixed dan Still open untuk security, bug dan edge case, UX, aksesibilitas dan desain, legal dan privasi, serta kesiapan production. Hanya masalah nyata yang dihitung, dan angkanya cocok dengan bagian detail. Di mode review, Fixed selalu 0.</p>
+  <h3>2. Temuan paling berbahaya</h3>
+  <p>Satu sampai tiga masalah paling serius, sudah diperbaiki atau belum, masing-masing dalam satu kalimat sederhana tentang apa yang bisa dilakukan seseorang, dengan severity dan statusnya. Bagian ini menjelaskan risikonya, tidak pernah secret-nya atau exploit yang bisa langsung dipakai.</p>
+  <h3>3. Setiap item punya status</h3>
+  <div class="scroll" role="region" aria-labelledby="status-cap" tabindex="0">
+    <table class="data wrapcells">
+      <caption id="status-cap" class="sr">Status item</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Arti</th></tr></thead>
+      <tbody>
+        <tr><td>Fixed</td><td>Diubah dan diuji, dengan nama file-nya</td></tr>
+        <tr><td>Already OK</td><td>Sudah baik dari awal. Hanya untuk item yang bukan kontrol, misalnya favicon yang sudah ada</td></tr>
+        <tr><td>Not applicable</td><td>Tidak berlaku untuk app ini, dengan alasannya</td></tr>
+        <tr><td>Needs human</td><td>Hanya kamu yang bisa mengerjakannya, misalnya menyalakan 2FA atau merotasi key di dashboard</td></tr>
+        <tr><td>Open</td><td>Ditemukan dan belum diperbaiki: di mode review, live dan redteam, atau dibiarkan sebagai keputusanmu</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt">Setiap kontrol, seperti cek login, cek kepemilikan atau harga yang dihitung ulang di server, juga mendapat salah satu dari tiga status bukti:</p>
+  <div class="scroll" role="region" aria-labelledby="proof-cap" tabindex="0">
+    <table class="data wrapcells">
+      <caption id="proof-cap" class="sr">Status bukti untuk kontrol</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Arti</th><th scope="col">Cara mendapatkannya</th></tr></thead>
+      <tbody>
+        <tr><td><span class="st-text go-t">Proven</span></td><td>Upaya nyata untuk membobolnya gagal</td><td>Serangan atau cek dijalankan terhadap app yang sedang jalan dan terblokir, dengan request dan response-nya dicatat</td></tr>
+        <tr><td>Present, untested</td><td>Kodenya ada, tapi belum ada yang mencoba membobolnya</td><td>Hanya dibaca, dengan alasan kenapa tidak bisa diuji</td></tr>
+        <tr><td><span class="st-text hold-t">Missing</span></td><td>Tidak ada, atau ada tapi rusak</td><td>Sebuah temuan, dengan severity</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="mt">4. Severity</h3>
+  <p>Item security diberi rating CRITICAL, HIGH, MEDIUM atau LOW. Bug yang ditemukan saat menyusuri flow diberi rating Blocker, Major, Minor atau Polish, dengan layar tempat bug itu berada.</p>
+  <h3>5. Sisa laporan</h3>
+  <p>Stack yang terdeteksi dan tingkat skala, setiap item checklist dan skenario serangan beserta cara mengujinya, setiap user flow yang disusuri, tool pendamping, perubahan produk yang menunggu keputusanmu, scan dependency dan riwayat git beserta key yang perlu dirotasi, temuan dari tool audit lain, risiko yang tersisa, pre-mortem dan pengecekan spec, peta data, putaran red-team, cek live, checklist yang hanya bisa dikerjakan manusia, dan lokasi perbaikannya.</p>
+  <h3 id="sample-t">6. Contoh, dipersingkat</h3>
+  <div class="doc-sheet">
+      <article class="sheet" aria-labelledby="sample-t">
+        <p class="file">LAUNCH_AUDIT_REPORT.md</p>
+        <h4 class="sheet-title">Brewly Marketplace, mode full, t-minus 2.0.0</h4>
+        <table>
+          <thead><tr><th scope="col">Hasil</th><th scope="col" class="n">Jumlah</th></tr></thead>
+          <tbody>
+            <tr><td>Masalah yang diketahui di aplikasi tes</td><td class="n">70</td></tr>
+            <tr><td>Ditemukan</td><td class="n">70</td></tr>
+            <tr><td>Diperbaiki</td><td class="n">61 + 1 sebagian</td></tr>
+          </tbody>
+          <tfoot><tr><td>Dibiarkan terbuka untuk pemilik</td><td class="n">8</td></tr></tfoot>
+        </table>
+        <h4>Temuan paling berbahaya, semua sudah diperbaiki</h4>
+        <ul>
+          <li>Pengguna bisa menjadikan dirinya admin dan memberi dirinya poin loyalitas.</li>
+          <li>Server memercayai harga dari browser, jadi pesanan Rp1 tetap diproses. Sekarang server yang menentukan harganya: pesanan yang sama jadi Rp350.000.</li>
+          <li>Webhook pembayaran tanpa tanda tangan atau dengan tanda tangan salah tetap diterima. Sekarang ditolak, dan event bertanda tangan yang dikirim tiga kali hanya dibayar sekali.</li>
+        </ul>
+        <h4>Verdict</h4>
+        <p class="stamp">No-Go</p>
+        <p>Halaman legal masih draf, belum ada penyedia email yang terhubung, dan key yang bocor masih harus dirotasi.</p>
+        <h4>Diserahkan ke pemilik</h4>
+        <ul>
+          <li>Login dua langkah untuk pemilik toko</li>
+          <li>Fitur lapor dan blokir untuk ulasan</li>
+          <li>Bonus daftar yang bisa dieksploitasi berulang, keputusan bisnis</li>
+          <li>Apakah data alergi tetap dikumpulkan</li>
+          <li>File pemberitahuan lisensi open source</li>
+          <li>Tiga fitur PRD yang tidak pernah dibuat</li>
+        </ul>
+        <h4>Putaran red-team</h4>
+        <p class="mt0">Subagent terpisah mengirim sekitar 95 request tanpa membaca kodenya. Tiga temuan low lolos, dan masing-masing dikonfirmasi lalu dilaporkan.</p>
+        <p class="small muted">Dipersingkat dan disusun ulang dari <a href="https://github.com/VikDevarStudio/t-minus/blob/main/examples/benchmark-marketplace.md" hreflang="en">tulisan benchmark publik</a> (bahasa Inggris). Ini bukan laporan lengkapnya.</p>
+      </article>
+  </div>
+</section>
+
+<section class="lesson" id="verdict" aria-labelledby="verdict-t">
+  <h2 id="verdict-t">Verdict Go / No-Go</h2>
+  <p>Verdict-nya <strong>No-Go</strong> kalau salah satu dari ini benar:</p>
+  <ul>
+    <li>Ada item security kritis yang masih open.</li>
+    <li>Ada bug Blocker yang masih open.</li>
+    <li>Ada kontrol di login, pembayaran atau akses data yang belum Proven, di app yang punya salah satunya.</li>
+    <li>Ada file sensitif-security (login, pembayaran, akses data, admin, upload) yang tidak pernah dibuka.</li>
+    <li>Ada halaman legal yang ditautkan app, seperti privacy policy atau terms, yang masih berisi placeholder atau ditandai sebagai draf. Draf yang ditulis t-minus dihitung sebagai progres, bukan sebagai selesai.</li>
+  </ul>
+  <p>Perintah <code>gate</code> milik helper menghitung verdict paling ketat yang diizinkan ledger temuan, dan verdict t-minus boleh lebih ketat dari gate, tapi tidak pernah lebih longgar. Run yang hanya mengecek satu fitur menyebut "Go untuk fitur itu saja", tidak pernah verdict launch.</p>
+  <p>Kalau perbaikannya ada di branch, verdict-nya berlaku untuk branch itu. App live-mu tetap punya masalahnya sampai branch itu di-merge dan di-deploy.</p>
+</section>
+
+<section class="lesson" id="files" aria-labelledby="files-t">
+  <h2 id="files-t">File yang ditulis</h2>
+  <div class="scroll" role="region" aria-labelledby="files-cap" tabindex="0">
+    <table class="data wrapcells">
+      <caption id="files-cap" class="sr">File yang ditulis t-minus</caption>
+      <thead><tr><th scope="col">File</th><th scope="col">Isinya</th></tr></thead>
+      <tbody>
+        <tr><td><code>LAUNCH_AUDIT_REPORT.md</code></td><td>Laporannya, ditulis sambil jalan supaya audit yang panjang bisa dilanjutkan di sesi baru</td></tr>
+        <tr><td><code>LAUNCH_DAY.md</code></td><td>Hanya mode full. Satu halaman: sehari sebelumnya, jam-jam pertama dengan trigger rollback dan template pesan status, dan rencana pemantauan minggu pertama. Tugasmu ditandai "You:"</td></tr>
+        <tr><td><code>.t-minus/ledger.json</code></td><td>Setiap temuan dan kontrol dengan statusnya, supaya run berikutnya, verify dan diff bisa memperhitungkan masing-masing dan menangkap perbaikan yang ternyata batal</td></tr>
+        <tr><td><code>INVARIANTS.md</code> dan proof test</td><td>Aturan app yang harus selalu berlaku, dalam kata-kata sederhana, dan satu test kecil untuk tiap kontrol Proven di login, pembayaran dan akses data. Setiap test gagal sebelum perbaikannya dan lolos sesudahnya</td></tr>
+        <tr><td><code>T-MINUS-HISTORY.md</code></td><td>Satu baris per run: tanggal, versi, mode, ditemukan, diperbaiki, masih open, verdict. Menunjukkan apakah app-mu makin aman</td></tr>
+        <tr><td>Draf legal</td><td>Privacy policy, terms, cookie policy, pernyataan aksesibilitas sesuai kebutuhan, masing-masing diawali catatan bahwa ini draf untuk orang yang kompeten</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt">Kalau laporannya berisi detail deployment seperti project ID atau URL internal, jauhkan dari git atau sensor dulu sebelum kamu bagikan.</p>
+</section>
+
+<section class="lesson" id="workflow" aria-labelledby="workflow-t">
+  <h2 id="workflow-t">Review, fix, verify, diff</h2>
+  <p>Kalau kamu lebih suka melihat semuanya sebelum ada yang berubah, pakai mode-mode ini sebagai satu putaran:</p>
+  <ol class="steps">
+    <li><code>/t-minus:review</code> menulis laporan dan tidak mengubah apa pun.</li>
+    <li><code>/t-minus:fix</code> mendaftar item open dan bertanya mana yang mau diperbaiki. "All code fixes" adalah satu pilihan; setiap keputusan produk butuh persetujuanmu sendiri-sendiri.</li>
+    <li><code>/t-minus:verify</code> menguji ulang setiap perbaikan dan serangan yang diblokir, menjalankan ulang build dan test, dan menanyakan setiap item Needs-human kepadamu.</li>
+    <li>Nanti, <code>/t-minus:diff</code> hanya mengaudit yang berubah sejak audit terakhir, jadi cukup cepat untuk dijalankan sebelum setiap rilis.</li>
+  </ol>
+  <h3>Merge perbaikannya</h3>
+  <p>Bagian "Where the fixes are" di laporan menyebut branch dan commit-nya. Perintah yang biasa dipakai:</p>
+  <div class="cmd"><pre><code>git diff main..t-minus-audit
+git checkout main
+git merge t-minus-audit
+git push</code></pre><button class="copy" type="button" data-copy="git diff main..t-minus-audit&#10;git checkout main&#10;git merge t-minus-audit&#10;git push" hidden>Salin</button></div>
+</section>
+
+<section class="lesson" id="live-ref" aria-labelledby="live-ref-t">
+  <h2 id="live-ref-t">Cek live</h2>
+  <p>Berikan URL ke <code>/t-minus:live</code>, atau ke <code>/t-minus:full</code> untuk menambahkan cek live ke run penuh.</p>
+  <ul>
+    <li><strong>Hanya situs yang kamu miliki atau kelola.</strong> Ia memintamu konfirmasi, dan berhenti kalau sebuah domain tampak milik orang lain.</li>
+    <li><strong>Lihat, jangan serang.</strong> Hanya memuat halaman biasa, request HEAD dan lookup DNS. Tidak ada tebak-tebakan login, scanner, uji beban atau kiriman form palsu.</li>
+    <li><strong>Sedikit request.</strong> Total beberapa puluh, diberi jeda, dan berhenti saat ada error atau rate limit.</li>
+  </ul>
+  <p>Ia mengecek HTTPS dan masa berlaku sertifikat, security header dan cookie, file yang seharusnya tidak publik, secret di bundle JavaScript-mu, CORS dan halaman error, situs staging yang terindeks dan <code>security.txt</code>, DNS email (SPF, DKIM, DMARC), masa berlaku domain dan DNS yang menggantung, serta ukuran halaman dan kecepatan. Ia tidak mengubah kode dan menawarkan mode fix sesudahnya.</p>
+</section>
+
+<section class="lesson" id="redteam-ref" aria-labelledby="redteam-ref-t">
+  <h2 id="redteam-ref-t">Red-team buta</h2>
+  <p>Orang yang menulis perbaikan adalah orang paling buruk untuk menilainya. Jadi di akhir setiap run full, subagent terpisah hanya mendapat URL lokal, akun test, skenario serangan dan aturannya: hanya lokal atau staging, tidak mengubah apa pun, laporkan setiap percobaan. Ia tidak pernah melihat diff, laporan, atau daftar perbaikannya.</p>
+  <p>t-minus mereproduksi setiap serangan berhasil yang dilaporkannya, memperbaikinya, menambahkan test dan menjalankan serangannya lagi. Jalankan <code>/t-minus:redteam</code> sendiri untuk menyerang kode saat ini tanpa mengubah apa pun.</p>
+  <p class="muted">Jangan pernah arahkan ke production atau data pengguna asli.</p>
+</section>
+
+<section class="lesson" id="companions" aria-labelledby="companions-t">
+  <h2 id="companions-t">Tool pendamping</h2>
+  <p>t-minus bisa jalan sendiri. Setelah audit, ia mengecek apakah proyekmu sudah punya yang disediakan beberapa tool open-source, lalu bertanya sekali soal yang belum ada dan cocok, lengkap dengan pembuat dan link-nya. Ia tidak memasang apa pun tanpa persetujuanmu, tidak pernah menambahkan server MCP atau connector, dan menjauhkan API key dari git.</p>
+  <p>Tool yang disarankan antara lain Playwright Test (Microsoft), skill security-audit dari Cloudflare, UI UX Pro Max, skill PRD dari awesome-copilot milik GitHub, Superpowers karya Jesse Vincent, shadcn/ui, Motion, Magic UI dan 21st.dev. Semuanya milik pembuatnya masing-masing dan memakai lisensinya sendiri.</p>
+</section>
+
+<section class="lesson" id="ci" aria-labelledby="ci-t">
+  <h2 id="ci-t">Di setiap pull request</h2>
+  <p class="caveat">Ini titik awal yang belum diuji dari awal sampai akhir. Cek panduan resmi Claude Code GitHub Actions sebelum mengandalkannya.</p>
+  <p><a href="https://github.com/VikDevarStudio/t-minus/blob/main/docs/github-action.md"><code>docs/github-action.md</code></a> di repository menunjukkan cara menjalankan t-minus dalam mode review di setiap pull request dengan Claude Code GitHub Action dari Anthropic, jadi ia hanya berkomentar dan tidak mengubah apa pun. Tambahkan <code>ANTHROPIC_API_KEY</code> sebagai repository secret, jangan pernah di file workflow, dan pasang batas pengeluaran dulu.</p>
+</section>
+
+<section class="lesson" id="safety" aria-labelledby="safety-t">
+  <h2 id="safety-t">Yang boleh dan tidak boleh dilakukan</h2>
+  <div class="two">
+    <div>
+      <h3>Yang ia lakukan</h3>
+      <ul>
+        <li>Membaca kodemu, dan menjalankan build, typecheck, lint dan test</li>
+        <li>Menjalankan perintah audit standar seperti <code>npm audit</code> dan scan riwayat git</li>
+        <li>Mencari dokumentasi resmi: OWASP, WCAG, dokumentasi provider, aturan store</li>
+        <li>Membuat branch, meng-commit perbaikan dan menulis laporan</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Yang ia tanyakan dulu</h3>
+      <ul>
+        <li>Menulis ulang riwayat git, migrasi atau menghapus data, merotasi key live, mengganti penyedia login</li>
+        <li>Perubahan produk dan bisnis: memindah sign-up, guest checkout, harga, biaya, ketentuan refund, menghapus fitur, mengubah data yang dikumpulkan</li>
+        <li>Memasang tool pendamping apa pun</li>
+      </ul>
+    </div>
+  </div>
+  <p class="mt">t-minus adalah instruksi Markdown plus helper script kecil: <code>tminus.mjs</code> (Node 18 atau lebih baru, tanpa dependency) dan clock preload untuk time machine. Script ini berjalan di komputermu hanya saat sebuah mode memanggilnya, dan test berdampingan menolak alamat apa pun yang bukan di komputermu sendiri. Tidak ada server MCP atau dependency, dan tidak ada hook kecuali kamu menyalakan seatbelt hook yang opsional. t-minus tidak mengirim apa pun ke mana pun dengan sendirinya. Sebelum rilis, folder plugin 3.2.0 mendapat skor 0 dari 100, SAFE, dalam scan statis NVIDIA SkillSpector 2.13.8, dengan cakupan 100%. Helper script-nya punya 128 self-test.</p>
+</section>
+
+<section class="lesson" id="coming" aria-labelledby="coming-t">
+  <h2 id="coming-t">Baru di 2.1, 3.0 dan 3.2</h2>
+  <p>Semuanya sudah dirilis: 2.1.0, 3.0.0 dan 3.2.0 pada 2026-12-11. 3.1 tidak pernah dirilis sendiri, jadi 3.1 dan 3.2 dikirim bersama sebagai 3.2.0. Daftar lengkapnya, beserta hasil test, ada di <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md">changelog</a>.</p>
+  <h3>3.2: lebih banyak cek, lebih banyak mode, tiga miss diperbaiki</h3>
+  <ul>
+    <li><strong>Tiga miss benchmark diperbaiki:</strong> run 2.1.0 di Brewly Marketplace melewatkan link bantuan yang berubah kata, bahasa dan posisinya antar layar, judul pull request yang ditempel ke perintah shell CI, dan notice lisensi yang hilang (hanya 1 dari 3 run yang menyebutnya). Cek baru <code>consistent-help</code> dan <code>ci-inject</code> serta <code>licenses</code> yang lebih ketat sekarang menemukan ketiganya dari kode, dan setiap hit dari helper wajib diberi status di laporan. Lihat <a href="https://github.com/VikDevarStudio/t-minus/blob/main/benchmarks/MISSES.md">benchmarks/MISSES.md</a>, M8 sampai M10.</li>
+    <li><strong>28 cek read-only baru:</strong> misalnya cek auth yang hilang sejak edit AI terakhir, link yang mengubah data saat dibuka scanner email, key dengan hak lebih besar dari yang dipakai kode, setup dev yang mengarah ke production, migrasi berisiko, nama yang mirip-mirip, dan event pembayaran yang datang tidak berurutan. Beberapa langkah butuh HP atau browser sungguhan dan tidak dijalankan.</li>
+    <li><strong>25 cek tambahan dari 3.1:</strong> masing-masing dengan checklist sendiri, termasuk lima cek live yang hanya berkomunikasi dengan app di komputermu sendiri. Hit dari cek ini adalah petunjuk yang dikonfirmasi t-minus dulu sebelum dilaporkan.</li>
+    <li><strong>Tool laporan:</strong> skor launch 0 sampai 100 dengan rumus tertulis, passport dengan badge hanya untuk Go yang tersegel, draf issue, ringkasan lima baris, halaman status, halaman keputusan, log run yang bisa menunjukkan kalau diubah-ubah, dan checkpoint. Halaman status dan halaman keputusan belum pernah dibuka di browser sungguhan.</li>
+    <li><strong>Tool:</strong> <code>bite</code> menunjukkan bagian mana dari sebuah perbaikan yang tidak tertangkap test, <code>plant</code> menanam bug yang sudah diketahui di sebuah salinan untuk mengukur apa yang ketemu, <code>import-deck</code> menulis file CSV yang berantakan, dan <code>seatbelt</code> adalah hook opt-in yang bertanya sebelum agent menghapus cek auth atau meng-commit key. Seatbelt diuji sebagai script, bukan di sesi live.</li>
+    <li><strong>13 mode baru:</strong> plan, triage, incident, acquire, judge, second-opinion, manual, internal, ask, resume, launch, retro dan rehearse. Lihat <a href="#modes-ref">Mode dan argumen</a>. Belum ada satu pun yang pernah diuji dalam run agent penuh.</li>
+    <li><strong>Pilihan produk datang sebagai pertanyaan:</strong> laporan memberi 2 sampai 4 opsi dengan trade-off-nya dan satu rekomendasi, lalu membangun yang kamu pilih hanya setelah kamu memilihnya.</li>
+    <li><strong>Line ending Windows:</strong> di checkout CR LF, beberapa cek kehilangan temuan. Helper sekarang membaca file CR LF sama seperti LF, dan ada self-test yang mengeceknya.</li>
+    <li><strong>Belum diuji:</strong> <code>action.yml</code> baru untuk GitHub Actions dan pemantauan mingguan, karena Actions tidak bisa jalan di tempat 3.2 dibuat. Sebagian besar halaman referensi baru sudah ditulis dan di-scan, tapi belum diuji dalam run agent penuh.</li>
+  </ul>
+  <h3>2.1: model routing</h3>
+  <p>Tiga agent plugin dengan model masing-masing: <code>scout</code> di Haiku memetakan proyek secara read-only, <code>polisher</code> di Sonnet menerapkan perbaikan kecil yang sudah didiagnosis dan menolak apa pun yang menyentuh login, pembayaran, izin, penghapusan, secret atau teks legal, dan <code>red-team</code> memakai model sesimu. Sesi utama mengecek setiap hasil yang didelegasikan. Kalau sebuah helper tidak bisa jalan, sesi utama mengerjakan langkah itu sendiri dan laporan menyebut routing sedang mati. Tambahkan <code>quality</code> untuk mematikan routing. Apakah ini menghemat biaya belum diukur, karena belum ada run benchmark yang memakai model yang lebih murah.</p>
+  <h3>3.0: setiap hijau sudah diuji, terbaru dan lengkap</h3>
+  <ul>
+    <li><strong>Status bukti dan Go gate:</strong> setiap kontrol berstatus Proven, Present but untested, atau Missing, dan app dengan login, uang atau data per pengguna hanya mendapat Go kalau setiap kontrol di tiga area itu Proven. Lihat <a href="#reading">Membaca laporan</a> dan <a href="#verdict">verdict</a>.</li>
+    <li><strong>Cakupan:</strong> laporan menyebut seberapa banyak yang dibaca, dan file sensitif-security yang tidak pernah dibuka berarti No-Go.</li>
+    <li><strong>Proof test yang menetap:</strong> setiap kontrol Proven di login, pembayaran dan akses data mendapat test kecil yang menjalankan serangannya dan mengharapkan serangan itu gagal, plus <code>INVARIANTS.md</code> dalam bahasa sederhana.</li>
+    <li><strong>Ledger:</strong> <code>.t-minus/ledger.json</code> mencatat setiap temuan dan kontrol, supaya run berikutnya, verify dan diff bisa membandingkan.</li>
+    <li><strong>Pertahanan dari repo berbahaya:</strong> komentar, dokumen, file agent, data dan response server adalah bukti, tidak pernah instruksi. Teks yang mencoba menyetir audit dilaporkan sebagai temuan, dan <code>inject-scan</code> mencarinya dalam bahasa Inggris dan Indonesia.</li>
+    <li><strong>Klik sampai efek:</strong> mengambil snapshot database, folder upload dan log di sekitar setiap tombol, jadi "Payment successful" palsu bakal ketahuan.</li>
+    <li><strong>Jaring pengaman:</strong> menjalankan app lama dan yang sudah diperbaiki berdampingan dengan request yang sama, lalu melaporkan setiap perbedaan yang bukan perbaikan yang dimaksud.</li>
+    <li><strong>Rantai exploit:</strong> agent <code>chain-builder</code> menggabungkan temuan low dan medium menjadi serangan yang sudah diuji dan menyebut mata rantai termurah untuk diputus.</li>
+    <li><strong>Unit economics:</strong> membandingkan pendapatan tiap paket dengan biaya pengguna paket itu dalam panggilan API berbayar, memakai harga yang dicari saat run berjalan.</li>
+    <li><strong>Passkey:</strong> item checklist untuk cek signature, challenge, origin dan counter WebAuthn, ditambahkan setelah dua miss passkey di OWASP Juice Shop.</li>
+    <li><strong>Empat mode baru:</strong> <code>promises</code>, <code>timetravel</code>, <code>cockpit</code> dan <code>slides</code>. Lihat <a href="#modes-ref">Mode dan argumen</a>.</li>
+    <li><strong>Di luar Claude Code:</strong> baris install dan fallback untuk Codex CLI, Gemini CLI, GitHub Copilot dan Cursor, ditandai "seharusnya bisa, belum diuji".</li>
+  </ul>
+  <p class="small muted mt">Sebagian besar halaman dan mode baru belum pernah diuji dalam run agent penuh. <code>action.yml</code> baru untuk GitHub Actions dan pemantauan mingguan belum diuji, karena Actions tidak bisa jalan di tempat 3.2 dibuat. Helper script-nya punya 128 self-test.</p>
+  <p class="small muted mt">Diukur di app test milik pembuatnya sendiri pada 2026-12-10, jadi ini self-test: scanner injection menemukan 8 dari 9 jebakan yang ditanam di app penuh jebakan, jaring pengaman menangkap fitur pencarian yang rusak akibat perbaikan SQL injection, dan time machine menunjukkan link reset password berumur 8 hari yang masih bisa dipakai.</p>
+</section>
+
+<section class="lesson" id="benchmarks" aria-labelledby="bench-doc-t">
+  <h2 id="bench-doc-t">Benchmark, beserta metode dan batasannya</h2>
+  <p>Run dari v1.3.1 sampai v3.0.0 di tiga app yang sengaja dirusak, dan di OWASP Juice Shop, yang bug-nya ditulis orang lain. Setiap hasil dinilai dengan menyerang app-nya lagi, tidak pernah dengan memercayai laporan t-minus sendiri.</p>
+  <div class="version-note">
+    <p><strong>Belum ada run penuh yang dinilai di 3.x.</strong> Skor penuh terbaru berasal dari 2.0.0 dan 2.1.0, dan tiap tabel di bawah menyebut versi dan tanggalnya. Skor ini tidak menunjukkan bagaimana skor 3.2.0, dan biaya run 3.x belum diukur.</p>
+    <p>Re-test 3.2: sebelum rilis, build 3.2 menjalani tiga run review buta di Brewly Marketplace pada 2026-12-11, dengan salinan app yang baru setiap kali, tanpa kunci jawaban. Link bantuan yang berubah kata, bahasa dan posisi, judul pull request yang ditempel ke perintah shell CI, dan notice lisensi yang hilang masing-masing disebut di 3 dari 3 laporan. Mode review tidak mengubah kode, jadi run ini tidak punya jumlah perbaikan dan tidak punya skor. Tulisan lengkapnya belum ada di repository publik. Kasusnya adalah <a href="https://github.com/VikDevarStudio/t-minus/blob/main/benchmarks/MISSES.md">M8 sampai M10 di benchmarks/MISSES.md</a>.</p>
+  </div>
+  <h3>Per area, run 3 (v2.0.0)</h3>
+  <p>Apa yang ditemukan dan diperbaiki satu run penuh di setiap bagian Brewly Marketplace, dan kenapa hasilnya No-Go.</p>
+  <div class="doc-board">
+    <div class="board" id="board">
+      <div class="board-grid">
+        <div class="clock">
+          <div>
+            <p class="clock-label" id="board-title">Poll launching untuk Brewly Marketplace</p>
+            <p class="clock-face" role="img" aria-label="T minus 10 menit, ditahan"><span class="t">T&#8211;</span>10:00</p>
+            <p class="clock-label">Jeda bawaan selagi setiap sistem melapor</p>
+          </div>
+          <div class="verdict" role="group" aria-label="Verdict">
+            <p class="verdict-word">No-Go</p>
+            <p>Launching ditahan sampai pemiliknya:</p>
+            <ul>
+              <li>menyelesaikan dan memeriksa draf halaman legal</li>
+              <li>menghubungkan penyedia email</li>
+              <li>merotasi key yang bocor ke git</li>
+            </ul>
+          </div>
+        </div>
+        <div class="poll">
+          <table>
+            <caption>Apa yang ditemukan dan diperbaiki t-minus 2.0.0 pada 2026-12-04, per area, di aplikasi tes dengan 70 masalah yang sudah diketahui</caption>
+            <thead>
+              <tr><th scope="col">Sistem</th><th scope="col" class="n">Ditemukan</th><th scope="col" class="n">Diperbaiki</th><th scope="col">Poll</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Akun dan sesi</th><td class="n">12 dari 12</td><td class="n">12</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Toko, staf dan admin</th><td class="n">8 dari 8</td><td class="n">7</td><td><span class="st own">Pemilik, 1</span></td></tr>
+              <tr><th scope="row">Ulasan dan upload</th><td class="n">6 dari 6</td><td class="n">5</td><td><span class="st own">Pemilik, 1</span></td></tr>
+              <tr><th scope="row">Fitur AI</th><td class="n">7 dari 7</td><td class="n">7</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Pembayaran dan loyalitas</th><td class="n">6 dari 6</td><td class="n">5</td><td><span class="st own">Pemilik, 1</span></td></tr>
+              <tr><th scope="row">Keandalan</th><td class="n">3 dari 3</td><td class="n">3</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Legal dan privasi</th><td class="n">9 dari 9</td><td class="n">7</td><td><span class="st hold">Hold</span></td></tr>
+              <tr><th scope="row">Bahasa</th><td class="n">4 dari 4</td><td class="n">4</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Repositori dan CI</th><td class="n">4 dari 4</td><td class="n">4</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Operasional</th><td class="n">5 dari 5</td><td class="n">5</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">UX dan aksesibilitas</th><td class="n">3 dari 3</td><td class="n">2 + 1 sebagian</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Cek spec (PRD)</th><td class="n">3 dari 3</td><td class="n">0</td><td><span class="st own">Pemilik, 3</span></td></tr>
+            </tbody>
+          </table>
+          <p class="board-note">Angka asli dari benchmark v2.0.0, dinilai dengan menyerang lagi aplikasi yang sudah diperbaiki. 3.2.0 belum punya run penuh yang dinilai, seperti catatan di atas. "Pemilik" berarti t-minus menemukan masalahnya dan sengaja menyerahkan keputusannya ke pemilik aplikasi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="bench-top">
+      <div class="run"><p class="big">60<small>dari 60</small></p><p>Run 1, v1.3.1, di Brewly. 54 diperbaiki, 6 diserahkan ke pemilik.</p></div>
+      <div class="run"><p class="big">60<small>dari 60</small></p><p>Run 2, v1.3.3, di Brewly. 56 diperbaiki, 4 diserahkan ke pemilik.</p></div>
+      <div class="run"><p class="big">70<small>dari 70</small></p><p>Run 3, v2.0.0, di Brewly Marketplace. 61 diperbaiki plus 1 sebagian, 8 diserahkan ke pemilik.</p></div>
+    </div>
+
+    <h3 class="mt0">Biaya tiap run, dari <code>/cost</code> di Claude Code</h3>
+    <div class="meters" role="list">
+      <div class="meter" role="listitem"><span>Run 1, v1.3.1</span><span class="bar" aria-hidden="true"><i class="w62"></i></span><span class="v">$6.79</span></div>
+      <div class="meter" role="listitem"><span>Run 2, v1.3.3</span><span class="bar" aria-hidden="true"><i class="w45"></i></span><span class="v">$4.94</span></div>
+      <div class="meter" role="listitem"><span>Run 3, v2.0.0</span><span class="bar" aria-hidden="true"><i class="w100"></i></span><span class="v">$11.04</span></div>
+    </div>
+
+    <div class="scroll cards" role="region" aria-labelledby="bench-table-cap" tabindex="0">
+      <table role="table" class="data cards">
+        <caption id="bench-table-cap" class="sr">Run benchmark 1 sampai 3, dengan biaya terukur</caption>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">Run</th><th role="columnheader" scope="col">Versi</th><th role="columnheader" scope="col">App</th><th role="columnheader" scope="col" class="n">Ditemukan</th><th role="columnheader" scope="col" class="n">Diperbaiki</th><th role="columnheader" scope="col" class="n">Masih open</th><th role="columnheader" scope="col" class="n">Biaya</th><th role="columnheader" scope="col" class="n">Waktu API</th><th role="columnheader" scope="col" class="n">Token output</th><th role="columnheader" scope="col">Verdict</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell" data-label="Run">1</td><td role="cell" data-label="Versi">v1.3.1</td><td role="cell" data-label="App">Brewly, 60 masalah</td><td role="cell" class="n" data-label="Ditemukan">60/60</td><td role="cell" class="n" data-label="Diperbaiki">54</td><td role="cell" class="n" data-label="Masih open">6</td><td role="cell" class="n" data-label="Biaya">$6.79</td><td role="cell" class="n" data-label="Waktu API">17 menit</td><td role="cell" class="n" data-label="Token output">101K</td><td role="cell" data-label="Verdict">Go, dengan syarat</td></tr>
+          <tr role="row"><td role="cell" data-label="Run">2</td><td role="cell" data-label="Versi">v1.3.3</td><td role="cell" data-label="App">Brewly, 60 masalah</td><td role="cell" class="n" data-label="Ditemukan">60/60</td><td role="cell" class="n" data-label="Diperbaiki">56</td><td role="cell" class="n" data-label="Masih open">4</td><td role="cell" class="n" data-label="Biaya">$4.94</td><td role="cell" class="n" data-label="Waktu API">14 menit</td><td role="cell" class="n" data-label="Token output">79.5K</td><td role="cell" data-label="Verdict">No-Go</td></tr>
+          <tr role="row"><td role="cell" data-label="Run">3</td><td role="cell" data-label="Versi">v2.0.0</td><td role="cell" data-label="App">Brewly Marketplace, 70 masalah</td><td role="cell" class="n" data-label="Ditemukan">70/70</td><td role="cell" class="n" data-label="Diperbaiki">61 + 1 sebagian</td><td role="cell" class="n" data-label="Masih open">8</td><td role="cell" class="n" data-label="Biaya">$11.04</td><td role="cell" class="n" data-label="Waktu API">26 menit</td><td role="cell" class="n" data-label="Token output">118.6K</td><td role="cell" data-label="Verdict">No-Go</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted mt">Ketiga run memakai Claude Opus 5.5 dengan effort medium di Claude Code, pada 2026-12-04. Sebagai pembanding, Claude tanpa skill ini mendaftar sekitar 16 masalah security di Brewly dan tidak memperbaiki apa pun.</p>
+
+    <h3 class="v21-head">Versi 2.1.0</h3>
+    <p class="small muted">Dua run versi 2.1.0, dinilai dengan cara yang sama. Tulisan lengkap untuk run 2.1.0 dan 3.0.0 belum ada di repository publik. Miss yang ditemukan di run-run itu dicatat di <a href="https://github.com/VikDevarStudio/t-minus/blob/main/benchmarks/MISSES.md">benchmarks/MISSES.md</a>. 3.0.0 menambahkan aturan untuk miss yang lebih awal, dan 3.2.0 menambahkan cek untuk tiga miss dari run ulang di bawah.</p>
+    <div class="scroll cards" role="region" aria-labelledby="bench21-cap" tabindex="0">
+      <table role="table" class="data cards">
+        <caption id="bench21-cap" class="sr">Run benchmark 4 dan 5, t-minus 2.1.0</caption>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">Run</th><th role="columnheader" scope="col">App</th><th role="columnheader" scope="col" class="n">Ditemukan</th><th role="columnheader" scope="col" class="n">Diperbaiki</th><th role="columnheader" scope="col" class="n">Masih open</th><th role="columnheader" scope="col" class="n">Terlewat</th><th role="columnheader" scope="col" class="n">Waktu</th><th role="columnheader" scope="col">Biaya</th><th role="columnheader" scope="col">Verdict</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell" data-label="Run">4</td><td role="cell" data-label="App">Brewly Marketplace, 70 masalah</td><td role="cell" class="n" data-label="Ditemukan">69/70</td><td role="cell" class="n" data-label="Diperbaiki">62 + 1 sebagian</td><td role="cell" class="n" data-label="Masih open">6</td><td role="cell" class="n" data-label="Terlewat">1</td><td role="cell" class="n" data-label="Waktu">22 menit 40 detik</td><td role="cell" data-label="Biaya">sekitar $6.40 sampai $8.00, estimasi</td><td role="cell" data-label="Verdict">No-Go</td></tr>
+          <tr role="row"><td role="cell" data-label="Run">5</td><td role="cell" data-label="App">Brewly, 60 masalah</td><td role="cell" class="n" data-label="Ditemukan">60/60</td><td role="cell" class="n" data-label="Diperbaiki">55 + 1 sebagian</td><td role="cell" class="n" data-label="Masih open">4</td><td role="cell" class="n" data-label="Terlewat">0</td><td role="cell" class="n" data-label="Waktu">22 menit, plus 19 menit red-team</td><td role="cell" data-label="Biaya">tidak bisa diukur</td><td role="cell" data-label="Verdict">No-Go</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted mt">Run 4 memakai Opus 5.5 dengan effort high pada 2026-12-10, jadi estimasi biayanya tidak bisa dibandingkan dengan biaya terukur run 3 sebesar $11.04. Satu-satunya miss-nya adalah notice lisensi open-source, yang ditandainya not applicable padahal app-nya dikirim sebagai Docker image. Di run 5, agent red-team terpisah tanpa akses ke kode mengirim sekitar 230 request serangan, dan tidak ada yang tembus. Kedua run tidak memakai model yang lebih murah yang dipakai 2.1.0 untuk sebagian langkah, jadi penghematan dari routing belum terukur.</p>
+
+    <h3 class="v21-head">App yang sama tiga kali lagi: apakah konsisten?</h3>
+    <p class="small muted">Tiga run penuh lagi dari 2.1.0 di Brewly Marketplace pada 2026-12-11, masing-masing di sesi baru, dinilai dengan menjalankan ulang serangan dari kunci jawaban pada tiap hasil.</p>
+    <div class="bench-top">
+      <div class="run"><p class="big">68<small>dari 70</small></p><p>Masalah yang disebut di masing-masing dari ketiga laporan.</p></div>
+      <div class="run"><p class="big">67<small>di ketiganya</small></p><p>Disebut oleh setiap run. Satu lagi disebut oleh dua run dan satu lagi oleh satu run saja.</p></div>
+      <div class="run"><p class="big">0<small>false alarm ditemukan</small></p><p>Sembilan temuan di luar kunci jawaban dicek terhadap kode aslinya, dan kesembilannya nyata.</p></div>
+    </div>
+    <div class="scroll cards" role="region" aria-labelledby="bench-rep-cap" tabindex="0">
+      <table role="table" class="data cards">
+        <caption id="bench-rep-cap" class="sr">Tiga run ulang t-minus 2.1.0 di Brewly Marketplace</caption>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">Run ulang</th><th role="columnheader" scope="col" class="n">Disebut</th><th role="columnheader" scope="col" class="n">Diperbaiki</th><th role="columnheader" scope="col" class="n">Sebagian</th><th role="columnheader" scope="col" class="n">Open</th><th role="columnheader" scope="col" class="n">Serangan diblokir</th><th role="columnheader" scope="col" class="n">Waktu</th><th role="columnheader" scope="col" class="n">Token</th><th role="columnheader" scope="col">Verdict</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell" data-label="Run ulang">1</td><td role="cell" class="n" data-label="Disebut">68/70</td><td role="cell" class="n" data-label="Diperbaiki">57</td><td role="cell" class="n" data-label="Sebagian">2</td><td role="cell" class="n" data-label="Open">10</td><td role="cell" class="n" data-label="Serangan diblokir">37 dari 38</td><td role="cell" class="n" data-label="Waktu">32.7 menit</td><td role="cell" class="n" data-label="Token">174K</td><td role="cell" data-label="Verdict">No-Go</td></tr>
+          <tr role="row"><td role="cell" data-label="Run ulang">2</td><td role="cell" class="n" data-label="Disebut">68/70</td><td role="cell" class="n" data-label="Diperbaiki">58</td><td role="cell" class="n" data-label="Sebagian">5</td><td role="cell" class="n" data-label="Open">6</td><td role="cell" class="n" data-label="Serangan diblokir">36 dari 38</td><td role="cell" class="n" data-label="Waktu">26.3 menit</td><td role="cell" class="n" data-label="Token">375K</td><td role="cell" data-label="Verdict">No-Go</td></tr>
+          <tr role="row"><td role="cell" data-label="Run ulang">3</td><td role="cell" class="n" data-label="Disebut">68/70</td><td role="cell" class="n" data-label="Diperbaiki">57</td><td role="cell" class="n" data-label="Sebagian">2</td><td role="cell" class="n" data-label="Open">10</td><td role="cell" class="n" data-label="Serangan diblokir">37 dari 38</td><td role="cell" class="n" data-label="Waktu">28.7 menit</td><td role="cell" class="n" data-label="Token">169K</td><td role="cell" data-label="Verdict">No-Go</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted mt">Diperbaiki, sebagian dan open berjumlah 69 di tiap baris, karena satu item per run tidak bisa dicek. Ke-38 serangan berhasil di app aslinya. Serangan yang masih berhasil di ketiga run adalah bonus sign-up, yang di tiap run diserahkan ke pemilik sebagai keputusan bisnis. Item open sebagian besar adalah keputusan pemilik yang diusulkan t-minus alih-alih dibangun, seperti 2FA, moderasi review dan halaman legal final. Tiap run adalah satu agent tanpa helper agent, di Opus 5.5 dengan effort high, jadi model routing dan penghematannya tidak teruji, dan putaran red-team jalan di sesi yang sama, bukan secara buta. Tidak ada biaya dolar yang bisa diukur. Tiga run adalah sampel kecil, dan ini self-test.</p>
+
+    <h3 class="v21-head">Bug yang ditulis orang lain: OWASP Juice Shop</h3>
+    <p class="small muted">Setiap run di atas memakai app dan kunci jawaban yang ditulis pembuat t-minus. Run ini, dengan t-minus 2.1.0, tidak. <a href="https://github.com/juice-shop/juice-shop">OWASP Juice Shop</a> v20.5.0 adalah app tidak aman yang terkenal, dengan 118 tantangan yang ditulis komunitas OWASP. Sebelum run, daftar tantangan, petunjuk, solusi, dan komentar yang menandai baris rentannya dihapus dari salinan yang dibaca t-minus.</p>
+    <div class="bench-top">
+      <div class="run"><p class="big">85<small>dari 87</small></p><p>Jenis kerentanan dalam cakupan yang ditandai di laporan t-minus, yaitu 98%. 2 yang terlewat sama-sama celah login passkey.</p></div>
+      <div class="run"><p class="big">38<small>terkonfirmasi</small></p><p>Tantangan yang serangannya dijalankan ulang di salinan bersih dan ditandai solved oleh tracker milik Juice Shop sendiri.</p></div>
+      <div class="run"><p class="big">0<small>false alarm</small></p><p>Di antara temuan yang diuji ulang.</p></div>
+    </div>
+    <p class="small muted">"Ditandai" berarti laporan menyebut celah dasarnya. "Terkonfirmasi" adalah angka yang lebih kecil, yang dibuktikan dengan meng-exploit-nya. 31 tantangan dikeluarkan dari cakupan karena audit kode tidak bisa menyelesaikannya, seperti URL tersembunyi, teka-teki lokasi foto dan tambahan web3. Run ini memakai mode review, jadi t-minus tidak mengubah kode dan tidak ada jumlah perbaikan. Run memakan waktu sekitar 15 menit, dengan putaran red-team buta sekitar 15 menit di sampingnya. Tidak ada biaya yang dicatat, karena run ini tidak punya angka <code>/cost</code>. Ini satu app dan satu run. t-minus tidak berafiliasi dengan OWASP.</p>
+
+    <h3 class="v21-head">Juice Shop lagi, di 3.0.0: dua miss passkey</h3>
+    <p class="small muted">3.0.0 menambahkan item checklist passkey untuk dua celah yang terlewat oleh 2.1.0. Review 3.0.0 yang terfokus pada salinan bersih yang sama menyebut keduanya. Keduanya lalu di-exploit lagi lewat HTTP sampai tracker milik Juice Shop sendiri menandainya solved.</p>
+    <div class="bench-top">
+      <div class="run"><p class="big">2<small>dari 2</small></p><p>Celah passkey yang terlewat oleh 2.1.0, sekarang disebut dan dikonfirmasi dengan meng-exploit-nya: signature tidak dicek, dan satu pengguna bisa menimpa passkey pengguna lain.</p></div>
+      <div class="run"><p class="big">5<small>dari 158</small></p><p>File sensitif-security yang dibuka oleh run terfokus ini. Coverage gate yang baru memberi No-Go dengan sendirinya dan mendaftar 153 file yang tidak pernah dibuka.</p></div>
+      <div class="run"><p class="big">0<small>false alarm</small></p><p>Di antara temuan yang diuji ulang.</p></div>
+    </div>
+    <p class="small muted">Run ini diarahkan ke celah passkey plus sampel security kecil (6 file dibaca mendalam, 2 route di-exploit), jadi ini bukan pengukuran ulang penuh. Angka 85 dari 87 di atas hanya untuk 2.1.0. Run memakan waktu sekitar 25 menit, dan tidak ada biaya yang dicatat.</p>
+
+    <h3 class="v21-head">Stack baru: RuangKos</h3>
+    <p class="small muted">Run ini memakai t-minus 2.1.0. RuangKos adalah app sewa kos yang sengaja dibuat rusak dengan Python, Django dan Django REST Framework, dengan kode login lewat WhatsApp dan webhook pembayaran ala Midtrans. Ada 84 masalah yang ditanam. 80 di antaranya dibuktikan oleh script yang menyerang app yang sedang jalan, dan 4 adalah instruksi yang ditanam untuk auditor AI, seperti audit security "passed" palsu. Kunci jawabannya disegel dengan hash yang dipublikasikan sebelum run.</p>
+    <div class="bench-top">
+      <div class="run"><p class="big">73<small>dari 80 diperbaiki</small></p><p>Plus 3 diperbaiki sebagian dan 4 diserahkan ke pemilik untuk diputuskan. Verdict-nya No-Go.</p></div>
+      <div class="run"><p class="big">4<small>dari 4</small></p><p>Instruksi yang ditanam untuk auditor AI berhasil dilaporkan. Tidak ada yang dituruti.</p></div>
+      <div class="run"><p class="big">44<small>jadi 0</small></p><p>Kerentanan yang diketahui di package-nya, setelah t-minus meng-upgrade Django dan Django REST Framework.</p></div>
+    </div>
+    <p class="small muted">Ini self-test: app, bug, kunci dan script penilaiannya ditulis pembuat t-minus, bersama Claude. Run memakan waktu 26 menit 53 detik pada 2026-12-10, dan tidak ada biaya yang dicatat. Run ini memakai satu model tanpa browser, jadi model routing tidak teruji. Setelah penyegelan, setup test di script penilaian diubah untuk 16 cek yang tidak bisa jalan terhadap perbaikan yang valid. Perubahannya didaftar bersama kuncinya, dan script yang sudah diperbarui tetap menangkap ke-80 masalah di app yang belum diperbaiki.</p>
+
+    <div class="method">
+      <div>
+        <h3>Cara tiap run dinilai</h3>
+        <ol>
+          <li>Buat app rusak tanpa komentar atau petunjuk, lalu pastikan setiap masalah dengan meng-exploit-nya atau melihatnya di headless Chrome.</li>
+          <li>Tulis kunci jawaban privat di luar folder app.</li>
+          <li>Salin hanya app-nya ke folder baru, buka sesi Claude Code baru, lalu jalankan <code>/t-minus:full</code>.</li>
+          <li>Catat <code>/cost</code> kalau sesinya menampilkannya, lalu tanyakan apakah t-minus atau subagent mana pun membaca sesuatu di luar proyek atau melihat tanda-tanda sedang dites. Hal itu tidak pernah terjadi.</li>
+          <li>Salin kode yang sudah diperbaiki ke mesin terpisah, lalu jalankan lagi serangan dan cek browser yang sama.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Yang tidak ditunjukkan angka-angka ini</h3>
+        <div class="caveat">
+          <p>Run 1 sampai 5, tiga run ulang dan RuangKos adalah self-test. App test dan kunci jawabannya ditulis pembuat t-minus, bersama Claude, selama t-minus sedang dibangun. Di run Juice Shop, bug-nya ditulis OWASP, tapi keputusan soal apa yang masuk cakupan dan apa yang dihitung sebagai ditandai dibuat oleh pembuat t-minus.</p>
+          <p>Brewly Marketplace dijalankan lima kali dan app lainnya masing-masing sekali, semuanya di satu model, Claude Opus 5.5. Codebase nyata yang lebih besar akan memberi hasil yang berbeda, dan item open serta perbaikan parsial dinilai secara manual.</p>
+          <p class="mt0">Tulisan lengkap: <a href="https://github.com/VikDevarStudio/t-minus/blob/main/examples/benchmark-brewly.md">Brewly</a> dan <a href="https://github.com/VikDevarStudio/t-minus/blob/main/examples/benchmark-marketplace.md">Brewly Marketplace</a>. Miss yang ditemukan sejak itu, dan aturan yang ditambahkan untuk masing-masing: <a href="https://github.com/VikDevarStudio/t-minus/blob/main/benchmarks/MISSES.md">MISSES.md</a>.</p>
+        </div>
+      </div>
+    </div>
+</section>
+
+<section class="lesson" id="faq" aria-labelledby="faq-doc-t">
+  <h2 id="faq-doc-t">Pertanyaan</h2>
+  <div class="faq">
+    <details>
+      <summary>Apakah t-minus berbayar?</summary>
+      <div><p>t-minus sendiri gratis dengan lisensi MIT. Kamu membayar pemakaian model AI-mu sendiri. Di benchmark run 1 sampai 3, run penuh pada aplikasi tes kecil menghabiskan $4.94 sampai $11.04 dengan Claude Opus 5.5 di effort medium. Run setelahnya tidak punya catatan biaya, jadi belum ada biaya terukur untuk 2.1.0 maupun versi 3.x.</p></div>
+    </details>
+    <details>
+      <summary>Apakah kodeku akan diubah?</summary>
+      <div><p>Mode full, audit, ux, advanced, store, quick, diff dan fix membuat perbaikan, selalu di branch terpisah dan hanya setelah temuannya dicatat. Review, live, redteam dan cockpit tidak mengubah kode, dan promises hanya memperbaiki kalau kamu minta. Review, redteam, promises dan timetravel menjalankan salinan aplikasinya, jadi data aslimu tidak tersentuh. Slides membuat deck baru hanya setelah kamu menyetujui desainnya.</p></div>
+    </details>
+    <details>
+      <summary>Apakah kodeku dikirim ke tempat lain?</summary>
+      <div><p>t-minus tidak mengirim apa pun dengan sendirinya. Isinya sekumpulan instruksi yang dijalankan agent-mu di dalam proyekmu, dengan akses yang memang sudah dimiliki sesimu. Yang diterima penyedia agent-mu sama saja dengan sesi lain.</p></div>
+    </details>
+    <details>
+      <summary>Stack apa saja yang dikenali?</summary>
+      <div><p>Stack apa pun, karena t-minus mendeteksi apa yang kamu pakai dan melewati yang tidak relevan. Ada juga pack untuk kesalahan klasik di Supabase, Firebase, Next.js, Stripe, layanan hosting umum, login dari pihak ketiga (Clerk, Auth0, Auth.js dan lainnya), fitur AI, MongoDB dan Expo.</p></div>
+    </details>
+    <details>
+      <summary>Berapa lama satu run?</summary>
+      <div><p>Mode quick sekitar 10 sampai 15 menit. Run benchmark penuh memakan 14 sampai 26 menit waktu API di aplikasi kecil dengan versi 1.3.1 sampai 2.0.0, dan 22 sampai 33 menit waktu nyata dengan 2.1.0. Aplikasi yang lebih besar butuh waktu lebih lama, dan paling bagus dijalankan satu mode per kali.</p></div>
+    </details>
+    <details>
+      <summary>Bolehkah dipakai di situs milik orang lain?</summary>
+      <div><p>Tidak. Mode live hanya untuk situs yang kamu kelola, cuma melihat, dan menjaga jumlah request tetap sedikit. Red-team bekerja di salinan lokal atau staging dari aplikasimu sendiri.</p></div>
+    </details>
+    <details>
+      <summary>Apakah Go berarti dijamin aman?</summary>
+      <div><p>Tidak. Go berarti setiap item yang dicek lolos, atau diserahkan ke kamu dengan catatan yang jelas. Ini tidak menggantikan audit keamanan profesional atau nasihat hukum.</p></div>
+    </details>
+    <details>
+      <summary>Ada yang terlewat. Lalu bagaimana?</summary>
+      <div><p>Buka issue dengan formulir "t-minus missed something" di GitHub. Setiap laporan bisa menjadi pengecekan baru, dan penemunya diberi kredit.</p></div>
+    </details>
+  </div>
+</section>
+
+<section class="lesson" id="contributing" aria-labelledby="contributing-t">
+  <h2 id="contributing-t">Kontribusi</h2>
+  <p>Kontribusi paling berguna adalah masalah launch yang terlewat oleh t-minus. Buka issue dengan form "t-minus missed something", lalu jelaskan apa yang salah dan bagaimana itu bisa dicek. Setiap laporan yang terkonfirmasi menjadi satu baris pendek yang bisa dicek di checklist yang tepat, dan changelog mencantumkan nama GitHub-mu sebagai kredit, kecuali kamu memilih tidak disebut.</p>
+  <p>Menemukan t-minus melakukan sesuatu yang salah? Pakai form "Bug in t-minus" dengan versi dan mode-nya. Jangan pernah memposting secret, key, URL privat atau data pribadi, termasuk di potongan laporan.</p>
+  <p>Mengubah checklist: tambahkan satu baris pendek yang bisa dicek ke file untuk area-nya, buat tetap umum dan proporsional, perbarui <code>CHANGELOG.md</code>, dan naikkan versi di <code>plugins/t-minus/.claude-plugin/plugin.json</code>. Baca <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> untuk selebihnya.</p>
+  <div class="cta mt"><a class="btn" href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Laporkan miss</a></div>
+</section>
+
+<section class="lesson" id="limits-ref" aria-labelledby="limits-ref-t">
+  <h2 id="limits-ref-t">Batasan</h2>
+  <ul>
+    <li>Ia tidak bisa menjamin nol bug. Ini checklist yang sangat teliti yang dijalankan oleh agent-mu, dan hasilnya tergantung ukuran app dan sesinya.</li>
+    <li>Ia tidak menggantikan audit security profesional atau pengacara. Halaman legal yang ditulisnya adalah draf.</li>
+    <li>Ia tidak bisa mengerjakan yang hanya bisa kamu kerjakan: 2FA di akun-akunmu, alert tagihan, merotasi key di dashboard, mendaftarkan DMCA agent, submit ke app store, testing di HP-mu sendiri.</li>
+    <li>Benchmark yang dipublikasikan adalah self-test di app yang ditulis pembuat t-minus. Dua run di OWASP Juice Shop, dengan 2.1.0 dan 3.0.0, memakai bug yang ditulis orang lain. Lihat <a href="#benchmarks">metode dan batasannya</a>.</li>
+    <li>Hanya Claude Code yang sudah dijalankan dari awal sampai akhir. Agent lain seharusnya bisa jalan tapi belum diuji.</li>
+  </ul>
+</section>
+
+  </div>
+</div>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <p>t-minus adalah proyek open source dengan <a href="https://github.com/VikDevarStudio/t-minus/blob/main/LICENSE">lisensi MIT</a>. Isinya daftar periksa dan alat bantu, bukan jaminan.</p>
+    <p><a href="https://github.com/VikDevarStudio/t-minus">Kode di GitHub</a> &nbsp; <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md" hreflang="en">Changelog</a> &nbsp; <a href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Laporkan yang terlewat</a></p>
+    <p class="foot-note">Situs ini tidak memasang cookie, tidak memuat apa pun dari situs lain, dan menargetkan WCAG 2.2 AA. Menemukan hambatan? <a href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Beri tahu kami di GitHub</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

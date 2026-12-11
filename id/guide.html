@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Panduan lapangan: apa yang ditangkap t-minus | t-minus</title>
+<meta name="claude:search" content="Field guide for t-minus, an open-source pre-launch audit skill. Twelve classic launch problems in AI-built apps, each with broken code, fixed code and how t-minus proves the fix. Styled like a launch checklist with orange and green code panels.">
+<meta name="description" content="Dua belas masalah klasik saat launch di aplikasi buatan AI, dari mengganti ID di URL sampai tracker yang jalan sebelum ada persetujuan. Masing-masing dengan kode yang rusak, kode yang sudah diperbaiki, dan cara t-minus membuktikan perbaikannya.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e3e4df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://t-minus.dev/id/guide.html">
+<link rel="alternate" hreflang="en" href="https://t-minus.dev/guide.html">
+<link rel="alternate" hreflang="id" href="https://t-minus.dev/id/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://t-minus.dev/guide.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="t-minus">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Panduan lapangan: apa yang ditangkap t-minus">
+<meta property="og:description" content="Audit pra-launch open-source untuk aplikasi buatan AI. Keamanan, hukum, keandalan, UX, aksesibilitas, desain dan SEO, satu putaran red-team buta, lalu laporan Go / No-Go.">
+<meta property="og:url" content="https://t-minus.dev/id/guide.html">
+<meta property="og:image" content="https://t-minus.dev/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo t-minus dengan tulisan berbahasa Inggris: The countdown before you ship. Open-source pre-launch audit for Claude Code. Go or No-Go, every fix tested.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke isi</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Beranda t-minus">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" fill="#0e1116"/><path fill="#f4f1ea" d="M249 280h242v58h-87v284h-67V338h-88zM527 448h252v54H527z"/><rect x="269" y="714" width="486" height="46" rx="23" fill="#ff5a1f"/></svg>
+      t-minus
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Utama">
+      <a href="./#examples">Contoh</a>
+      <a href="./#how">Cara kerja</a>
+      <a href="./#install">Pasang</a>
+      <a href="docs.html">Dokumentasi</a>
+      <a href="guide.html" aria-current="page">Panduan lapangan</a>
+      <a class="nav-gh" href="https://github.com/VikDevarStudio/t-minus">GitHub</a>
+    </nav>
+    <a class="lang" href="../guide.html" hreflang="en" lang="en">English</a>
+    <a class="gh" href="https://github.com/VikDevarStudio/t-minus">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<header class="guide-head">
+  <div class="wrap">
+    <h1>Apa yang ditangkap t-minus, dan cara memperbaikinya</h1>
+    <p class="lede mt">Dua belas masalah klasik saat launch di aplikasi buatan AI. Tiap masalah punya kode yang rusak, kode yang sudah diperbaiki, dan tes yang dijalankan t-minus untuk membuktikan perbaikannya benar-benar bertahan.</p>
+    <p class="muted">Contohnya pendek dan dibuat untuk belajar, jadi sesuaikan dengan stack kamu. Semua pengecekan bisa dilihat terbuka di <a href="https://github.com/VikDevarStudio/t-minus/tree/main/plugins/t-minus/skills/t-minus/references">checklist t-minus</a>. Di mode review, t-minus melaporkan masalah ini dengan saran perbaikan dan tidak mengubah apa pun.</p>
+  </div>
+</header>
+<div class="guide-layout wrap">
+  <aside class="toc">
+    <nav aria-labelledby="toc-title">
+      <h2 id="toc-title">Pelajaran</h2>
+      <ol>
+<li><a href="#idor"><span class="area">Keamanan</span>Ganti ID di URL, langsung lihat data orang lain</a></li>
+<li><a href="#price"><span class="area">Keamanan</span>Ubah harga sebelum bayar</a></li>
+<li><a href="#webhook"><span class="area">Keamanan</span>Palsukan pembayaran dengan satu request</a></li>
+<li><a href="#double-tap"><span class="area">Keandalan</span>Tap Pay dua kali, kena tagih dua kali</a></li>
+<li><a href="#xss"><span class="area">Keamanan</span>Script yang disembunyikan di ulasan</a></li>
+<li><a href="#secret"><span class="area">Keamanan</span>Secret key yang ikut terkirim ke semua pengunjung</a></li>
+<li><a href="#rls"><span class="area">Keamanan</span>Tabel database yang bisa dibaca siapa saja</a></li>
+<li><a href="#reset"><span class="area">Keamanan</span>Link reset password yang malah mengarah ke penyerang</a></li>
+<li><a href="#csv"><span class="area">Keamanan</span>Sel spreadsheet yang jalan saat admin membukanya</a></li>
+<li><a href="#consent"><span class="area">Hukum</span>Tracker yang dimuat sebelum ada yang setuju</a></li>
+<li><a href="#labels"><span class="area">Aksesibilitas</span>Form yang cuma bisa dipakai kalau kamu bisa melihat</a></li>
+<li><a href="#errors"><span class="area">UX</span>Pesan error yang cuma bilang &quot;Failed&quot;</a></li>
+      </ol>
+    </nav>
+  </aside>
+  <div>
+<article class="lesson" id="idor" aria-labelledby="idor-t">
+  <p class="lesson-meta"><span class="area-tag">Keamanan</span> <span>Skenario serangan 2 dari 35</span> <span>Pelajaran 1 dari 12</span></p>
+  <h2 id="idor-t">Ganti ID di URL, langsung lihat data orang lain</h2>
+  <p class="story">Halaman pesanan kamu dimuat dari <code>/api/orders/1041</code>. Ganti jadi 1040, dan server mengembalikan pesanan orang asing, lengkap dengan alamatnya. Route-nya mengecek kamu sudah login, tapi tidak pernah mengecek apakah pesanan itu milikmu.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="idor-bad-c">
+      <figcaption class="code-h" id="idor-bad-c"><span class="lbl-bad">Sebelum: JavaScript (Express)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code>app.get("/api/orders/:id", requireLogin, async (req, res) =&gt; {
+  <mark>const order = await db.orders.findById(req.params.id);</mark>
+  res.json(order);
+});</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="idor-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="idor-good-c">Sesudah: JavaScript (Express)</span><button class="copy" type="button" data-copy-target="idor-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="idor-good-src">app.get("/api/orders/:id", requireLogin, async (req, res) =&gt; {
+  const order = await db.orders.findOne({
+    id: req.params.id,
+    <mark>userId: req.user.id, // only the signed-in user's own orders</mark>
+  });
+  if (!order) return res.status(404).json({ error: "Order not found" });
+  res.json(order);
+});</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Login sebagai dua user tes, lalu meminta pesanan user pertama sebagai user kedua. Perbaikan dianggap lolos hanya kalau request itu mendapat 404.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>security.md, bagian 2.3</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>audit</code>, <code>quick</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="price" aria-labelledby="price-t">
+  <p class="lesson-meta"><span class="area-tag">Keamanan</span> <span>Skenario serangan 4 dari 35</span> <span>Pelajaran 2 dari 12</span></p>
+  <h2 id="price-t">Ubah harga sebelum bayar</h2>
+  <p class="story">Checkout mengirim total keranjang dari browser, dan server langsung percaya. Siapa pun yang punya developer tools di browser bisa membeli pesanan Rp350.000 seharga Rp1, atau memesan minus satu item untuk dapat refund. Di benchmark v2.0, bug persis seperti ini tertangkap dan diperbaiki.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="price-bad-c">
+      <figcaption class="code-h" id="price-bad-c"><span class="lbl-bad">Sebelum: JavaScript (Express)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code>app.post("/api/checkout", requireLogin, async (req, res) =&gt; {
+  <mark>const { items, total } = req.body; // total comes from the browser</mark>
+  const session = await payments.createCheckout({ amount: total, items });
+  res.json({ url: session.url });
+});</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="price-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="price-good-c">Sesudah: JavaScript (Express)</span><button class="copy" type="button" data-copy-target="price-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="price-good-src">app.post("/api/checkout", requireLogin, async (req, res) =&gt; {
+  let total = 0;
+  for (const { productId, qty } of req.body.items) {
+    if (!Number.isInteger(qty) || qty &lt; 1 || qty &gt; 50) {
+      return res.status(400).json({ error: "Quantity must be 1 to 50" });
+    }
+    const product = await db.products.findById(productId);
+    if (!product) return res.status(400).json({ error: "Unknown product" });
+    <mark>total += product.price * qty; // price from the database, never the browser</mark>
+  }
+  const session = await payments.createCheckout({ amount: total, items: req.body.items });
+  res.json({ url: session.url });
+});</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Mengirim checkout dengan total yang diubah, jumlah negatif dan jumlah nol, lalu mengecek nominal yang diminta untuk ditagih oleh payment provider.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>security.md, bagian 2.6</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>audit</code>, <code>quick</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="webhook" aria-labelledby="webhook-t">
+  <p class="lesson-meta"><span class="area-tag">Keamanan</span> <span>Skenario serangan 6 dari 35</span> <span>Pelajaran 3 dari 12</span></p>
+  <h2 id="webhook-t">Palsukan pembayaran dengan satu request</h2>
+  <p class="story">Webhook pembayaran menandai pesanan sebagai lunas, tapi tidak pernah mengecek apakah request itu memang dikirim oleh payment provider. Siapa pun yang menemukan URL-nya bisa mengirim event "pembayaran selesai" palsu dan mendapat barangnya. Provider juga mengirim ulang webhook, jadi event asli yang sama bisa datang dua kali.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="webhook-bad-c">
+      <figcaption class="code-h" id="webhook-bad-c"><span class="lbl-bad">Sebelum: JavaScript (Express, Stripe)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code>app.post("/webhooks/stripe", express.json(), async (req, res) =&gt; {
+  <mark>const event = req.body; // anyone can send this</mark>
+  if (event.type === "checkout.session.completed") {
+    await markOrderPaid(event.data.object.metadata.orderId);
+  }
+  res.sendStatus(200);
+});</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="webhook-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="webhook-good-c">Sesudah: JavaScript (Express, Stripe)</span><button class="copy" type="button" data-copy-target="webhook-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="webhook-good-src">app.post("/webhooks/stripe", express.raw({ type: "application/json" }), async (req, res) =&gt; {
+  let event;
+  try {
+    <mark>event = stripe.webhooks.constructEvent(</mark>
+      <mark>req.body, req.headers["stripe-signature"], process.env.STRIPE_WEBHOOK_SECRET);</mark>
+  } catch {
+    return res.sendStatus(400); // unsigned or wrongly signed
+  }
+  // A unique index on the event id: a retried event is handled once
+  <mark>if (!(await db.webhookEvents.insertIfNew(event.id))) return res.sendStatus(200);</mark>
+  if (event.type === "checkout.session.completed") {
+    const s = event.data.object;
+    await markOrderPaid(s.metadata.orderId, s.amount_total); // checks the amount too
+  }
+  res.sendStatus(200);
+});</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Mengirim event tanpa signature, satu dengan signature yang salah, satu dengan signature yang benar sebanyak tiga kali, dan satu yang ber-signature tapi nominalnya salah. Hanya satu pesanan yang boleh lunas, dan cuma sekali.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>stacks/stripe.md dan security.md, bagian 2.6</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>audit</code>, <code>quick</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="double-tap" aria-labelledby="double-tap-t">
+  <p class="lesson-meta"><span class="area-tag">Keandalan</span> <span>Pelajaran 4 dari 12</span></p>
+  <h2 id="double-tap-t">Tap Pay dua kali, kena tagih dua kali</h2>
+  <p class="story">Di koneksi yang lambat, sepertinya tidak terjadi apa-apa, jadi orang menekan lagi. Tiap tap mengirim pesanan baru. Perbaikannya ada dua bagian: tombolnya menahan tap kedua selama tap pertama masih diproses, dan server menganggap request berulang dengan key yang sama sebagai pesanan yang sama.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="double-tap-bad-c">
+      <figcaption class="code-h" id="double-tap-bad-c"><span class="lbl-bad">Sebelum: JavaScript (browser)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code>payButton.addEventListener("click", async () =&gt; {
+  <mark>await fetch("/api/orders", { method: "POST", body: JSON.stringify(cart) });</mark>
+  showSuccess();
+});</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="double-tap-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="double-tap-good-c">Sesudah: JavaScript (browser)</span><button class="copy" type="button" data-copy-target="double-tap-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="double-tap-good-src">const orderKey = crypto.randomUUID(); // one key per checkout attempt
+
+payButton.addEventListener("click", async () =&gt; {
+  <mark>payButton.disabled = true; // no second tap while this one is in flight</mark>
+  payButton.textContent = "Placing your order";
+  try {
+    const res = await fetch("/api/orders", {
+      method: "POST",
+      <mark>headers: { "Content-Type": "application/json", "Idempotency-Key": orderKey },</mark>
+      body: JSON.stringify(cart),
+    });
+    if (!res.ok) throw new Error("Order failed: " + res.status);
+    showSuccess();
+  } catch {
+    showError("Your order didn't go through. Check your connection and try again.");
+    payButton.disabled = false;
+    payButton.textContent = "Pay";
+  }
+});</code></pre>
+    </figure>
+  </div>
+  <p class="muted">Di server, simpan key itu bersama pesanannya, lalu kembalikan pesanan pertama kalau key yang sama datang lagi.</p>
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Double-click setiap tombol submit sambil menelusuri flow, lalu mengirim request pesanan yang sama dua kali sekaligus untuk melihat apakah hasilnya satu pesanan atau dua.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>security.md, bagian 2.6, dan polish-and-flows.md</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>audit</code>, <code>ux</code></p>
+  </div>
+</article>
+<article class="lesson" id="xss" aria-labelledby="xss-t">
+  <p class="lesson-meta"><span class="area-tag">Keamanan</span> <span>Skenario serangan 11 dari 35</span> <span>Pelajaran 5 dari 12</span></p>
+  <h2 id="xss-t">Script yang disembunyikan di ulasan</h2>
+  <p class="story">Seorang pemberi ulasan mengisi namanya dengan potongan HTML yang menjalankan kode. Daftar ulasan menyusun HTML-nya dari string, jadi kode itu jalan di browser semua orang yang membuka halaman tersebut, dengan session mereka.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="xss-bad-c">
+      <figcaption class="code-h" id="xss-bad-c"><span class="lbl-bad">Sebelum: JavaScript (browser)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code><mark>list.innerHTML = reviews.map(r =&gt;</mark>
+  <mark>`&lt;li&gt;&lt;b&gt;${r.name}&lt;/b&gt; ${r.text}&lt;/li&gt;`).join("");</mark></code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="xss-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="xss-good-c">Sesudah: JavaScript (browser)</span><button class="copy" type="button" data-copy-target="xss-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="xss-good-src">list.replaceChildren(...reviews.map(r =&gt; {
+  const li = document.createElement("li");
+  const name = document.createElement("b");
+  <mark>name.textContent = r.name;    // text, never markup</mark>
+  <mark>li.append(name, " ", r.text); // strings are added as text</mark>
+  return li;
+}));</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Mengirim ulasan yang nama dan teksnya berisi script, lalu membuka setiap halaman yang menampilkan ulasan, termasuk ringkasan AI, dan memastikan tidak ada yang jalan.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>security.md, bagian 2.5, dan ugc.md</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>audit</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="secret" aria-labelledby="secret-t">
+  <p class="lesson-meta"><span class="area-tag">Keamanan</span> <span>Skenario serangan 3 dari 35</span> <span>Pelajaran 6 dari 12</span></p>
+  <h2 id="secret-t">Secret key yang ikut terkirim ke semua pengunjung</h2>
+  <p class="story">Apa pun yang memakai prefix <code>NEXT_PUBLIC_</code> (atau <code>VITE_</code>, <code>EXPO_PUBLIC_</code> dan sejenisnya) ikut disalin ke JavaScript yang diunduh setiap pengunjung. Taruh secret key database di situ, dan siapa pun bisa membaca dan mengubah setiap baris, melewati row-level security sepenuhnya.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="secret-bad-c">
+      <figcaption class="code-h" id="secret-bad-c"><span class="lbl-bad">Sebelum: .env</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code>NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+<mark>NEXT_PUBLIC_SUPABASE_SECRET_KEY=sb_secret_...</mark></code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="secret-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="secret-good-c">Sesudah: .env</span><button class="copy" type="button" data-copy-target="secret-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="secret-good-src">NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+
+# Server only: no public prefix, and never imported by browser code
+<mark>SUPABASE_SECRET_KEY=sb_secret_...</mark></code></pre>
+    </figure>
+  </div>
+  <p class="muted">Memindahkan key saja tidak cukup kalau key itu sudah terlanjur ikut rilis. Rotate key-nya di dashboard provider, karena salinan lamanya masih beredar. t-minus memberi kamu langkah-langkah persisnya dan bertanya dulu sebelum menulis ulang git history.</p>
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Mencari nilai yang terlihat seperti secret di kode, git history dan JavaScript hasil build. Di mode live, bundle yang sudah di-deploy juga ikut dicari. Publishable key yang memang untuk browser tidak masalah.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>security.md, bagian 2.1, stacks/supabase.md dan stacks/hosting.md</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>audit</code>, <code>quick</code>, <code>live</code></p>
+  </div>
+</article>
+<article class="lesson" id="rls" aria-labelledby="rls-t">
+  <p class="lesson-meta"><span class="area-tag">Keamanan</span> <span>Pelajaran 7 dari 12</span></p>
+  <h2 id="rls-t">Tabel database yang bisa dibaca siapa saja</h2>
+  <p class="story">Supabase membolehkan browser bicara langsung ke database dengan public key. Itu aman hanya kalau row-level security aktif dan setiap tabel punya policy. Tabel yang dibuat tanpa itu bisa dibaca siapa saja yang punya public key, dan itu artinya semua orang.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="rls-bad-c">
+      <figcaption class="code-h" id="rls-bad-c"><span class="lbl-bad">Sebelum: SQL (Supabase)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code>create table notes (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users,
+  body text
+);
+<mark>-- Row-level security never turned on</mark></code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="rls-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="rls-good-c">Sesudah: SQL (Supabase)</span><button class="copy" type="button" data-copy-target="rls-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="rls-good-src"><mark>alter table notes enable row level security;</mark>
+
+create policy "Users read their own notes"
+  on notes for select
+  <mark>using ((select auth.uid()) = user_id);</mark>
+
+create policy "Users add their own notes"
+  on notes for insert
+  with check ((select auth.uid()) = user_id);</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Memakai public key untuk membaca baris milik user lain langsung lewat REST API database, dan mencoba function dan view yang bisa melewati policy.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>stacks/supabase.md dan security.md, bagian 2.4</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>audit</code>, <code>quick</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="reset" aria-labelledby="reset-t">
+  <p class="lesson-meta"><span class="area-tag">Keamanan</span> <span>Skenario serangan 27 dari 35</span> <span>Pelajaran 8 dari 12</span></p>
+  <h2 id="reset-t">Link reset password yang malah mengarah ke penyerang</h2>
+  <p class="story">Email reset menyusun link-nya dari Host header pada request. Penyerang meminta reset untuk akun kamu dengan Host palsu. Kamu menerima email asli dari aplikasi, berisi link ke server penyerang. Sekali klik, reset token kamu jatuh ke tangan mereka.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="reset-bad-c">
+      <figcaption class="code-h" id="reset-bad-c"><span class="lbl-bad">Sebelum: JavaScript (Node)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code><mark>const link = `https://${req.headers.host}/reset?token=${token}`;</mark>
+await mail.send(user.email, "Reset your password", link);</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="reset-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="reset-good-c">Sesudah: JavaScript (Node)</span><button class="copy" type="button" data-copy-target="reset-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="reset-good-src">// APP_URL is set per environment, for example https://app.example.com
+<mark>const link = new URL(`/reset?token=${encodeURIComponent(token)}`, process.env.APP_URL);</mark>
+await mail.send(user.email, "Reset your password", link.href);</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Meminta reset dengan Host header palsu, lalu membaca link di email yang keluar. Link itu harus mengarah ke alamat yang sudah dikonfigurasi.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>security.md, bagian 2.2</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>audit</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="csv" aria-labelledby="csv-t">
+  <p class="lesson-meta"><span class="area-tag">Keamanan</span> <span>Pelajaran 9 dari 12</span></p>
+  <h2 id="csv-t">Sel spreadsheet yang jalan saat admin membukanya</h2>
+  <p class="story">Seorang user mengetik <code>=HYPERLINK(...)</code> atau formula lain sebagai namanya. Berbulan-bulan kemudian, admin mengekspor data user ke CSV dan membukanya di spreadsheet, lalu formula itu jalan di komputer admin.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="csv-bad-c">
+      <figcaption class="code-h" id="csv-bad-c"><span class="lbl-bad">Sebelum: JavaScript (Node)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code><mark>const csv = rows.map(r =&gt; [r.name, r.email, r.note].join(",")).join("\n");</mark></code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="csv-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="csv-good-c">Sesudah: JavaScript (Node)</span><button class="copy" type="button" data-copy-target="csv-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="csv-good-src">function cell(value) {
+  let v = String(value ?? "");
+  <mark>if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; // a formula becomes plain text</mark>
+  return `"${v.replace(/"/g, '""')}"`;     // quote it, and escape quotes
+}
+const csv = rows.map(r =&gt; [r.name, r.email, r.note].map(cell).join(",")).join("\r\n");</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Menyimpan nilai yang diawali =, +, -, @, tab dan carriage return, mengekspornya, lalu membaca file itu kembali.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>security.md, bagian 2.5</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>audit</code></p>
+  </div>
+</article>
+<article class="lesson" id="consent" aria-labelledby="consent-t">
+  <p class="lesson-meta"><span class="area-tag">Hukum</span> <span>Pelajaran 10 dari 12</span></p>
+  <h2 id="consent-t">Tracker yang dimuat sebelum ada yang setuju</h2>
+  <p class="story">Tag analytics ditaruh di head halaman, jadi langsung jalan begitu halaman dibuka, bahkan sebelum cookie banner muncul. Di banyak negara, ini butuh persetujuan dulu, dan tombol Tolak harus semudah tombol Terima.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="consent-bad-c">
+      <figcaption class="code-h" id="consent-bad-c"><span class="lbl-bad">Sebelum: HTML</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code>&lt;head&gt;
+  <mark>&lt;script async src="https://analytics.example/tag.js"&gt;&lt;/script&gt;</mark>
+&lt;/head&gt;</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="consent-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="consent-good-c">Sesudah: JavaScript (browser)</span><button class="copy" type="button" data-copy-target="consent-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="consent-good-src">// Nothing loads until the visitor says yes
+function loadAnalytics() {
+  const s = document.createElement("script");
+  s.src = "https://analytics.example/tag.js";
+  s.async = true;
+  document.head.append(s);
+}
+<mark>acceptButton.addEventListener("click", () =&gt; {</mark>
+  <mark>localStorage.setItem("consent", "yes");</mark>
+  <mark>loadAnalytics();</mark>
+<mark>});</mark>
+rejectButton.addEventListener("click", () =&gt; localStorage.setItem("consent", "no"));
+if (localStorage.getItem("consent") === "yes") loadAnalytics();</code></pre>
+    </figure>
+  </div>
+  <p class="muted">t-minus juga menulis kebijakan privasi dari peta data yang benar-benar dikumpulkan dan dibagikan oleh kode, ditandai sebagai draf untuk pengacara.</p>
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Membuka situs di browser yang masih bersih dan memantau network sebelum menyentuh banner. Tidak boleh ada request tracker yang keluar dari halaman sampai tombol Terima ditekan.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>legal.md, bagian 4.2</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>audit</code>, <code>quick</code></p>
+  </div>
+</article>
+<article class="lesson" id="labels" aria-labelledby="labels-t">
+  <p class="lesson-meta"><span class="area-tag">Aksesibilitas</span> <span>Pelajaran 11 dari 12</span></p>
+  <h2 id="labels-t">Form yang cuma bisa dipakai kalau kamu bisa melihat</h2>
+  <p class="story">Placeholder-nya hilang begitu kamu mengetik, screen reader cuma membacakan "edit text", dan error muncul dalam warna merah tanpa alasan. Sebagian orang sama sekali tidak bisa mengisinya, dan sisanya harus menebak.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="labels-bad-c">
+      <figcaption class="code-h" id="labels-bad-c"><span class="lbl-bad">Sebelum: HTML</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code><mark>&lt;input type="email" placeholder="Email"&gt;</mark>
+<mark>&lt;div class="error red"&gt;Invalid&lt;/div&gt;</mark></code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="labels-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="labels-good-c">Sesudah: HTML</span><button class="copy" type="button" data-copy-target="labels-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="labels-good-src"><mark>&lt;label for="email"&gt;Email&lt;/label&gt;</mark>
+&lt;input id="email" name="email" type="email" autocomplete="email"
+       required <mark>aria-describedby="email-error"</mark> aria-invalid="true"&gt;
+&lt;p id="email-error" class="error"&gt;
+  <mark>Enter an email address with an @, like name@example.com.</mark>
+&lt;/p&gt;</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Menelusuri setiap form dengan tombol Tab di keyboard, mengecek accessible name dan teks error setiap field, lalu mengecek kontras di mode terang dan gelap.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>accessibility-and-design.md (WCAG 2.2 AA)</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>ux</code></p>
+  </div>
+</article>
+<article class="lesson" id="errors" aria-labelledby="errors-t">
+  <p class="lesson-meta"><span class="area-tag">UX</span> <span>Pelajaran 12 dari 12</span></p>
+  <h2 id="errors-t">Pesan error yang cuma bilang &quot;Failed&quot;</h2>
+  <p class="story">Saat ada yang salah, orang perlu tahu apa yang terjadi, kenapa, dan harus berbuat apa selanjutnya. "Failed" tidak memberi satu pun dari ketiganya, jadi mereka mencoba hal yang sama lagi, atau pergi.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="errors-bad-c">
+      <figcaption class="code-h" id="errors-bad-c"><span class="lbl-bad">Sebelum: JavaScript (browser)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang rusak"><code>} catch (err) {
+  <mark>toast("Failed");</mark>
+}</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="errors-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="errors-good-c">Sesudah: JavaScript (browser)</span><button class="copy" type="button" data-copy-target="errors-good-src" aria-label="Salin kode yang sudah diperbaiki" hidden>Salin</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Kode yang sudah diperbaiki"><code id="errors-good-src">} catch (err) {
+  if (err.status === 413) {
+    <mark>toast("That photo is over 10 MB. Choose a smaller one or crop it first.");</mark>
+  } else if (!navigator.onLine) {
+    toast("You're offline. Your text is still here. Reconnect and press Post again.");
+  } else {
+    toast("Your review didn't post because the server didn't answer. Try again in a minute.");
+  }
+}</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>Cara t-minus membuktikan perbaikannya</strong>Menelusuri setiap flow untuk setiap role, memaksa kegagalan yang bisa dipicu (offline, file yang terlalu besar, error server), lalu membaca setiap pesan untuk melihat apakah ada penjelasan apa, kenapa, dan langkah selanjutnya.</p>
+    <p class="mt0"><strong>Lokasi pengecekan</strong>ux.md dan polish-and-flows.md</p>
+    <p class="mt0"><strong>Mode yang menangkapnya</strong><code>full</code>, <code>ux</code></p>
+  </div>
+</article>
+    <section class="lesson" aria-labelledby="more-t">
+      <h2 id="more-t">Jalankan di aplikasi kamu sendiri</h2>
+      <p class="story">Dua belas contoh ini cuma sebagian kecil dari cakupan satu run penuh: 35 skenario serangan, setiap user flow untuk setiap role, halaman legal, aturan store, operasional, dan lainnya.</p>
+      <div class="cta mt"><a class="btn" href="./#install">Install t-minus</a><a class="btn ghost" href="docs.html#modes-ref">Pilih mode</a></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>t-minus adalah proyek open source dengan <a href="https://github.com/VikDevarStudio/t-minus/blob/main/LICENSE">lisensi MIT</a>. Isinya daftar periksa dan alat bantu, bukan jaminan.</p>
+    <p><a href="https://github.com/VikDevarStudio/t-minus">Kode di GitHub</a> &nbsp; <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md" hreflang="en">Changelog</a> &nbsp; <a href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Laporkan yang terlewat</a></p>
+    <p class="foot-note">Situs ini tidak memasang cookie, tidak memuat apa pun dari situs lain, dan menargetkan WCAG 2.2 AA. Menemukan hambatan? <a href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Beri tahu kami di GitHub</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

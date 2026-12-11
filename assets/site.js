@@ -5,6 +5,22 @@
   doc.classList.remove("no-js");
   doc.classList.add("js");
 
+  /* Words the script writes, in the page's language */
+  var ID = (doc.getAttribute("lang") || "").toLowerCase().indexOf("id") === 0;
+  var T = ID ? {
+    copy: "Salin", copied: "Tersalin", selected: "Terpilih", selectIt: "Pilih teksnya", copyLabel: "Salin perintah",
+    copiedMsg: "Sudah disalin ke clipboard",
+    selectedMsg: "Menyalin tidak diizinkan di sini. Perintahnya sudah dipilih, jadi tekan Ctrl+C, atau Cmd+C di Mac.",
+    selectMsg: "Menyalin tidak diizinkan di sini. Pilih teksnya lalu salin sendiri.",
+    replay: "Putar ulang poll"
+  } : {
+    copy: "Copy", copied: "Copied", selected: "Selected", selectIt: "Select it", copyLabel: "Copy command",
+    copiedMsg: "Copied to the clipboard",
+    selectedMsg: "Copy isn't allowed here. The command is selected, so press Ctrl+C, or Cmd+C on a Mac.",
+    selectMsg: "Copy isn't allowed here. Select the text and copy it yourself.",
+    replay: "Replay the poll"
+  };
+
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Copy buttons */
@@ -24,14 +40,14 @@
     btn.textContent = label;
     btn.setAttribute("data-state", state);
     window.setTimeout(function () {
-      btn.textContent = "Copy";
+      btn.textContent = T.copy;
       btn.removeAttribute("data-state");
     }, 2200);
   }
   Array.prototype.forEach.call(document.querySelectorAll("button.copy"), function (btn) {
     btn.hidden = false;
     var target = btn.getAttribute("data-copy-target");
-    btn.setAttribute("aria-label", btn.getAttribute("aria-label") || "Copy command");
+    btn.setAttribute("aria-label", btn.getAttribute("aria-label") || T.copyLabel);
     btn.addEventListener("click", function () {
       var text = btn.getAttribute("data-copy");
       if (target) {
@@ -39,7 +55,7 @@
         if (el) text = el.textContent;
       }
       if (!text) return;
-      var done = function () { setState(btn, "Copied", "done"); announce("Copied to the clipboard"); };
+      var done = function () { setState(btn, T.copied, "done"); announce(T.copiedMsg); };
       var fail = function () {
         if (fallbackCopy(text)) { done(); }
         else {
@@ -50,11 +66,11 @@
             var sel = window.getSelection();
             sel.removeAllRanges();
             sel.addRange(range);
-            setState(btn, "Selected", "fail");
-            announce("Copy isn't allowed here. The command is selected, so press Ctrl+C, or Cmd+C on a Mac.");
+            setState(btn, T.selected, "fail");
+            announce(T.selectedMsg);
           } else {
-            setState(btn, "Select it", "fail");
-            announce("Copy isn't allowed here. Select the text and copy it yourself.");
+            setState(btn, T.selectIt, "fail");
+            announce(T.selectMsg);
           }
         }
       };
@@ -77,38 +93,6 @@
     window.setTimeout(function () { live.textContent = msg; }, 50);
   }
 
-  /* Mode picker */
-  var picker = document.getElementById("picker");
-  if (picker) {
-    var out = document.getElementById("pick-out");
-    var notes = {
-      full: "Run the whole countdown, ending in a Go or No-Go verdict.",
-      quick: "Blockers only, in about 10 to 15 minutes.",
-      review: "The full audit, read-only. Nothing in your project changes.",
-      diff: "Only what changed since the last audit, then fixes.",
-      live: "Outside checks of a site you run. It looks and never attacks.",
-      store: "App Store and Google Play rules, and real-phone behavior.",
-      redteam: "A fresh attacker against your local app. Read-only.",
-      verify: "Re-tests every fix from the last report.",
-      promises: "Tests what your privacy policy, pricing and marketing pages promise, on a local copy.",
-      timetravel: "Moves a local copy's clock forward to day 7, 30 and 365 and replays users."
-    };
-    picker.addEventListener("submit", function (e) { e.preventDefault(); });
-    picker.addEventListener("change", function (e) {
-      var mode = e.target && e.target.value;
-      if (!mode || !notes[mode]) return;
-      Array.prototype.forEach.call(document.querySelectorAll("tr[data-mode]"), function (tr) {
-        tr.classList.toggle("hit", tr.getAttribute("data-mode") === mode);
-      });
-      out.textContent = "";
-      var strong = document.createElement("code");
-      strong.textContent = "/t-minus:" + mode;
-      out.appendChild(document.createTextNode("Run "));
-      out.appendChild(strong);
-      out.appendChild(document.createTextNode(". " + notes[mode]));
-    });
-  }
-
   /* Replay the poll on the status board (only when motion is allowed) */
   var board = document.getElementById("board");
   var note = board && board.querySelector(".board-note");
@@ -116,7 +100,7 @@
     var b = document.createElement("button");
     b.type = "button";
     b.className = "replay-btn";
-    b.textContent = "Replay the poll";
+    b.textContent = T.replay;
     b.addEventListener("click", function () {
       board.classList.add("replay");
       void board.offsetWidth; /* restart the CSS animations */

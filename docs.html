@@ -12,6 +12,9 @@
 <meta name="theme-color" content="#e3e4df" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://t-minus.dev/docs.html">
+<link rel="alternate" hreflang="en" href="https://t-minus.dev/docs.html">
+<link rel="alternate" hreflang="id" href="https://t-minus.dev/id/docs.html">
+<link rel="alternate" hreflang="x-default" href="https://t-minus.dev/docs.html">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -19,6 +22,8 @@
 <link rel="stylesheet" href="assets/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="t-minus">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="id_ID">
 <meta property="og:title" content="t-minus documentation">
 <meta property="og:description" content="An open-source pre-launch audit for AI-built apps. Security, legal, reliability, UX, accessibility, design and SEO, a blind red-team pass, then a Go / No-Go report.">
 <meta property="og:url" content="https://t-minus.dev/docs.html">
@@ -38,17 +43,16 @@
       <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" fill="#0e1116"/><path fill="#f4f1ea" d="M249 280h242v58h-87v284h-67V338h-88zM527 448h252v54H527z"/><rect x="269" y="714" width="486" height="46" rx="23" fill="#ff5a1f"/></svg>
       t-minus
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="./#examples">Examples</a>
       <a href="./#how">How it works</a>
-      <a href="./#modes">Modes</a>
+      <a href="./#install">Install</a>
       <a href="docs.html" aria-current="page">Docs</a>
       <a href="guide.html">Field guide</a>
-      <a href="./#benchmarks">Benchmarks</a>
-      <a href="./#install">Install</a>
-      <a href="./#faq">FAQ</a>
       <a class="nav-gh" href="https://github.com/VikDevarStudio/t-minus">GitHub</a>
     </nav>
+    <a class="lang" href="id/docs.html" hreflang="id" lang="id"><span class="lang-long">Bahasa</span> Indonesia</a>
     <a class="gh" href="https://github.com/VikDevarStudio/t-minus">
       <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       GitHub
@@ -84,6 +88,7 @@
         <li><a href="#safety"><span class="area">Trust</span>What it may and may not do</a></li>
         <li><a href="#coming"><span class="area">New</span>New in 2.1, 3.0 and 3.2</a></li>
         <li><a href="#benchmarks"><span class="area">Proof</span>Benchmarks</a></li>
+        <li><a href="#faq"><span class="area">Help</span>Questions</a></li>
         <li><a href="#contributing"><span class="area">Project</span>Contributing</a></li>
         <li><a href="#limits-ref"><span class="area">Project</span>Limits</a></li>
       </ol>
@@ -394,6 +399,43 @@ cp -r t-minus/plugins/t-minus/skills/t-minus ~/.claude/skills/</code></pre><butt
   <p>Security items are rated CRITICAL, HIGH, MEDIUM or LOW. Bugs found while walking the flows are rated Blocker, Major, Minor or Polish, with the screen they're on.</p>
   <h3>5. The rest of the report</h3>
   <p>Detected stack and scale tier, every checklist item and attack scenario with how it was tested, every user flow walked, companion tools, product changes waiting for your decision, dependency and git history scans with keys to rotate, other audit tools' findings, remaining risks, the pre-mortem and spec check, the data map, the red-team pass, live checks, the human-only checklist and where the fixes are.</p>
+  <h3 id="sample-t">6. A sample, shortened</h3>
+  <div class="doc-sheet">
+      <article class="sheet" aria-labelledby="sample-t">
+        <p class="file">LAUNCH_AUDIT_REPORT.md</p>
+        <h4 class="sheet-title">Brewly Marketplace, full mode, t-minus 2.0.0</h4>
+        <table>
+          <thead><tr><th scope="col">Result</th><th scope="col" class="n">Count</th></tr></thead>
+          <tbody>
+            <tr><td>Known problems in the test app</td><td class="n">70</td></tr>
+            <tr><td>Found</td><td class="n">70</td></tr>
+            <tr><td>Fixed</td><td class="n">61 + 1 partly</td></tr>
+          </tbody>
+          <tfoot><tr><td>Left open for the owner</td><td class="n">8</td></tr></tfoot>
+        </table>
+        <h4>Most dangerous finds, all fixed</h4>
+        <ul>
+          <li>A user could make themselves admin and give themselves loyalty points.</li>
+          <li>The server trusted the price from the browser, so a Rp1 order went through. Now the server sets it: the same order costs Rp350,000.</li>
+          <li>Unsigned and wrongly signed payment webhooks were accepted. Now they're refused, and a signed event sent three times pays out once.</li>
+        </ul>
+        <h4>Verdict</h4>
+        <p class="stamp">No-Go</p>
+        <p>The legal pages are drafts, no email provider is connected, and the leaked keys still need rotating.</p>
+        <h4>Left for the owner</h4>
+        <ul>
+          <li>Two-factor login for shop owners</li>
+          <li>Report and block tools for reviews</li>
+          <li>A sign-up bonus that can be farmed, a business decision</li>
+          <li>Whether to keep collecting allergies</li>
+          <li>An open-source notices file</li>
+          <li>Three PRD features that were never built</li>
+        </ul>
+        <h4>Red-team pass</h4>
+        <p class="mt0">A separate subagent sent about 95 requests without reading the code. Three low findings got through, and each was confirmed and reported.</p>
+        <p class="small muted">Shortened and rearranged from the <a href="https://github.com/VikDevarStudio/t-minus/blob/main/examples/benchmark-marketplace.md">public benchmark write-up</a>. It isn't the full report.</p>
+      </article>
+  </div>
 </section>
 
 <section class="lesson" id="verdict" aria-labelledby="verdict-t">
@@ -543,6 +585,53 @@ git push</code></pre><button class="copy" type="button" data-copy="git diff main
     <p><strong>No full scored run on 3.x yet.</strong> The newest full scores are from 2.0.0 and 2.1.0, and each table below names its version and date. They don't show how 3.2.0 would score, and the cost of a 3.x run hasn't been measured.</p>
     <p>3.2 re-test: before release, the 3.2 build had three blind review runs on Brewly Marketplace on 2026-12-11, a fresh copy of the app each time, without the answer key. The help link that changes words, language and place, the pull request title pasted into a CI shell command, and the missing license notices were each named in 3 of 3 reports. Review mode changes no code, so these runs have no fixed count and no score. Their write-up isn't in the public repository yet. The cases are <a href="https://github.com/VikDevarStudio/t-minus/blob/main/benchmarks/MISSES.md">M8 to M10 in benchmarks/MISSES.md</a>.</p>
   </div>
+  <h3>Area by area, run 3 (v2.0.0)</h3>
+  <p>What one full run found and fixed in each part of Brewly Marketplace, and why it ended on No-Go.</p>
+  <div class="doc-board">
+    <div class="board" id="board">
+      <div class="board-grid">
+        <div class="clock">
+          <div>
+            <p class="clock-label" id="board-title">Launch poll for Brewly Marketplace</p>
+            <p class="clock-face" role="img" aria-label="T minus 10 minutes, holding"><span class="t">T&#8211;</span>10:00</p>
+            <p class="clock-label">Built-in hold while every system reports</p>
+          </div>
+          <div class="verdict" role="group" aria-label="Verdict">
+            <p class="verdict-word">No-Go</p>
+            <p>The launch holds until the owner:</p>
+            <ul>
+              <li>finishes and reviews the draft legal pages</li>
+              <li>connects an email provider</li>
+              <li>rotates the keys that leaked into git</li>
+            </ul>
+          </div>
+        </div>
+        <div class="poll">
+          <table>
+            <caption>What t-minus 2.0.0 found and fixed on 2026-12-04, area by area, on a test app with 70 known problems</caption>
+            <thead>
+              <tr><th scope="col">System</th><th scope="col" class="n">Found</th><th scope="col" class="n">Fixed</th><th scope="col">Poll</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Accounts and sessions</th><td class="n">12 of 12</td><td class="n">12</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Shops, staff and admin</th><td class="n">8 of 8</td><td class="n">7</td><td><span class="st own">Owner, 1</span></td></tr>
+              <tr><th scope="row">Reviews and uploads</th><td class="n">6 of 6</td><td class="n">5</td><td><span class="st own">Owner, 1</span></td></tr>
+              <tr><th scope="row">AI features</th><td class="n">7 of 7</td><td class="n">7</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Payments and loyalty</th><td class="n">6 of 6</td><td class="n">5</td><td><span class="st own">Owner, 1</span></td></tr>
+              <tr><th scope="row">Reliability</th><td class="n">3 of 3</td><td class="n">3</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Legal and privacy</th><td class="n">9 of 9</td><td class="n">7</td><td><span class="st hold">Hold</span></td></tr>
+              <tr><th scope="row">Languages</th><td class="n">4 of 4</td><td class="n">4</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Repository and CI</th><td class="n">4 of 4</td><td class="n">4</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Operations</th><td class="n">5 of 5</td><td class="n">5</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">UX and accessibility</th><td class="n">3 of 3</td><td class="n">2 + 1 partly</td><td><span class="st go">Go</span></td></tr>
+              <tr><th scope="row">Spec check (PRD)</th><td class="n">3 of 3</td><td class="n">0</td><td><span class="st own">Owner, 3</span></td></tr>
+            </tbody>
+          </table>
+          <p class="board-note">Real numbers from the v2.0.0 benchmark run, scored by attacking the fixed app again. 3.2.0 hasn't had a full scored run yet, as the note above says. "Owner" means t-minus found the problem and left the decision to the app's owner on purpose.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
     <div class="bench-top">
       <div class="run"><p class="big">60<small>of 60</small></p><p>Run 1, v1.3.1, on Brewly. 54 fixed, 6 left for the owner.</p></div>
@@ -657,6 +746,44 @@ git push</code></pre><button class="copy" type="button" data-copy="git diff main
         </div>
       </div>
     </div>
+</section>
+
+<section class="lesson" id="faq" aria-labelledby="faq-doc-t">
+  <h2 id="faq-doc-t">Questions</h2>
+  <div class="faq">
+    <details>
+      <summary>Does t-minus cost anything?</summary>
+      <div><p>t-minus itself is free and MIT licensed. You pay for your own model usage. In benchmark runs 1 to 3, full runs on small test apps cost between $4.94 and $11.04 on Claude Opus 5.5 at medium effort. Later runs had no cost readout, so there is no measured cost for 2.1.0 or any 3.x version yet.</p></div>
+    </details>
+    <details>
+      <summary>Will it change my code?</summary>
+      <div><p>Full, audit, ux, advanced, store, quick, diff and fix modes make fixes, always on a separate branch and only after the findings are written down. Review, live, redteam and cockpit change no code, and promises fixes only if you ask. Review, redteam, promises and timetravel run the app from a copy, so your real data isn't touched. Slides builds a new deck only after you approve its design.</p></div>
+    </details>
+    <details>
+      <summary>Does it send my code anywhere?</summary>
+      <div><p>t-minus sends nothing by itself. It's a set of instructions your agent follows inside your project, with the access your session already has. What your agent's provider receives is the same as in any other session.</p></div>
+    </details>
+    <details>
+      <summary>Which stacks does it know?</summary>
+      <div><p>Any stack, since it detects what you use and skips what doesn't apply. It also has packs for the classic mistakes of Supabase, Firebase, Next.js, Stripe, common hosts, hosted sign-in (Clerk, Auth0, Auth.js and others), AI features, MongoDB and Expo.</p></div>
+    </details>
+    <details>
+      <summary>How long does a run take?</summary>
+      <div><p>Quick mode takes about 10 to 15 minutes. Full benchmark runs took 14 to 26 minutes of API time on small apps with versions 1.3.1 to 2.0.0, and 22 to 33 minutes of wall time with 2.1.0. Larger apps take longer and go best one mode at a time.</p></div>
+    </details>
+    <details>
+      <summary>Can I use it on a site I don't own?</summary>
+      <div><p>No. Live mode is only for sites you run, it only looks, and it keeps requests few. The red-team works against a local or staging copy of your own app.</p></div>
+    </details>
+    <details>
+      <summary>Is a Go a guarantee?</summary>
+      <div><p>No. A Go means every item it checked passed or was handed to you with a clear note. It doesn't replace a professional security audit or legal advice.</p></div>
+    </details>
+    <details>
+      <summary>It missed something. Now what?</summary>
+      <div><p>Open an issue with the "t-minus missed something" form on GitHub. Each report can become a new check, and the finder is credited.</p></div>
+    </details>
+  </div>
 </section>
 
 <section class="lesson" id="contributing" aria-labelledby="contributing-t">

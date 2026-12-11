@@ -172,11 +172,13 @@ code { overflow-wrap: anywhere; }
 .board-note a { color: var(--board-ink); }
 
 /* The poll: one orchestrated moment on load. Pure CSS, so it needs no script,
-   and the final state is the default for reduced motion and old browsers. */
+   and the final state is the default for reduced motion and old browsers.
+   Fill mode is "backwards", not "both": with "both" and a steps() timing, WebKit (Safari) left
+   eight of the twelve statuses invisible after the animation ended (found 2026-12-11). */
 @media (prefers-reduced-motion: no-preference) {
-  .poll tbody tr { animation: poll-row 0.3s ease-out both; animation-delay: calc(0.35s + var(--i, 0) * 0.16s); }
-  .poll tbody tr .st { animation: poll-st 0.2s steps(1, end) both; animation-delay: calc(0.45s + var(--i, 0) * 0.16s); }
-  .verdict { animation: poll-verdict 0.4s ease-out both; animation-delay: 2.5s; }
+  .poll tbody tr { animation: poll-row 0.3s ease-out backwards; animation-delay: calc(0.35s + var(--i, 0) * 0.16s); }
+  .poll tbody tr .st { animation: poll-st 0.2s linear backwards; animation-delay: calc(0.45s + var(--i, 0) * 0.16s); }
+  .verdict { animation: poll-verdict 0.4s ease-out backwards; animation-delay: 2.5s; }
   .board.replay .poll tbody tr, .board.replay .poll tbody tr .st, .board.replay .verdict { animation-name: none; }
 }
 .poll tbody tr:nth-child(1) { --i: 0; } .poll tbody tr:nth-child(2) { --i: 1; } .poll tbody tr:nth-child(3) { --i: 2; }
@@ -184,7 +186,7 @@ code { overflow-wrap: anywhere; }
 .poll tbody tr:nth-child(7) { --i: 6; } .poll tbody tr:nth-child(8) { --i: 7; } .poll tbody tr:nth-child(9) { --i: 8; }
 .poll tbody tr:nth-child(10) { --i: 9; } .poll tbody tr:nth-child(11) { --i: 10; } .poll tbody tr:nth-child(12) { --i: 11; }
 @keyframes poll-row { from { opacity: 0.3; } to { opacity: 1; } }
-@keyframes poll-st { from { opacity: 0; } to { opacity: 1; } }
+@keyframes poll-st { from { opacity: 0; } 99% { opacity: 0; } to { opacity: 1; } }
 @keyframes poll-verdict { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .replay-btn { background: transparent; color: var(--board-ink); border: 1px solid var(--board-line); border-radius: 3px; font: 600 13px/1 var(--sans); padding: 0 12px; min-height: 36px; cursor: pointer; margin-left: 10px; }
 .replay-btn:hover { border-color: var(--board-ink); }
@@ -464,6 +466,12 @@ h1 { overflow-wrap: break-word; }
 @media (max-width: 420px) {
   .poll { padding-left: 12px; padding-right: 12px; }
   .poll th, .poll td { padding-left: 4px; padding-right: 4px; }
+  /* In the docs column "Owner, 1" ("Pemilik, 1") was cut off at 320px: smaller type, and the word can wrap. */
+  .doc-board .poll { padding-left: 6px; padding-right: 6px; }
+  .doc-board .poll table { font-size: 14px; }
+  .doc-board .poll thead th { font-size: 12px; }
+  .doc-board .st { white-space: normal; }
+  .doc-board .st::before { display: none; }
 }
 
 /* Phone menu. Without JavaScript the full navigation shows as before. */
@@ -531,3 +539,69 @@ main .board-note a:not([class]) { padding-block: 0.45em; }
 @media (max-width: 899px) {
   .js .top .wrap { min-height: 0; padding: 10px 0; row-gap: 10px; }
 }
+
+/* Shorter home page and language switch (2026-12-11) */
+.lang {
+  display: inline-block; line-height: 42px; padding: 0 12px;
+  font-size: 15px; font-weight: 600; text-decoration: none; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 4px; white-space: nowrap;
+}
+.lang:hover { border-color: var(--ink); }
+@media (max-width: 899px) {
+  .js .top .lang { order: 1; margin-left: auto; }
+  .js .top .menu-btn { order: 2; margin-left: 0; }
+  .js .top .nav { order: 3; }
+}
+@media (max-width: 479px) { .lang-long { display: none; } }
+
+.hero .facts { margin: 0; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-weight: 700; font-stretch: 108%; }
+.facts dd { margin: 0; color: var(--muted); font-size: 16px; }
+
+.areas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 40px; grid-template-columns: minmax(0, 1fr); border-top: 2px solid var(--ink); }
+@media (min-width: 700px) { .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.areas li { padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+.areas h3 { font-size: 19px; margin-bottom: 6px; }
+.areas p { margin: 0; color: var(--muted); font-size: 16px; }
+
+.examples { display: grid; gap: clamp(28px, 4vw, 48px); max-width: 1000px; }
+.example { margin: 0; }
+.example img, .report-shot img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--board-edge), 0 18px 40px -30px #0b0f15; }
+.example figcaption, .report-shot figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); max-width: 68ch; }
+
+.how { display: grid; gap: 32px 56px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1000px) { .how { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+.how .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; border-top: 2px solid var(--ink); }
+.how .steps li { counter-increment: step; display: grid; grid-template-columns: 52px minmax(0, 1fr); padding: 18px 0; border-bottom: 1px solid var(--line); }
+.how .steps li::before { content: counter(step); font-stretch: 125%; font-weight: 800; font-size: 36px; line-height: 0.9; color: var(--orange-ink); grid-row: span 2; }
+.how .steps h3 { margin-bottom: 6px; }
+.how .steps p { margin: 0; color: var(--muted); font-size: 16px; }
+.how .steps strong { color: var(--ink); }
+.report-shot { margin: 0; }
+
+.stats { display: grid; gap: 24px 48px; grid-template-columns: minmax(0, 1fr); margin-bottom: 28px; }
+@media (min-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats > div { border-top: 2px solid var(--ink); padding-top: 16px; }
+.stats .big { font-stretch: 62%; font-weight: 700; font-size: clamp(56px, 7vw, 84px); line-height: 0.95; font-variant-numeric: tabular-nums; margin: 0; }
+.stats .big small { font-size: 0.45em; font-stretch: 100%; font-weight: 600; color: var(--muted); margin-left: 6px; }
+.stats p { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+
+.install-one { max-width: 760px; }
+.install-one .cmd { margin-bottom: 18px; }
+.install-one p { color: var(--muted); }
+.install-one p strong { color: var(--ink); }
+
+.foot .lang-note { flex-basis: 100%; }
+.doc-board, .doc-sheet { margin: 18px 0 32px; }
+.sheet .sheet-title { font-size: 22px; margin: 0 0 14px; }
+@media (max-width: 479px) {
+  .js .top .wrap { column-gap: 8px; }
+  .js .top .lang { padding: 0 10px; }
+  .js .menu-btn { padding: 0 13px; }
+  .js .menu-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 420px) { .files code { white-space: normal; overflow-wrap: anywhere; } }
+/* In the docs column the board is narrower than it was on the home page, so the clock is smaller. */
+.doc-board .clock-face { font-size: clamp(56px, 5.4vw, 80px); }
