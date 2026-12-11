@@ -103,7 +103,7 @@
   <div class="cmd"><pre><code>npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g</code></pre><button class="copy" type="button" data-copy="npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g" hidden>Copy</button></div>
   <h3 class="mt">By hand</h3>
   <div class="cmd"><pre><code>git clone https://github.com/VikDevarStudio/t-minus
-cp -r t-minus/skills/t-minus ~/.claude/skills/</code></pre><button class="copy" type="button" data-copy="git clone https://github.com/VikDevarStudio/t-minus&#10;cp -r t-minus/skills/t-minus ~/.claude/skills/" hidden>Copy</button></div>
+cp -r t-minus/plugins/t-minus/skills/t-minus ~/.claude/skills/</code></pre><button class="copy" type="button" data-copy="git clone https://github.com/VikDevarStudio/t-minus&#10;cp -r t-minus/plugins/t-minus/skills/t-minus ~/.claude/skills/" hidden>Copy</button></div>
   <h3 class="mt">Your first run</h3>
   <ol class="steps">
     <li>Commit your work, so every change t-minus makes can be reviewed and undone.</li>
@@ -307,7 +307,7 @@ cp -r t-minus/skills/t-minus ~/.claude/skills/</code></pre><button class="copy" 
 
 <section class="lesson" id="areas" aria-labelledby="areas-t">
   <h2 id="areas-t">What each area checks</h2>
-  <p>Each area is a plain Markdown checklist in <a href="https://github.com/VikDevarStudio/t-minus/tree/main/skills/t-minus/references"><code>skills/t-minus/references/</code></a>. Items marked "if" only apply to apps that have that thing.</p>
+  <p>Each area is a plain Markdown checklist in <a href="https://github.com/VikDevarStudio/t-minus/tree/main/plugins/t-minus/skills/t-minus/references"><code>plugins/t-minus/skills/t-minus/references/</code></a>. Items marked "if" only apply to apps that have that thing.</p>
   <div class="scroll" role="region" aria-labelledby="areas-cap" tabindex="0">
     <table class="data wrapcells">
       <caption id="areas-cap" class="sr">Checklist areas</caption>
@@ -663,7 +663,7 @@ git push</code></pre><button class="copy" type="button" data-copy="git diff main
   <h2 id="contributing-t">Contributing</h2>
   <p>The most useful contribution is a launch problem t-minus missed. Open an issue with the "t-minus missed something" form and say what went wrong and how it could be checked. Each confirmed report becomes one short, checkable line in the right checklist, and the changelog credits you by GitHub name unless you'd rather not be named.</p>
   <p>Found t-minus doing something wrong? Use the "Bug in t-minus" form with the version and mode. Never post secrets, keys, private URLs or personal data, including in report excerpts.</p>
-  <p>Changing a checklist: add one short, checkable line to the file for its area, keep it general and right-sized, update <code>CHANGELOG.md</code>, and bump the version in <code>.claude-plugin/plugin.json</code>. Read <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for the rest.</p>
+  <p>Changing a checklist: add one short, checkable line to the file for its area, keep it general and right-sized, update <code>CHANGELOG.md</code>, and bump the version in <code>plugins/t-minus/.claude-plugin/plugin.json</code>. Read <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for the rest.</p>
   <div class="cta mt"><a class="btn" href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Report a miss</a></div>
 </section>
 

@@ -10,7 +10,7 @@ Spend boldness in one place: the status board under the home page title. Everyth
 
 ## 2. The mark
 
-t-minus already has a mark: the listing icon in the repository, `.claude-plugin/icon.png` (1024 x 1024). The site uses it as-is, redrawn as SVG with the same geometry:
+t-minus already has a mark: the listing icon in the repository, `plugins/t-minus/.claude-plugin/icon.png` (1024 x 1024). The site uses it as-is, redrawn as SVG with the same geometry:
 
 - A square tile in **Pad night** `#0e1116`.
 - A capital **T** and a **minus** in **Signal white** `#f4f1ea`, reading "T-" as in "T-minus 10".
