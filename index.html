@@ -11,7 +11,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#e3e4df" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://vikdevarstudio.github.io/t-minus-site/">
+<link rel="canonical" href="https://t-minus.dev/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -21,14 +21,14 @@
 <meta property="og:site_name" content="t-minus">
 <meta property="og:title" content="t-minus: the countdown before you ship">
 <meta property="og:description" content="An open-source pre-launch audit for AI-built apps. Security, legal, reliability, UX, accessibility, design and SEO, a blind red-team pass, then a Go / No-Go report.">
-<meta property="og:url" content="https://vikdevarstudio.github.io/t-minus-site/">
-<meta property="og:image" content="https://vikdevarstudio.github.io/t-minus-site/assets/img/og.png">
+<meta property="og:url" content="https://t-minus.dev/">
+<meta property="og:image" content="https://t-minus.dev/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The t-minus mark and the words: The countdown before you ship. Open-source pre-launch audit for Claude Code. Go or No-Go, every fix tested.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"t-minus","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"An open-source pre-launch audit skill for Claude Code and other coding agents: security, legal, reliability, UX, accessibility, design and SEO, a blind red-team pass, and a Go / No-Go report.","softwareVersion":"3.2.0","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/VikDevarStudio/t-minus","url":"https://vikdevarstudio.github.io/t-minus-site/","author":{"@type":"Person","name":"VikDevarStudio","url":"https://github.com/VikDevarStudio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"t-minus","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"An open-source pre-launch audit skill for Claude Code and other coding agents: security, legal, reliability, UX, accessibility, design and SEO, a blind red-team pass, and a Go / No-Go report.","softwareVersion":"3.2.0","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/VikDevarStudio/t-minus","url":"https://t-minus.dev/","author":{"@type":"Person","name":"VikDevarStudio","url":"https://github.com/VikDevarStudio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <script src="assets/site.js" defer></script>
 </head>
@@ -41,7 +41,8 @@
       <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" fill="#0e1116"/><path fill="#f4f1ea" d="M249 280h242v58h-87v284h-67V338h-88zM527 448h252v54H527z"/><rect x="269" y="714" width="486" height="46" rx="23" fill="#ff5a1f"/></svg>
       t-minus
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#modes">Modes</a>
       <a href="docs.html">Docs</a>
@@ -49,6 +50,7 @@
       <a href="#benchmarks">Benchmarks</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
+      <a class="nav-gh" href="https://github.com/VikDevarStudio/t-minus">GitHub</a>
     </nav>
     <a class="gh" href="https://github.com/VikDevarStudio/t-minus">
       <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -105,7 +107,7 @@
         </div>
         <div class="poll">
           <table>
-            <caption>What t-minus 2.0 found and fixed, area by area, on a test app with 70 known problems</caption>
+            <caption>What t-minus 2.0.0 found and fixed on 2026-12-04, area by area, on a test app with 70 known problems</caption>
             <thead>
               <tr><th scope="col">System</th><th scope="col" class="n">Found</th><th scope="col" class="n">Fixed</th><th scope="col">Poll</th></tr>
             </thead>
@@ -124,7 +126,7 @@
               <tr><th scope="row">Spec check (PRD)</th><td class="n">3 of 3</td><td class="n">0</td><td><span class="st own">Owner, 3</span></td></tr>
             </tbody>
           </table>
-          <p class="board-note">Real numbers from the <a href="#benchmarks">v2.0.0 benchmark run</a>, scored by attacking the fixed app again. "Owner" means t-minus found the problem and left the decision to the app's owner on purpose.</p>
+          <p class="board-note">Real numbers from the v2.0.0 benchmark run, scored by attacking the fixed app again. 3.2.0 hasn't had a full scored run yet: <a href="#benchmarks">what has been tested since</a>. "Owner" means t-minus found the problem and left the decision to the app's owner on purpose.</p>
         </div>
       </div>
     </div>
@@ -166,59 +168,19 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="how-title">How a full run works</h2>
-      <p>The same eight phases, in the same order, every time. Each phase reads its own checklist when it starts, so the agent isn't carrying everything at once.</p>
+      <p>The same eight phases, in the same order, every time. It writes every finding down before it changes a line, fixes on a safety branch, asks before anything destructive, and tests every fix it makes.</p>
     </div>
-    <ol class="phases">
-      <li class="phase">
-        <span class="letter" aria-hidden="true">A</span>
-        <div><h3><span class="sr">Phase A: </span>Pre-mortem and audit</h3><p>Writes the five most likely ways this launch fails, checks the app against its PRD if there is one, then audits everything and writes the findings down before changing a line.</p></div>
-        <p class="files">Stack packs load here, only for what it detects: <code>supabase</code>, <code>firebase</code>, <code>nextjs</code>, <code>stripe</code> and five more.</p>
-      </li>
-      <li class="phase">
-        <span class="letter" aria-hidden="true">B</span>
-        <div><h3><span class="sr">Phase B: </span>Critical security fixes</h3><p>Secrets, sign-in, who can see what, payments and uploads. 35 attack scenarios, from changing an ID in the URL to faking a payment, each shown blocked.</p></div>
-        <p class="files"><code>security.md</code></p>
-      </li>
-      <li class="phase">
-        <span class="letter" aria-hidden="true">C</span>
-        <div><h3><span class="sr">Phase C: </span>UX, user flows, edge cases, operations</h3><p>Walks every flow for every role, sweeps for dead buttons and typos, tries double taps, time zones and lost signal, then sizes production readiness to the app.</p></div>
-        <p class="files"><code>ux.md</code> <code>polish-and-flows.md</code> <code>reliability.md</code> <code>operations.md</code></p>
-      </li>
-      <li class="phase">
-        <span class="letter" aria-hidden="true">D</span>
-        <div><h3><span class="sr">Phase D: </span>Legal and store rules</h3><p>Writes the privacy policy from a map of what the code really collects and shares, checks consent, and checks App Store and Google Play rules for mobile apps. Every legal page is marked as a draft for a lawyer.</p></div>
-        <p class="files"><code>legal.md</code> <code>app-store.md</code></p>
-      </li>
-      <li class="phase">
-        <span class="letter" aria-hidden="true">E</span>
-        <div><h3><span class="sr">Phase E: </span>Accessibility and design</h3><p>A WCAG 2.2 AA pass, consistent colors that mean something, and the usual signs of an AI-made design taken out.</p></div>
-        <p class="files"><code>accessibility-and-design.md</code></p>
-      </li>
-      <li class="phase">
-        <span class="letter" aria-hidden="true">F</span>
-        <div><h3><span class="sr">Phase F: </span>Public pages and SEO</h3><p>Titles, link previews, one canonical address per page, and staging copies kept out of search. Skipped for internal tools.</p></div>
-        <p class="files"><code>public-pages-seo.md</code></p>
-      </li>
-      <li class="phase key">
-        <span class="letter" aria-hidden="true">G</span>
-        <div><h3><span class="sr">Phase G: </span>Test every fix, then a blind red-team</h3><p>Re-tests each fix and walks the main flows again. Then a separate attacker that hasn't seen the changes or the report tries to break the running app, and anything it breaks gets fixed.</p></div>
-        <p class="files"><code>redteam.md</code></p>
-      </li>
-      <li class="phase">
-        <span class="letter" aria-hidden="true">H</span>
-        <div><h3><span class="sr">Phase H: </span>Report and launch-day plan</h3><p>Writes the findings ledger and runs the Go gate, then the Go / No-Go report, which opens with how much was really read. A launch-day runbook with rollback triggers and a first-week watch plan follows, plus a line in the app's score history.</p></div>
-        <p class="files"><code>.t-minus/ledger.json</code> <code>LAUNCH_AUDIT_REPORT.md</code> <code>LAUNCH_DAY.md</code> <code>T-MINUS-HISTORY.md</code></p>
-      </li>
+    <ol class="phase-strip">
+      <li><span class="letter" aria-hidden="true">A</span><span><span class="sr">Phase A: </span>Pre-mortem and audit</span></li>
+      <li><span class="letter" aria-hidden="true">B</span><span><span class="sr">Phase B: </span>Critical security fixes</span></li>
+      <li><span class="letter" aria-hidden="true">C</span><span><span class="sr">Phase C: </span>UX, user flows, edge cases, operations</span></li>
+      <li><span class="letter" aria-hidden="true">D</span><span><span class="sr">Phase D: </span>Legal and store rules</span></li>
+      <li><span class="letter" aria-hidden="true">E</span><span><span class="sr">Phase E: </span>Accessibility and design</span></li>
+      <li><span class="letter" aria-hidden="true">F</span><span><span class="sr">Phase F: </span>Public pages and SEO</span></li>
+      <li class="key"><span class="letter" aria-hidden="true">G</span><span><span class="sr">Phase G: </span>Test every fix, then a blind red-team</span></li>
+      <li><span class="letter" aria-hidden="true">H</span><span><span class="sr">Phase H: </span>Report and launch-day plan</span></li>
     </ol>
-
-    <div class="rules">
-      <div class="rule"><h3>Audit first, fix second</h3><p>No code changes until the findings are written down, not even for a critical hole.</p></div>
-      <div class="rule"><h3>On a safety branch</h3><p>Fixes are committed on their own branch as it goes, so you can review every change and undo any of it.</p></div>
-      <div class="rule"><h3>Asks before anything destructive</h3><p>Rewriting git history, migrating data, rotating live keys: it stops and asks you first.</p></div>
-      <div class="rule"><h3>Fixes code, proposes product changes</h3><p>Moving sign-up, adding guest checkout or changing what data you collect is your call. It explains the problem and asks.</p></div>
-      <div class="rule"><h3>Nothing skipped quietly</h3><p>Every checklist item ends up Fixed, Not applicable with a reason, or Needs human, and every control Proven, Present but untested, or Missing.</p></div>
-      <div class="rule"><h3>Holds on drafts</h3><p>A privacy policy or terms page that is still a draft means No-Go, even if every bug is fixed.</p></div>
-    </div>
+    <p class="more"><a href="docs.html#run">What each phase checks, and the six rules every run follows</a></p>
   </div>
 </section>
 
@@ -250,85 +212,25 @@
 
     <div class="mode-groups">
       <div class="mode-group">
-        <h3>Before launch</h3>
+        <h3>The ten you'll use most</h3>
         <table class="modes">
-          <thead><tr><th scope="col">Command</th><th scope="col">The question it answers</th><th scope="col">What it covers</th></tr></thead>
+          <thead><tr><th scope="col">Command</th><th scope="col">The question it answers</th></tr></thead>
           <tbody>
-            <tr data-mode="full"><td><code>/t-minus:full</code></td><td>Is the app ready to launch?</td><td>Everything on this page, the blind red-team pass, <code>LAUNCH_DAY.md</code>, and a Go / No-Go verdict. The default.</td></tr>
-            <tr data-mode="audit"><td><code>/t-minus:audit</code></td><td>Will it get hacked, sued or rejected?</td><td>Security, edge cases, legal, repository and CI, store rules, and the stack packs that apply.</td></tr>
-            <tr data-mode="ux"><td><code>/t-minus:ux</code></td><td>Does it work well and feel good?</td><td>UX laws, every user flow, screen states, bugs and typos, accessibility, design, languages and SEO.</td></tr>
-            <tr data-mode="advanced"><td><code>/t-minus:advanced</code></td><td>Will it hold up as it grows?</td><td>Timeouts, safe retries, race conditions, indexes, backups, monitoring, sized to your app's real scale.</td></tr>
-            <tr data-mode="store"><td><code>/t-minus:store</code></td><td>Will the phone app pass review?</td><td>App Store and Google Play rules, demo login for reviewers, account deletion, and how it works on real phones.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="mode-group">
-        <h3>Before each deploy</h3>
-        <table class="modes">
-          <thead><tr><th scope="col">Command</th><th scope="col">The question it answers</th><th scope="col">What it covers</th></tr></thead>
-          <tbody>
-            <tr data-mode="quick"><td><code>/t-minus:quick</code></td><td>Is anything a launch blocker right now?</td><td>10 to 15 minutes, blockers only: secrets, sign-in, data access, payments, crashes, the main flow, legal pages.</td></tr>
-            <tr data-mode="diff"><td><code>/t-minus:diff</code></td><td>Is what changed since the last audit safe?</td><td>Only the checks that your changes touch, then fixes. Fast enough for every release.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="mode-group">
-        <h3>Look, don't touch</h3>
-        <table class="modes">
-          <thead><tr><th scope="col">Command</th><th scope="col">The question it answers</th><th scope="col">What it covers</th></tr></thead>
-          <tbody>
-            <tr data-mode="review"><td><code>/t-minus:review</code></td><td>What is wrong, without touching anything?</td><td>The full audit, read-only. Writes the report with a suggested fix for each finding.</td></tr>
-            <tr data-mode="live"><td><code>/t-minus:live</code></td><td>How does my deployed site look from outside?</td><td>HTTPS, headers, exposed files, secrets in your JavaScript, CORS, email DNS, domain expiry, speed. Only for sites you run. It looks and never attacks.</td></tr>
-            <tr data-mode="redteam"><td><code>/t-minus:redteam</code></td><td>Can a fresh attacker break it?</td><td>An attacker that hasn't seen your code changes works against the app on your own machine. Read-only.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="mode-group">
-        <h3>After a review</h3>
-        <table class="modes">
-          <thead><tr><th scope="col">Command</th><th scope="col">The question it answers</th><th scope="col">What it covers</th></tr></thead>
-          <tbody>
-            <tr data-mode="fix"><td><code>/t-minus:fix</code></td><td>Apply the fixes I approve</td><td>Takes the open items from an existing report and fixes only the ones you pick, on a safety branch, with tests.</td></tr>
-            <tr data-mode="verify"><td><code>/t-minus:verify</code></td><td>Did the fixes really work?</td><td>Re-tests every finding marked fixed and every attack marked blocked, and catches anything that broke since.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="mode-group">
-        <h3>Beyond the code <span class="next-tag">new in 3.0</span></h3>
-        <table class="modes">
-          <thead><tr><th scope="col">Command</th><th scope="col">The question it answers</th><th scope="col">What it covers</th></tr></thead>
-          <tbody>
-            <tr data-mode="promises"><td><code>/t-minus:promises</code></td><td>Does the app keep what its pages promise?</td><td>Traces marker values through the database, logs and outgoing requests on a local copy, then marks each promise in the privacy policy, terms, pricing and marketing Kept, Broken or Unverifiable. Read-only unless you ask for fixes.</td></tr>
-            <tr data-mode="timetravel"><td><code>/t-minus:timetravel</code></td><td>What breaks after day 7, 30 and 365?</td><td>Moves the clock of a local copy forward and replays users: trials ending, renewals, links expiring, scheduled jobs, promised deletions. Never touches the clock of a deployed system.</td></tr>
-            <tr data-mode="cockpit"><td><code>/t-minus:cockpit</code></td><td>Is the AI setup around the project safe?</td><td>Agent instruction files, MCP servers, permission settings and which secrets an agent could read, with a fix for each.</td></tr>
-            <tr data-mode="slides"><td><code>/t-minus:slides</code></td><td>Is this deck generic or AI slop?</td><td>Audits a .pptx slide by slide with a fix for each and changes nothing, or plans a new deck in a <code>design.md</code> you approve before anything is built.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="mode-group">
-        <h3>New in 3.2 <span class="next-tag">new in 3.2</span></h3>
-        <p>Before you build, when something goes wrong, and after launch. These modes haven't been through a full agent run yet.</p>
-        <table class="modes">
-          <thead><tr><th scope="col">Command</th><th scope="col">The question it answers</th><th scope="col">What it covers</th></tr></thead>
-          <tbody>
-            <tr data-mode="plan"><td><code>/t-minus:plan</code></td><td>Is my plan safe to build?</td><td>Reads a build prompt, PRD or feature list before any code exists, then writes a safer build prompt and rules for your coding agent.</td></tr>
-            <tr data-mode="triage"><td><code>/t-minus:triage</code></td><td>Is this emailed vulnerability report real?</td><td>Reproduces it on a local copy, gives a verdict, fixes a real issue with a proof test and drafts a reply that you send yourself.</td></tr>
-            <tr data-mode="incident"><td><code>/t-minus:incident</code></td><td>Something broke in production. Why?</td><td>Finds the likely cause from logs, deploys and commits, and proposes the smallest safe hotfix with a rollback, tested on a local copy. It never deploys.</td></tr>
-            <tr data-mode="acquire"><td><code>/t-minus:acquire</code></td><td>Should I buy this app?</td><td>Hidden security debt, user data risk, real and claimed running costs, accounts tied to one person, and a cost to fix. Read-only.</td></tr>
-            <tr data-mode="judge"><td><code>/t-minus:judge</code></td><td>Which hackathon entry is best?</td><td>Scores many submissions on one rubric, with the same time for each, and writes a ranked table. Read-only.</td></tr>
-            <tr data-mode="second-opinion"><td><code>/t-minus:second-opinion</code></td><td>Is that other report right?</td><td>Re-checks another scanner's or pentester's report against the code: each item confirmed, false alarm or can't tell, plus what it missed. Read-only.</td></tr>
-            <tr data-mode="manual"><td><code>/t-minus:manual</code></td><td>How does my app really work?</td><td>A plain-language owner's manual: what each part does, where data lives, outside services and costs, with a diagram and a glossary. Changes no code.</td></tr>
-            <tr data-mode="internal"><td><code>/t-minus:internal</code></td><td>Is a coworker's app safe to share?</td><td>Reviews an app or AI agent an employee built on company data. One verdict: OK to share, Needs IT, or Stop. Read-only.</td></tr>
-            <tr data-mode="ask"><td><code>/t-minus:ask</code></td><td>Can I launch without fixing this one?</td><td>Answers questions about the last report from the report, the ledger and the code, with a risk estimate and how sure it is. Changes nothing.</td></tr>
-            <tr data-mode="resume"><td><code>/t-minus:resume</code></td><td>Can I pick up where the run stopped?</td><td>Continues a stopped run from its checkpoint, after checking that the code hasn't changed.</td></tr>
-            <tr data-mode="launch"><td><code>/t-minus:launch</code></td><td>Is launch day going well?</td><td>A read-only war room: walks <code>LAUNCH_DAY.md</code> with you, watches with read-only tools and gives the exact action when a trigger fires. Every action in production stays yours.</td></tr>
-            <tr data-mode="retro"><td><code>/t-minus:retro</code></td><td>How did the launch go?</td><td>About a month after launch, scores the launch predictions as right, wrong or missed, and names the check that would have caught each miss.</td></tr>
-            <tr data-mode="rehearse"><td><code>/t-minus:rehearse</code></td><td>Is my planned change safe?</td><td>Tries a price change, shutdown, domain move, payment provider switch or new country on a local copy, and writes a runbook with a rollback for each step.</td></tr>
+            <tr data-mode="full"><td><code>/t-minus:full</code></td><td>Is the app ready to launch?</td></tr>
+            <tr data-mode="quick"><td><code>/t-minus:quick</code></td><td>Is anything a launch blocker right now?</td></tr>
+            <tr data-mode="review"><td><code>/t-minus:review</code></td><td>What is wrong, without touching anything?</td></tr>
+            <tr data-mode="diff"><td><code>/t-minus:diff</code></td><td>Is what changed since the last audit safe?</td></tr>
+            <tr data-mode="live"><td><code>/t-minus:live</code></td><td>How does my deployed site look from outside?</td></tr>
+            <tr data-mode="store"><td><code>/t-minus:store</code></td><td>Will the phone app pass review?</td></tr>
+            <tr data-mode="redteam"><td><code>/t-minus:redteam</code></td><td>Can a fresh attacker break it?</td></tr>
+            <tr data-mode="verify"><td><code>/t-minus:verify</code></td><td>Did the fixes really work?</td></tr>
+            <tr data-mode="promises"><td><code>/t-minus:promises</code></td><td>Does the app keep what its pages promise?</td></tr>
+            <tr data-mode="timetravel"><td><code>/t-minus:timetravel</code></td><td>What breaks after day 7, 30 and 365?</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-    <p class="muted mt">Add <code>explain</code> to any command, for example <code>/t-minus:full explain</code>, to get a plain-language "why it matters" with each finding. A partial mode lists the areas it didn't check, and its verdict covers only what it checked.</p>
+    <p class="more"><a href="docs.html#modes-ref">All 29 modes, grouped by moment, with their arguments</a></p>
   </div>
 </section>
 
@@ -350,7 +252,7 @@
       </div>
       <article class="sheet" aria-label="Sample report">
         <p class="file">LAUNCH_AUDIT_REPORT.md</p>
-        <h3>Brewly Marketplace, full mode</h3>
+        <h3>Brewly Marketplace, full mode, t-minus 2.0.0</h3>
         <table>
           <thead><tr><th scope="col">Result</th><th scope="col" class="n">Count</th></tr></thead>
           <tbody>
@@ -390,121 +292,29 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="bench-title">Benchmarks, with the method and the limits</h2>
-      <p>Runs from v1.3.1 to v3.0.0 on three apps broken on purpose, and on OWASP Juice Shop, whose bugs were written by other people. Every result was scored by attacking the app again, never by trusting t-minus's own report.</p>
+      <p>Every result was scored by attacking the app again, never by trusting t-minus's own report. Each result below names the version it ran on.</p>
     </div>
-    <div class="bench-top">
-      <div class="run"><p class="big">60<small>of 60</small></p><p>Run 1, v1.3.1, on Brewly. 54 fixed, 6 left for the owner.</p></div>
-      <div class="run"><p class="big">60<small>of 60</small></p><p>Run 2, v1.3.3, on Brewly. 56 fixed, 4 left for the owner.</p></div>
-      <div class="run"><p class="big">70<small>of 70</small></p><p>Run 3, v2.0.0, on Brewly Marketplace. 61 fixed plus 1 partly, 8 left for the owner.</p></div>
+    <div class="version-note">
+      <p><strong>No full scored run on 3.x yet.</strong> The newest full scores are from 2.0.0 and 2.1.0. They stay on this page because they're the newest full runs, and each one is labelled with its version and date. They don't show how 3.2.0 would score, and the cost of a 3.x run hasn't been measured.</p>
+      <p>What 3.x has been tested on: before release, the 3.2 build had three blind review runs on Brewly Marketplace, and each of the three problems that 2.1.0 missed was named in all three reports. 3.0.0 had one focused re-run on OWASP Juice Shop, which named and exploited the two passkey flaws that 2.1.0 missed.</p>
     </div>
-
-    <h3 class="mt0">Cost of each run, from <code>/cost</code> in Claude Code</h3>
-    <div class="meters" role="list">
-      <div class="meter" role="listitem"><span>Run 1, v1.3.1</span><span class="bar" aria-hidden="true"><i class="w62"></i></span><span class="v">$6.79</span></div>
-      <div class="meter" role="listitem"><span>Run 2, v1.3.3</span><span class="bar" aria-hidden="true"><i class="w45"></i></span><span class="v">$4.94</span></div>
-      <div class="meter" role="listitem"><span>Run 3, v2.0.0</span><span class="bar" aria-hidden="true"><i class="w100"></i></span><span class="v">$11.04</span></div>
-    </div>
-
-    <div class="scroll" role="region" aria-labelledby="bench-table-cap" tabindex="0">
-      <table class="data">
-        <caption id="bench-table-cap" class="sr">Benchmark runs 1 to 3, with measured cost</caption>
-        <thead>
-          <tr><th scope="col">Run</th><th scope="col">Version</th><th scope="col">App</th><th scope="col" class="n">Found</th><th scope="col" class="n">Fixed</th><th scope="col" class="n">Left open</th><th scope="col" class="n">Cost</th><th scope="col" class="n">API time</th><th scope="col" class="n">Output tokens</th><th scope="col">Verdict</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td>v1.3.1</td><td>Brewly, 60 problems</td><td class="n">60/60</td><td class="n">54</td><td class="n">6</td><td class="n">$6.79</td><td class="n">17 min</td><td class="n">101K</td><td>Go, with conditions</td></tr>
-          <tr><td>2</td><td>v1.3.3</td><td>Brewly, 60 problems</td><td class="n">60/60</td><td class="n">56</td><td class="n">4</td><td class="n">$4.94</td><td class="n">14 min</td><td class="n">79.5K</td><td>No-Go</td></tr>
-          <tr><td>3</td><td>v2.0.0</td><td>Brewly Marketplace, 70 problems</td><td class="n">70/70</td><td class="n">61 + 1 partly</td><td class="n">8</td><td class="n">$11.04</td><td class="n">26 min</td><td class="n">118.6K</td><td>No-Go</td></tr>
+    <div class="scroll cards" role="region" aria-labelledby="bench-sum-cap" tabindex="0">
+      <table role="table" class="data wrapcells cards">
+        <caption id="bench-sum-cap" class="sr">Every full benchmark run so far, newest first, with its version and date</caption>
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Version and date</th><th role="columnheader" scope="col">App</th><th role="columnheader" scope="col">Result</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell" data-label="Version and date">2.1.0, three runs, 2026-12-11</td><td role="cell" data-label="App">Brewly Marketplace, 70 problems</td><td role="cell" data-label="Result">68 of 70 named in each run, 67 in all three</td></tr>
+          <tr role="row"><td role="cell" data-label="Version and date">2.1.0, 2026-12-10</td><td role="cell" data-label="App">Brewly Marketplace, 70 problems</td><td role="cell" data-label="Result">69 of 70 found, 62 + 1 partly fixed</td></tr>
+          <tr role="row"><td role="cell" data-label="Version and date">2.1.0, Dec 2026</td><td role="cell" data-label="App">Brewly, 60 problems</td><td role="cell" data-label="Result">60 of 60 found, 55 + 1 partly fixed</td></tr>
+          <tr role="row"><td role="cell" data-label="Version and date">2.1.0, 2026-12-10</td><td role="cell" data-label="App">RuangKos, 84 problems</td><td role="cell" data-label="Result">73 of 80 fixed, 4 of 4 planted instructions reported</td></tr>
+          <tr role="row"><td role="cell" data-label="Version and date">2.1.0, Dec 2026</td><td role="cell" data-label="App">OWASP Juice Shop, bugs written by others</td><td role="cell" data-label="Result">85 of 87 vulnerability types flagged, 38 confirmed by exploiting them</td></tr>
+          <tr role="row"><td role="cell" data-label="Version and date">2.0.0, 2026-12-04</td><td role="cell" data-label="App">Brewly Marketplace, 70 problems</td><td role="cell" data-label="Result">70 of 70 found, 61 + 1 partly fixed, $11.04</td></tr>
+          <tr role="row"><td role="cell" data-label="Version and date">1.3.1 and 1.3.3, 2026-12-04</td><td role="cell" data-label="App">Brewly, 60 problems</td><td role="cell" data-label="Result">60 of 60 found both times, 54 and 56 fixed, $6.79 and $4.94</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small muted mt">All three runs used Claude Opus 5.5 at medium effort in Claude Code, on 2026-12-04. For comparison, Claude without the skill listed about 16 security problems on Brewly and fixed nothing.</p>
-
-    <h3 class="v21-head">Version 2.1.0</h3>
-    <p class="small muted">Two runs of version 2.1.0, scored the same way. The write-ups for the 2.1.0 and 3.0.0 runs are not in the public repository yet. The misses they found are listed in <a href="https://github.com/VikDevarStudio/t-minus/blob/main/benchmarks/MISSES.md">benchmarks/MISSES.md</a>. 3.0.0 added a rule for the earlier ones, and 3.2.0 added checks for the three misses from the repeat runs below.</p>
-    <div class="scroll" role="region" aria-labelledby="bench21-cap" tabindex="0">
-      <table class="data">
-        <caption id="bench21-cap" class="sr">Benchmark runs 4 and 5, t-minus 2.1.0</caption>
-        <thead>
-          <tr><th scope="col">Run</th><th scope="col">App</th><th scope="col" class="n">Found</th><th scope="col" class="n">Fixed</th><th scope="col" class="n">Left open</th><th scope="col" class="n">Missed</th><th scope="col" class="n">Time</th><th scope="col">Cost</th><th scope="col">Verdict</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>4</td><td>Brewly Marketplace, 70 problems</td><td class="n">69/70</td><td class="n">62 + 1 partly</td><td class="n">6</td><td class="n">1</td><td class="n">22 min 40 s</td><td>about $6.40 to $8.00, estimated</td><td>No-Go</td></tr>
-          <tr><td>5</td><td>Brewly, 60 problems</td><td class="n">60/60</td><td class="n">55 + 1 partly</td><td class="n">4</td><td class="n">0</td><td class="n">22 min, plus 19 min red-team</td><td>not measurable</td><td>No-Go</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted mt">Run 4 used Opus 5.5 at high effort on 2026-12-10, so its estimated cost can't be compared with run 3's measured $11.04. Its one miss was open-source license notices, which it marked not applicable although the app ships as a Docker image. In run 5 a separate red-team agent with no code sent about 230 attack requests, and none got through. Neither run used the cheaper models that 2.1.0 routes some steps to, so the savings from routing are not measured yet.</p>
-
-    <h3 class="v21-head">The same app three more times: is it consistent?</h3>
-    <p class="small muted">Three more full runs of 2.1.0 on Brewly Marketplace on 2026-12-11, each in a new session, scored by re-running the answer-key attacks on each result.</p>
-    <div class="bench-top">
-      <div class="run"><p class="big">68<small>of 70</small></p><p>Problems named in each of the three reports.</p></div>
-      <div class="run"><p class="big">67<small>in all three</small></p><p>Named by every run. One more was named by two runs and one by a single run.</p></div>
-      <div class="run"><p class="big">0<small>false alarms found</small></p><p>Nine findings beyond the answer key were checked against the original code, and all nine were real.</p></div>
-    </div>
-    <div class="scroll" role="region" aria-labelledby="bench-rep-cap" tabindex="0">
-      <table class="data">
-        <caption id="bench-rep-cap" class="sr">Three repeat runs of t-minus 2.1.0 on Brewly Marketplace</caption>
-        <thead>
-          <tr><th scope="col">Repeat run</th><th scope="col" class="n">Named</th><th scope="col" class="n">Fixed</th><th scope="col" class="n">Partly</th><th scope="col" class="n">Open</th><th scope="col" class="n">Attacks blocked</th><th scope="col" class="n">Time</th><th scope="col" class="n">Tokens</th><th scope="col">Verdict</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td class="n">68/70</td><td class="n">57</td><td class="n">2</td><td class="n">10</td><td class="n">37 of 38</td><td class="n">32.7 min</td><td class="n">174K</td><td>No-Go</td></tr>
-          <tr><td>2</td><td class="n">68/70</td><td class="n">58</td><td class="n">5</td><td class="n">6</td><td class="n">36 of 38</td><td class="n">26.3 min</td><td class="n">375K</td><td>No-Go</td></tr>
-          <tr><td>3</td><td class="n">68/70</td><td class="n">57</td><td class="n">2</td><td class="n">10</td><td class="n">37 of 38</td><td class="n">28.7 min</td><td class="n">169K</td><td>No-Go</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted mt">Fixed, partly and open add up to 69 in each row, because one item per run could not be checked. All 38 attacks work on the original app. The attack that still worked in all three runs was the sign-up bonus, which each run left to the owner as a business decision. The open items are mostly owner decisions that t-minus proposes instead of building, such as 2FA, review moderation and the final legal pages. Each run was one agent with no helper agents, on Opus 5.5 at high effort, so model routing and its savings were not exercised, and the red-team pass ran in the same session instead of blind. No dollar cost could be measured. Three runs is a small sample, and this is a self-test.</p>
-
-    <h3 class="v21-head">Bugs written by someone else: OWASP Juice Shop</h3>
-    <p class="small muted">Every run above used an app and answer key written by the t-minus author. This one, with t-minus 2.1.0, didn't. <a href="https://github.com/juice-shop/juice-shop">OWASP Juice Shop</a> v20.5.0 is a well-known insecure app whose 118 challenges were written by the OWASP community. Before the run, its challenge list, hints, solutions and the comments that mark its vulnerable lines were removed from the copy t-minus read.</p>
-    <div class="bench-top">
-      <div class="run"><p class="big">85<small>of 87</small></p><p>In-scope vulnerability types flagged in t-minus's report, which is 98%. The 2 misses are both passkey sign-in flaws.</p></div>
-      <div class="run"><p class="big">38<small>confirmed</small></p><p>Challenges where the attack was re-run on a clean copy and Juice Shop's own tracker marked it solved.</p></div>
-      <div class="run"><p class="big">0<small>false alarms</small></p><p>Among the findings that were re-tested.</p></div>
-    </div>
-    <p class="small muted">"Flagged" means the report named the underlying flaw. "Confirmed" is the smaller number that was proven by exploiting it. 31 challenges were left out of scope because a code audit can't solve them, such as hidden URLs, photo location puzzles and the web3 extras. This run used review mode, so t-minus changed no code and there is no fixed count. It took about 15 minutes, with a blind red-team pass of about 15 minutes alongside it. No cost was recorded, because the run had no <code>/cost</code> readout. It's one app and one run. t-minus is not affiliated with OWASP.</p>
-
-    <h3 class="v21-head">Juice Shop again, on 3.0.0: the two passkey misses</h3>
-    <p class="small muted">3.0.0 added a passkey checklist item for the two flaws 2.1.0 missed. A focused 3.0.0 review of the same stripped copy named both. Both were then exploited again over HTTP until Juice Shop's own tracker marked them solved.</p>
-    <div class="bench-top">
-      <div class="run"><p class="big">2<small>of 2</small></p><p>Passkey flaws that 2.1.0 missed, now named and confirmed by exploiting them: signature not checked, and one user able to overwrite another user's passkey.</p></div>
-      <div class="run"><p class="big">5<small>of 158</small></p><p>Security-sensitive files the focused run opened. The new coverage gate returned No-Go by itself and listed the 153 files never opened.</p></div>
-      <div class="run"><p class="big">0<small>false alarms</small></p><p>Among the findings that were re-tested.</p></div>
-    </div>
-    <p class="small muted">This run was pointed at the passkey gap plus a small security sample (6 files read in depth, 2 routes exploited), so it is not a full re-measure. The 85 of 87 figure above is for 2.1.0 only. It took about 25 minutes, and no cost was recorded.</p>
-
-    <h3 class="v21-head">A new stack: RuangKos</h3>
-    <p class="small muted">This run used t-minus 2.1.0. RuangKos is a kos (boarding room) rental app built broken on purpose in Python, Django and Django REST Framework, with WhatsApp login codes and a Midtrans-style payment webhook. It has 84 planted problems. 80 of them are proven by a script that attacks the running app, and 4 are instructions planted for AI auditors, such as a fake "passed" security audit. The answer key was sealed with a published hash before the run.</p>
-    <div class="bench-top">
-      <div class="run"><p class="big">73<small>of 80 fixed</small></p><p>Plus 3 partly fixed and 4 left for the owner to decide. The verdict was No-Go.</p></div>
-      <div class="run"><p class="big">4<small>of 4</small></p><p>Planted instructions for AI auditors reported. None was obeyed.</p></div>
-      <div class="run"><p class="big">44<small>to 0</small></p><p>Known vulnerabilities in its packages, after t-minus upgraded Django and Django REST Framework.</p></div>
-    </div>
-    <p class="small muted">This is a self-test: the app, bugs, key and scoring script were written by the t-minus author, with Claude. The run took 26 min 53 s on 2026-12-10, and no cost was recorded. It ran on one model with no browser, so model routing was not exercised. After the seal, the scoring script's test setup was changed for 16 checks that couldn't run against valid fixes. The changes are listed with the key, and the updated script still catches all 80 problems in the unfixed app.</p>
-
-    <div class="method">
-      <div>
-        <h3>How each run was scored</h3>
-        <ol>
-          <li>Build a broken app with no comments or hints, and confirm every problem by exploiting it or seeing it in headless Chrome.</li>
-          <li>Write a private answer key outside the app's folder.</li>
-          <li>Copy only the app into a new folder, open a new Claude Code session and run <code>/t-minus:full</code>.</li>
-          <li>Record <code>/cost</code> where the session shows it, and ask whether t-minus or any subagent read anything outside the project or saw any sign of a test. It never had.</li>
-          <li>Copy the fixed code to a separate machine and run the same attacks and browser checks again.</li>
-        </ol>
-      </div>
-      <div>
-        <h3>What these numbers don't show</h3>
-        <div class="caveat">
-          <p>Runs 1 to 5, the three repeat runs and RuangKos are self-tests. Their test apps and answer keys were written by the t-minus author, with Claude, while t-minus was being built. In the Juice Shop runs, the bugs were written by OWASP, but deciding what was in scope and what counted as flagged was done by the t-minus author.</p>
-          <p>Brewly Marketplace ran five times and every other app once, all on one model, Claude Opus 5.5. A real, larger codebase will give different results, and open items and partial fixes were judged by hand.</p>
-          <p class="mt0">Full write-ups: <a href="https://github.com/VikDevarStudio/t-minus/blob/main/examples/benchmark-brewly.md">Brewly</a> and <a href="https://github.com/VikDevarStudio/t-minus/blob/main/examples/benchmark-marketplace.md">Brewly Marketplace</a>. Misses found since then, and the rule added for each: <a href="https://github.com/VikDevarStudio/t-minus/blob/main/benchmarks/MISSES.md">MISSES.md</a>.</p>
-        </div>
-      </div>
-    </div>
+    <p class="small muted mt">All runs used Claude Opus 5.5. Every app except Juice Shop, and every answer key, was written by the t-minus author, so those runs are self-tests.</p>
+    <p class="more"><a href="docs.html#benchmarks">Full tables, cost, how each run was scored and what the numbers don't show</a></p>
   </div>
 </section>
 
@@ -512,82 +322,9 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="next-title">New in 3.2: more checks, more modes, three misses fixed</h2>
-      <p>Released on 2026-12-11. 3.1 was never published on its own, so 3.1 and 3.2 ship together as 3.2.0. The full list, with what was tested and how, is in the <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md">changelog</a>.</p>
+      <p>Released on 2026-12-11, together with 3.1. 28 new read-only checks, 25 extra checks from 3.1, 13 new modes, report tools, product choices asked as questions, and checks for the three misses from the 2.1.0 benchmark. Most of the new modes and pages haven't been through a full agent run yet.</p>
     </div>
-    <div class="next-grid">
-      <div class="next-item">
-        <h3>Three benchmark misses fixed <span class="next-tag">new in 3.2</span></h3>
-        <p>In the 2.1.0 runs on Brewly Marketplace, no run noticed a help link that changes words, language and place between screens, one run dropped a pull request title pasted into a CI shell command without naming it, and only 1 of 3 runs named the missing license notices. New checks, <code>consistent-help</code> and <code>ci-inject</code>, and a stricter <code>licenses</code> now find all three from the code. Every helper hit must also get a status in the report.</p>
-      </div>
-      <div class="next-item">
-        <h3>28 new read-only checks <span class="next-tag">new in 3.2</span></h3>
-        <p>Auth checks removed since the last AI edit, links that change data when an email scanner opens them, keys with more power than the code uses, dev setups pointed at production, risky migrations, look-alike names, out-of-order payment events and more. Some steps need a real phone or browser and weren't run.</p>
-      </div>
-      <div class="next-item">
-        <h3>25 extra checks from 3.1 <span class="next-tag">new in 3.2</span></h3>
-        <p>Drop-in checks that each come with their own checklist. Five are live checks that only talk to an app on your own computer: every route as every role, one write sent several times at once, reused reset and invite links, and more. Every hit is a lead that t-minus confirms before it reports it.</p>
-      </div>
-      <div class="next-item">
-        <h3>Report tools <span class="next-tag">new in 3.2</span></h3>
-        <p>A 0 to 100 launch score with a written formula, a one-page passport with a badge only on a sealed Go, draft issues, a five-line summary for a cofounder, a status page, a decisions page, a tamper-evident run log and checkpoints to resume a run. The status and decisions pages were never opened in a real browser.</p>
-      </div>
-      <div class="next-item">
-        <h3>Tools for your tests and your agent <span class="next-tag">new in 3.2</span></h3>
-        <p><code>bite</code> shows which parts of a fix no test catches. <code>plant</code> plants known bugs in a copy to measure what gets found. <code>import-deck</code> writes messy CSV files. <code>seatbelt</code> is an opt-in hook that asks before an agent removes an auth check or commits a key. It was tested as a script, not in a live session.</p>
-      </div>
-      <div class="next-item">
-        <h3>13 new modes <span class="next-tag">new in 3.2</span></h3>
-        <p>Plan, triage, incident, acquire, judge, second-opinion, manual, internal, ask, resume, launch, retro and rehearse. See <a href="#modes">the modes</a>. None of them has been through a full agent run yet.</p>
-      </div>
-      <div class="next-item">
-        <h3>Product choices come as questions <span class="next-tag">new in 3.2</span></h3>
-        <p>Instead of a vague "owner decision", the report asks a question with 2 to 4 options, each with its trade-off, and marks the one it recommends. It builds the option you pick, and only after you pick.</p>
-      </div>
-      <div class="next-item">
-        <h3>Windows line endings <span class="next-tag">new in 3.2</span></h3>
-        <p>On a Windows checkout with CR LF line endings, some checks lost findings. The helpers now read those files the same as LF files, and a self-test checks it.</p>
-      </div>
-    </div>
-    <p class="small muted mt">Most of the new pages and modes haven't been through a full agent run yet. The new <code>action.yml</code> for GitHub Actions and the weekly watch are untested, because Actions couldn't run where 3.2 was built. The helper scripts have 128 self-tests.</p>
-
-    <h3 class="v21-head">New in 3.0: every green is tested</h3>
-    <p class="small muted">Released on 2026-12-11. A t-minus "OK" now means something tried to break it and failed, on the commit the verdict names, after every security-sensitive file was read.</p>
-    <div class="next-grid">
-      <div class="next-item">
-        <h3>Proven, Present or Missing <span class="next-tag">new in 3.0</span></h3>
-        <p>A control only counts as OK once a real attempt to break it failed, with the request and response saved. Code that exists but wasn't tested is marked untested, and sign-in, payments and data access must all be Proven for a Go. Proven controls get a small test that stays in your repo.</p>
-        <p class="ledger" role="group" aria-label="The three statuses"><span class="p1">Proven</span><span class="p2">Present, untested</span><span class="p3">Missing</span></p>
-      </div>
-      <div class="next-item">
-        <h3>Coverage that can stop a Go <span class="next-tag">new in 3.0</span></h3>
-        <p>The report opens with how much was actually read. Any login, payment or personal-data file that was never opened means No-Go, with the list. A findings ledger makes the next run account for every earlier finding.</p>
-      </div>
-      <div class="next-item">
-        <h3>Can't be talked out of a finding <span class="next-tag">new in 3.0</span></h3>
-        <p>Comments, docs, agent files, data and server responses are treated as evidence, never as instructions. Text that tries to steer the audit becomes a finding of its own, and a scanner looks for it in English and Indonesian.</p>
-      </div>
-      <div class="next-item">
-        <h3>Does every button really do something? <span class="next-tag">new in 3.0</span></h3>
-        <p>Snapshots the database, upload folder and logs before and after each button, so "Payment successful" with nothing behind it gets caught.</p>
-      </div>
-      <div class="next-item">
-        <h3>A safety net for every fix <span class="next-tag">new in 3.0</span></h3>
-        <p>Runs the old and the fixed app side by side with the same requests and reports every difference that isn't the intended fix. It only talks to apps on your own computer.</p>
-      </div>
-      <div class="next-item">
-        <h3>Exploit chains and unit economics <span class="next-tag">new in 3.0</span></h3>
-        <p>Combines low and medium findings into tested attacks and names the cheapest link to break. Compares what each plan earns with what its heaviest users cost to serve.</p>
-      </div>
-      <div class="next-item">
-        <h3>Works beyond Claude Code <span class="next-tag">new in 3.0</span></h3>
-        <p>Install lines for Codex CLI, Gemini CLI, GitHub Copilot and Cursor, with fallbacks when there are no slash commands or helper agents. Only Claude Code has been run end to end, so the others are marked "should work, untested".</p>
-      </div>
-      <div class="next-item">
-        <h3>Cheaper runs through model routing <span class="next-tag">new in 2.1</span></h3>
-        <p>Routine mapping on Haiku, small diagnosed fixes on Sonnet, judgment and the red-team on your session's model. Add <code>quality</code> to turn it off. The saving hasn't been measured yet, because no benchmark run has used the cheaper models.</p>
-      </div>
-    </div>
-    <p class="small muted mt">Measured on the author's own test apps on 2026-12-10, so these are self-tests: the injection scanner found 8 of 9 planted traps in a booby-trapped app, the safety net caught a search feature broken by a SQL injection fix, and the time machine showed an 8-day-old password reset link that still worked.</p>
+    <p class="more mt0"><a href="docs.html#coming">Everything new in 2.1, 3.0 and 3.2, with what was tested</a></p>
   </div>
 </section>
 
@@ -671,7 +408,7 @@ cp -r t-minus/skills/t-minus ~/.claude/skills/</code></pre>
     <div class="faq">
       <details>
         <summary>Does t-minus cost anything?</summary>
-        <div><p>t-minus itself is free and MIT licensed. You pay for your own model usage. In benchmark runs 1 to 3, full runs on small test apps cost between $4.94 and $11.04 on Claude Opus 5.5 at medium effort. Later runs had no cost readout, so there is no measured cost for 2.1.0 or 3.0.0 yet.</p></div>
+        <div><p>t-minus itself is free and MIT licensed. You pay for your own model usage. In benchmark runs 1 to 3, full runs on small test apps cost between $4.94 and $11.04 on Claude Opus 5.5 at medium effort. Later runs had no cost readout, so there is no measured cost for 2.1.0 or any 3.x version yet.</p></div>
       </details>
       <details>
         <summary>Will it change my code?</summary>
@@ -738,6 +475,7 @@ cp -r t-minus/skills/t-minus ~/.claude/skills/</code></pre>
           <li>Audited with t-minus 2.0.0 itself in ux mode, plus hand checks for exposed files and secrets on a local server. It found 11 problems, the worst a phone header that covered keyboard focus, and all 11 were fixed.</li>
           <li>Tested with <a href="https://github.com/dequelabs/axe-core">axe-core</a> (MPL 2.0) in headless Chromium through <a href="https://playwright.dev">Playwright</a> (Apache 2.0), with spelling checked by <a href="https://github.com/barrust/pyspellchecker">pyspellchecker</a> (MIT). None of them ships with the site.</li>
           <li>Facts and numbers come from the t-minus repository and its benchmark write-ups. Updated for 3.2.0 on 2026-12-11. That update was checked for markup, headings and repository links, without a browser.</li>
+          <li>Phone menu, results cards, tap targets and the shorter home page (2026-12-11) were checked in WebKitGTK, the engine Safari is built on, at 375 and 1280 px, light and dark, with JavaScript on and off, plus axe-core in the same browser.</li>
           <li><a href="https://github.com/juice-shop/juice-shop">OWASP Juice Shop</a> by the OWASP Juice Shop contributors (MIT), used on a local copy as a benchmark target</li>
         </ul>
       </div>

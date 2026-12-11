@@ -11,7 +11,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#e3e4df" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://vikdevarstudio.github.io/t-minus-site/guide.html">
+<link rel="canonical" href="https://t-minus.dev/guide.html">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -21,8 +21,8 @@
 <meta property="og:site_name" content="t-minus">
 <meta property="og:title" content="Field guide: what t-minus catches">
 <meta property="og:description" content="An open-source pre-launch audit for AI-built apps. Security, legal, reliability, UX, accessibility, design and SEO, a blind red-team pass, then a Go / No-Go report.">
-<meta property="og:url" content="https://vikdevarstudio.github.io/t-minus-site/guide.html">
-<meta property="og:image" content="https://vikdevarstudio.github.io/t-minus-site/assets/img/og.png">
+<meta property="og:url" content="https://t-minus.dev/guide.html">
+<meta property="og:image" content="https://t-minus.dev/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The t-minus mark and the words: The countdown before you ship. Open-source pre-launch audit for Claude Code. Go or No-Go, every fix tested.">
@@ -38,7 +38,8 @@
       <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" fill="#0e1116"/><path fill="#f4f1ea" d="M249 280h242v58h-87v284h-67V338h-88zM527 448h252v54H527z"/><rect x="269" y="714" width="486" height="46" rx="23" fill="#ff5a1f"/></svg>
       t-minus
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="./#how">How it works</a>
       <a href="./#modes">Modes</a>
       <a href="docs.html">Docs</a>
@@ -46,6 +47,7 @@
       <a href="./#benchmarks">Benchmarks</a>
       <a href="./#install">Install</a>
       <a href="./#faq">FAQ</a>
+      <a class="nav-gh" href="https://github.com/VikDevarStudio/t-minus">GitHub</a>
     </nav>
     <a class="gh" href="https://github.com/VikDevarStudio/t-minus">
       <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>

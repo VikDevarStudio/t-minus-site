@@ -229,7 +229,7 @@ code { overflow-wrap: anywhere; }
 .pick-out code { font-size: 16px; font-weight: 600; background: var(--code-bg); padding: 3px 8px; border-radius: 3px; }
 .no-js .picker { display: none; }
 .mode-groups { display: grid; gap: 40px; }
-.mode-group h3 { font-size: 15px; font-stretch: 100%; font-weight: 600; color: var(--muted); margin-bottom: 4px; letter-spacing: 0; }
+.mode-group h3, .mode-group h4 { font-size: 15px; font-stretch: 100%; font-weight: 600; color: var(--muted); margin-bottom: 4px; letter-spacing: 0; }
 .mode-group > p { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
 .modes { width: 100%; border-collapse: collapse; }
 .modes th, .modes td { text-align: left; padding: 14px 12px 14px 0; border-top: 1px solid var(--line); vertical-align: top; }
@@ -464,4 +464,70 @@ h1 { overflow-wrap: break-word; }
 @media (max-width: 420px) {
   .poll { padding-left: 12px; padding-right: 12px; }
   .poll th, .poll td { padding-left: 4px; padding-right: 4px; }
+}
+
+/* Phone menu. Without JavaScript the full navigation shows as before. */
+.menu-btn { display: none; }
+.nav-gh { display: none; }
+@media (max-width: 899px) {
+  .js .menu-btn {
+    display: inline-flex; align-items: center; gap: 10px; margin-left: auto;
+    min-height: 44px; min-width: 44px; padding: 0 14px; cursor: pointer;
+    font: 600 15px/1 var(--sans); color: var(--ink); background: transparent;
+    border: 1px solid var(--ink); border-radius: 4px;
+  }
+  .js .menu-btn:hover, .js .menu-btn[aria-expanded="true"] { background: var(--ink); color: var(--bg); }
+  .menu-ico, .menu-ico::before, .menu-ico::after { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 1px; }
+  .menu-ico { position: relative; }
+  .menu-ico::before, .menu-ico::after { content: ""; position: absolute; left: 0; }
+  .menu-ico::before { top: -5px; }
+  .menu-ico::after { top: 5px; }
+  .menu-btn[aria-expanded="true"] .menu-ico { background: transparent; }
+  .menu-btn[aria-expanded="true"] .menu-ico::before { top: 0; transform: rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-ico::after { top: 0; transform: rotate(-45deg); }
+  .js .top .gh { display: none; }
+  .js .nav { display: none; flex-basis: 100%; flex-direction: column; gap: 0; margin: 0 0 12px; font-size: 17px; }
+  .js .nav.open { display: flex; }
+  .js .nav a { display: flex; align-items: center; min-height: 48px; padding: 0 4px; border-top: 1px solid var(--line); color: var(--ink); }
+  .js .nav .nav-gh { display: flex; font-weight: 600; }
+}
+@media (forced-colors: active) {
+  .menu-ico, .menu-ico::before, .menu-ico::after { forced-color-adjust: none; background: ButtonText; }
+  .menu-btn[aria-expanded="true"] .menu-ico { background: transparent; }
+}
+
+/* Tap targets: inline links get a taller hit area without moving the text (WCAG 2.2, 2.5.8). */
+main p a:not([class]), main li a:not([class]), main td a:not([class]), main dd a:not([class]),
+.foot a:not([class]), .small a:not([class]) { padding-block: 0.3em; }
+main .board-note a:not([class]) { padding-block: 0.45em; }
+
+/* Data tables become stacked cards on narrow screens. Each cell shows its column name from data-label. */
+@media (max-width: 600px) {
+  .scroll.cards { overflow-x: visible; }
+  .data.cards, .data.cards tbody, .data.cards tr, .data.cards td, .data.cards tbody th { display: block; min-width: 0; width: auto; }
+  .data.cards { min-width: 0; }
+  .data.cards caption { display: block; }
+  .data.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .data.cards tr { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); padding: 6px 14px; margin: 0 0 12px; }
+  .data.cards td, .data.cards tbody th { display: grid; grid-template-columns: minmax(96px, 38%) minmax(0, 1fr); gap: 0 12px; padding: 8px 0; border-bottom: 1px solid var(--line); white-space: normal; text-align: left; }
+  .data.cards tr > :last-child { border-bottom: 0; }
+  .data.cards td::before, .data.cards tbody th::before { content: attr(data-label); font-size: 13px; font-weight: 500; color: var(--muted); }
+  .data.cards td:first-child, .data.wrapcells.cards td:first-child { white-space: normal; padding-right: 0; font-weight: 600; }
+  .data.cards .n { text-align: left; }
+}
+
+/* Home page summaries */
+.phase-strip { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; grid-template-columns: minmax(0, 1fr); border-top: 2px solid var(--ink); }
+@media (min-width: 640px) { .phase-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; } }
+@media (min-width: 1000px) { .phase-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.phase-strip li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.phase-strip .letter { font-stretch: 125%; font-weight: 800; font-size: 24px; line-height: 1; }
+.phase-strip .key .letter, .phase-strip li.key .letter { color: var(--orange-ink); }
+.more { margin: 24px 0 0; font-weight: 600; }
+.more a { display: inline-flex; align-items: center; min-height: 44px; }
+.version-note { border-left: 4px solid var(--orange); background: var(--paper); padding: 14px 18px; margin: 0 0 28px; max-width: 72ch; }
+.version-note p { margin: 0; }
+.version-note p + p { margin-top: 8px; }
+@media (max-width: 899px) {
+  .js .top .wrap { min-height: 0; padding: 10px 0; row-gap: 10px; }
 }

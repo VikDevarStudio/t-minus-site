@@ -29,11 +29,11 @@ cd t-minus-site
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000/ in your browser. Press Ctrl+C in PowerShell to stop it. The 404 page's links only work once the site is on GitHub Pages, because they point to `/t-minus-site/`.
+Then open http://localhost:8000/ in your browser. Press Ctrl+C in PowerShell to stop it. The 404 page's links start with `/`, so they work at the root of the local server and of the live site.
 
 ## Put it on GitHub Pages
 
-This gives you the address **https://vikdevarstudio.github.io/t-minus-site/**, which every page already uses for its link previews and canonical address.
+The site lives at the custom domain **https://t-minus.dev/**, which every page uses for its link previews and canonical address. The `CNAME` file in this folder tells GitHub Pages to serve the site on that domain.
 
 1. On github.com, create a new **public** repository named `t-minus-site` under VikDevarStudio. Leave "Add a README", .gitignore and license unticked, so the repository starts empty.
 
@@ -58,7 +58,7 @@ This gives you the address **https://vikdevarstudio.github.io/t-minus-site/**, w
 
 4. On github.com, open the repository, then **Settings > Pages**. Under "Build and deployment", set Source to **Deploy from a branch**, Branch to **main** and folder to **/ (root)**, then **Save**.
 
-5. Wait a minute or two, reload the Pages settings, and tick **Enforce HTTPS** when it's offered. The site is live at https://vikdevarstudio.github.io/t-minus-site/.
+5. Still in **Settings > Pages**, under "Custom domain", enter `t-minus.dev` and **Save**. The domain's DNS must point at GitHub Pages first (A and AAAA records for the apex domain, from GitHub's "Managing a custom domain" page). Once the DNS check passes, tick **Enforce HTTPS** when it's offered. The site is live at https://t-minus.dev/.
 
 6. Optional: add the site's address to the t-minus repository's "About" box on GitHub, so people find it from the repo.
 
@@ -78,14 +78,14 @@ GitHub Pages republishes within a minute or two.
 
 ## Hosting somewhere else
 
-If the address changes (another repository name, a custom domain, or another host), find and replace `https://vikdevarstudio.github.io/t-minus-site` with the new address in these files. VS Code's "Replace in Files" (Ctrl+Shift+H) does all of them at once:
+If the address changes (another domain or another host), find and replace `https://t-minus.dev` with the new address in these files, and update or delete `CNAME`. VS Code's "Replace in Files" (Ctrl+Shift+H) does all of them at once:
 
 - `index.html`, `docs.html`, `guide.html`: the canonical link, `og:url`, `og:image` and, in `index.html`, the structured data block
 - `sitemap.xml` and `robots.txt`
 
-Then fix the 404 page: in `404.html`, replace `/t-minus-site/` with the new path. At the root of a domain, that's just `/`.
+The 404 page's links start with `/`, which is right at the root of a domain. If the site ever moves under a path (for example `user.github.io/t-minus-site/`), put that path in front of each `/` link in `404.html`.
 
-On a project site like `vikdevarstudio.github.io/t-minus-site/`, search engines only read `robots.txt` at the domain root, so this one is ignored there. That's fine: the site has nothing to hide. To help search engines, add the sitemap address in Google Search Console.
+On t-minus.dev the site is at the domain root, so search engines read `robots.txt` and find the sitemap from it. You can also add https://t-minus.dev/sitemap.xml in Google Search Console.
 
 ## Before you change things
 
@@ -102,6 +102,7 @@ On a project site like `vikdevarstudio.github.io/t-minus-site/`, search engines 
 - 3.0.0 update (2026-12-11): no real browser was available, so the round was smaller. axe-core 4.14.1 in jsdom (colour contrast off, since jsdom has no layout): 0 violations on all four pages. site.js ran in jsdom with 0 errors and the new picker chips work. Every link into the t-minus repository was checked against the v3.0.0 files, and the other GitHub repositories with git. Not re-checked this round: colour contrast, the 320 px and 200% zoom test, console errors under the real CSP, and links outside GitHub. New content reuses existing classes, and the CSP and inline-style rules are unchanged.
 - 3.2.0 update (2026-12-11): version numbers, the 13 new modes on the home page and in the docs, and the new 3.2 sections. Facts come from the t-minus 3.2.0 README, CHANGELOG, command files and `benchmarks/MISSES.md`. Checked with a Python HTML parser (tags balance, one h1 per page, no skipped heading levels) and every link into the t-minus repository against the 3.2.0 files. No browser or axe-core run this round. New content reuses existing classes, and the CSP, `_headers` and inline-style rules are unchanged.
 - Real-engine round (2026-12-11): WebKitGTK 2.52.6, the engine Safari is built on, over HTTPS with the real CSP, light and dark, at 1280 px, 320 px and 200% zoom. Chromium and Firefox couldn't be downloaded in that environment, so they weren't re-checked. Found and fixed: the local preview above loaded with no styles in WebKit (the CSP's `upgrade-insecure-requests` sent the CSS, script and font requests to https://localhost), the launch poll's Poll column was cut off at 320 px, page headings ran off the screen at 200% zoom, and three `aria-label`s sat on elements that don't support them. After the fixes: axe-core 4.14.1 found 0 violations on all 24 page views, every text colour meets WCAG AA in both themes, no sideways scrolling, 0 console errors, keyboard-only use works (skip link, mode picker, copy buttons, FAQ), and the accessibility tree a screen reader gets has one h1 per page, no skipped heading levels and no unnamed controls. Outside links weren't checked (the network there blocked those hosts).
+- Self-score round (2026-12-11), after t-minus scored its own site: a collapsible phone menu (a button with `aria-expanded`, closes on Escape, on a link or outside it, full menu with JavaScript off), the benchmark tables as stacked cards under 600 px, inline links with a 24 px tall hit area, every benchmark number labelled with its version and date plus what 3.x was re-tested on, and the home page shortened by moving the run phases, the full mode tables and the full benchmarks into `docs.html`. Checked in WebKitGTK 2.52 at 375 and 1280 px, light and dark, 200% zoom and JavaScript off, with axe-core 4.11.0 in the same browser. The site moved to https://t-minus.dev/ (`CNAME`). Chromium and Firefox weren't available, so they weren't re-checked.
 
 ## Credits and licenses
 

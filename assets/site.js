@@ -142,4 +142,35 @@
     }, { rootMargin: "-20% 0px -70% 0px" });
     Array.prototype.forEach.call(document.querySelectorAll(".lesson[id]"), function (s) { tocObserver.observe(s); });
   }
+
+  /* Phone menu: a disclosure button. Without this script the full navigation stays visible. */
+  var menuBtn = document.querySelector(".menu-btn");
+  var menuNav = document.getElementById("site-nav");
+  if (menuBtn && menuNav) {
+    menuBtn.hidden = false;
+    var setMenu = function (open, focusBtn) {
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuNav.classList.toggle("open", open);
+      if (!open && focusBtn) menuBtn.focus();
+    };
+    menuBtn.addEventListener("click", function () {
+      setMenu(menuBtn.getAttribute("aria-expanded") !== "true", false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && menuBtn.getAttribute("aria-expanded") === "true") {
+        setMenu(false, true);
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (menuBtn.getAttribute("aria-expanded") !== "true") return;
+      if (menuNav.contains(e.target) && e.target.closest("a")) { setMenu(false, false); return; }
+      if (!menuNav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false, false);
+    });
+    if (window.matchMedia) {
+      var wide = window.matchMedia("(min-width: 900px)");
+      var onWide = function () { if (wide.matches) setMenu(false, false); };
+      if (wide.addEventListener) wide.addEventListener("change", onWide);
+      else if (wide.addListener) wide.addListener(onWide);
+    }
+  }
 })();
