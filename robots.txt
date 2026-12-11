@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vikdevarstudio.github.io/t-minus-site/sitemap.xml

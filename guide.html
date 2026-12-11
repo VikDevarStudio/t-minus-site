@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Field guide: what t-minus catches | t-minus</title>
+<meta name="claude:search" content="Field guide for t-minus, an open-source pre-launch audit skill. Twelve classic launch problems in AI-built apps, each with broken code, fixed code and how t-minus proves the fix. Styled like a launch checklist with orange and green code panels.">
+<meta name="description" content="Twelve classic launch problems in AI-built apps, from changing an ID in the URL to trackers before consent. Each with the broken code, the fixed code, and how t-minus proves the fix.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e3e4df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://vikdevarstudio.github.io/t-minus-site/guide.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="t-minus">
+<meta property="og:title" content="Field guide: what t-minus catches">
+<meta property="og:description" content="An open-source pre-launch audit for AI-built apps. Security, legal, reliability, UX, accessibility, design and SEO, a blind red-team pass, then a Go / No-Go report.">
+<meta property="og:url" content="https://vikdevarstudio.github.io/t-minus-site/guide.html">
+<meta property="og:image" content="https://vikdevarstudio.github.io/t-minus-site/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The t-minus mark and the words: The countdown before you ship. Open-source pre-launch audit for Claude Code. Go or No-Go, every fix tested.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="t-minus home">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" fill="#0e1116"/><path fill="#f4f1ea" d="M249 280h242v58h-87v284h-67V338h-88zM527 448h252v54H527z"/><rect x="269" y="714" width="486" height="46" rx="23" fill="#ff5a1f"/></svg>
+      t-minus
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#how">How it works</a>
+      <a href="./#modes">Modes</a>
+      <a href="docs.html">Docs</a>
+      <a href="guide.html" aria-current="page">Field guide</a>
+      <a href="./#benchmarks">Benchmarks</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+    <a class="gh" href="https://github.com/VikDevarStudio/t-minus">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<header class="guide-head">
+  <div class="wrap">
+    <h1>What t-minus catches, and how to fix it</h1>
+    <p class="lede mt">Twelve classic launch problems in AI-built apps. Each one has the broken code, the fixed code, and the test t-minus runs to prove the fix holds.</p>
+    <p class="muted">The examples are short and written for teaching, so adapt them to your stack. Every check lives in the open in the <a href="https://github.com/VikDevarStudio/t-minus/tree/main/skills/t-minus/references">t-minus checklists</a>. In review mode, t-minus reports these with a suggested fix and changes nothing.</p>
+  </div>
+</header>
+<div class="guide-layout wrap">
+  <aside class="toc">
+    <nav aria-labelledby="toc-title">
+      <h2 id="toc-title">Lessons</h2>
+      <ol>
+<li><a href="#idor"><span class="area">Security</span>Change an ID in the URL, see someone else&#x27;s data</a></li>
+<li><a href="#price"><span class="area">Security</span>Edit the price before you pay</a></li>
+<li><a href="#webhook"><span class="area">Security</span>Fake a payment with one request</a></li>
+<li><a href="#double-tap"><span class="area">Reliability</span>Double-tap Pay, get charged twice</a></li>
+<li><a href="#xss"><span class="area">Security</span>A script hidden in a review</a></li>
+<li><a href="#secret"><span class="area">Security</span>A secret key shipped to every visitor</a></li>
+<li><a href="#rls"><span class="area">Security</span>A database table anyone can read</a></li>
+<li><a href="#reset"><span class="area">Security</span>A password reset link that goes to an attacker</a></li>
+<li><a href="#csv"><span class="area">Security</span>A spreadsheet cell that runs when the admin opens it</a></li>
+<li><a href="#consent"><span class="area">Legal</span>Trackers that load before anyone agreed</a></li>
+<li><a href="#labels"><span class="area">Accessibility</span>A form that only works if you can see it</a></li>
+<li><a href="#errors"><span class="area">UX</span>An error message that only says &quot;Failed&quot;</a></li>
+      </ol>
+    </nav>
+  </aside>
+  <div>
+<article class="lesson" id="idor" aria-labelledby="idor-t">
+  <p class="lesson-meta"><span class="area-tag">Security</span> <span>Attack scenario 2 of 35</span> <span>Lesson 1 of 12</span></p>
+  <h2 id="idor-t">Change an ID in the URL, see someone else&#x27;s data</h2>
+  <p class="story">Your order page loads from <code>/api/orders/1041</code>. Change it to 1040 and the server returns a stranger's order, address and all. The route checks that you're signed in, but never checks that the order is yours.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="idor-bad-c">
+      <figcaption class="code-h" id="idor-bad-c"><span class="lbl-bad">Before: JavaScript (Express)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code>app.get("/api/orders/:id", requireLogin, async (req, res) =&gt; {
+  <mark>const order = await db.orders.findById(req.params.id);</mark>
+  res.json(order);
+});</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="idor-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="idor-good-c">After: JavaScript (Express)</span><button class="copy" type="button" data-copy-target="idor-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="idor-good-src">app.get("/api/orders/:id", requireLogin, async (req, res) =&gt; {
+  const order = await db.orders.findOne({
+    id: req.params.id,
+    <mark>userId: req.user.id, // only the signed-in user's own orders</mark>
+  });
+  if (!order) return res.status(404).json({ error: "Order not found" });
+  res.json(order);
+});</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Signs in as two test users and asks for the first user's order as the second. The fix passes only when that request gets a 404.</p>
+    <p class="mt0"><strong>Where it's checked</strong>security.md, section 2.3</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>audit</code>, <code>quick</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="price" aria-labelledby="price-t">
+  <p class="lesson-meta"><span class="area-tag">Security</span> <span>Attack scenario 4 of 35</span> <span>Lesson 2 of 12</span></p>
+  <h2 id="price-t">Edit the price before you pay</h2>
+  <p class="story">The checkout sends the cart total from the browser, and the server believes it. Anyone with the browser's developer tools can buy a Rp350,000 order for Rp1, or order minus one item for a refund. In the v2.0 benchmark, this exact bug was caught and fixed.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="price-bad-c">
+      <figcaption class="code-h" id="price-bad-c"><span class="lbl-bad">Before: JavaScript (Express)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code>app.post("/api/checkout", requireLogin, async (req, res) =&gt; {
+  <mark>const { items, total } = req.body; // total comes from the browser</mark>
+  const session = await payments.createCheckout({ amount: total, items });
+  res.json({ url: session.url });
+});</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="price-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="price-good-c">After: JavaScript (Express)</span><button class="copy" type="button" data-copy-target="price-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="price-good-src">app.post("/api/checkout", requireLogin, async (req, res) =&gt; {
+  let total = 0;
+  for (const { productId, qty } of req.body.items) {
+    if (!Number.isInteger(qty) || qty &lt; 1 || qty &gt; 50) {
+      return res.status(400).json({ error: "Quantity must be 1 to 50" });
+    }
+    const product = await db.products.findById(productId);
+    if (!product) return res.status(400).json({ error: "Unknown product" });
+    <mark>total += product.price * qty; // price from the database, never the browser</mark>
+  }
+  const session = await payments.createCheckout({ amount: total, items: req.body.items });
+  res.json({ url: session.url });
+});</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Sends a checkout with a changed total, a negative quantity and a zero quantity, and checks the amount the payment provider was asked to charge.</p>
+    <p class="mt0"><strong>Where it's checked</strong>security.md, section 2.6</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>audit</code>, <code>quick</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="webhook" aria-labelledby="webhook-t">
+  <p class="lesson-meta"><span class="area-tag">Security</span> <span>Attack scenario 6 of 35</span> <span>Lesson 3 of 12</span></p>
+  <h2 id="webhook-t">Fake a payment with one request</h2>
+  <p class="story">The payment webhook marks orders as paid, but it never checks that the payment provider sent the request. Anyone who finds the URL can post a made-up "payment completed" event and get the goods. Providers also retry webhooks, so the same real event can arrive twice.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="webhook-bad-c">
+      <figcaption class="code-h" id="webhook-bad-c"><span class="lbl-bad">Before: JavaScript (Express, Stripe)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code>app.post("/webhooks/stripe", express.json(), async (req, res) =&gt; {
+  <mark>const event = req.body; // anyone can send this</mark>
+  if (event.type === "checkout.session.completed") {
+    await markOrderPaid(event.data.object.metadata.orderId);
+  }
+  res.sendStatus(200);
+});</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="webhook-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="webhook-good-c">After: JavaScript (Express, Stripe)</span><button class="copy" type="button" data-copy-target="webhook-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="webhook-good-src">app.post("/webhooks/stripe", express.raw({ type: "application/json" }), async (req, res) =&gt; {
+  let event;
+  try {
+    <mark>event = stripe.webhooks.constructEvent(</mark>
+      <mark>req.body, req.headers["stripe-signature"], process.env.STRIPE_WEBHOOK_SECRET);</mark>
+  } catch {
+    return res.sendStatus(400); // unsigned or wrongly signed
+  }
+  // A unique index on the event id: a retried event is handled once
+  <mark>if (!(await db.webhookEvents.insertIfNew(event.id))) return res.sendStatus(200);</mark>
+  if (event.type === "checkout.session.completed") {
+    const s = event.data.object;
+    await markOrderPaid(s.metadata.orderId, s.amount_total); // checks the amount too
+  }
+  res.sendStatus(200);
+});</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Posts an unsigned event, a wrongly signed one, a correctly signed one three times, and a signed one with the wrong amount. Only one order may be paid, once.</p>
+    <p class="mt0"><strong>Where it's checked</strong>stacks/stripe.md and security.md, section 2.6</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>audit</code>, <code>quick</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="double-tap" aria-labelledby="double-tap-t">
+  <p class="lesson-meta"><span class="area-tag">Reliability</span> <span>Lesson 4 of 12</span></p>
+  <h2 id="double-tap-t">Double-tap Pay, get charged twice</h2>
+  <p class="story">On a slow connection nothing seems to happen, so people tap again. Each tap sends a new order. The fix has two halves: the button stops a second tap while the first is in flight, and the server treats a repeated request with the same key as the same order.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="double-tap-bad-c">
+      <figcaption class="code-h" id="double-tap-bad-c"><span class="lbl-bad">Before: JavaScript (browser)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code>payButton.addEventListener("click", async () =&gt; {
+  <mark>await fetch("/api/orders", { method: "POST", body: JSON.stringify(cart) });</mark>
+  showSuccess();
+});</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="double-tap-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="double-tap-good-c">After: JavaScript (browser)</span><button class="copy" type="button" data-copy-target="double-tap-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="double-tap-good-src">const orderKey = crypto.randomUUID(); // one key per checkout attempt
+
+payButton.addEventListener("click", async () =&gt; {
+  <mark>payButton.disabled = true; // no second tap while this one is in flight</mark>
+  payButton.textContent = "Placing your order";
+  try {
+    const res = await fetch("/api/orders", {
+      method: "POST",
+      <mark>headers: { "Content-Type": "application/json", "Idempotency-Key": orderKey },</mark>
+      body: JSON.stringify(cart),
+    });
+    if (!res.ok) throw new Error("Order failed: " + res.status);
+    showSuccess();
+  } catch {
+    showError("Your order didn't go through. Check your connection and try again.");
+    payButton.disabled = false;
+    payButton.textContent = "Pay";
+  }
+});</code></pre>
+    </figure>
+  </div>
+  <p class="muted">On the server, store the key with the order and return the first order when the same key comes back.</p>
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Double-clicks every submit button while walking the flows, and sends the same order request twice at once to see whether one order or two come out.</p>
+    <p class="mt0"><strong>Where it's checked</strong>security.md, section 2.6, and polish-and-flows.md</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>audit</code>, <code>ux</code></p>
+  </div>
+</article>
+<article class="lesson" id="xss" aria-labelledby="xss-t">
+  <p class="lesson-meta"><span class="area-tag">Security</span> <span>Attack scenario 11 of 35</span> <span>Lesson 5 of 12</span></p>
+  <h2 id="xss-t">A script hidden in a review</h2>
+  <p class="story">A reviewer sets their name to a piece of HTML that runs code. The review list builds its HTML from strings, so the code runs in the browser of everyone who opens the page, with their session.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="xss-bad-c">
+      <figcaption class="code-h" id="xss-bad-c"><span class="lbl-bad">Before: JavaScript (browser)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code><mark>list.innerHTML = reviews.map(r =&gt;</mark>
+  <mark>`&lt;li&gt;&lt;b&gt;${r.name}&lt;/b&gt; ${r.text}&lt;/li&gt;`).join("");</mark></code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="xss-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="xss-good-c">After: JavaScript (browser)</span><button class="copy" type="button" data-copy-target="xss-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="xss-good-src">list.replaceChildren(...reviews.map(r =&gt; {
+  const li = document.createElement("li");
+  const name = document.createElement("b");
+  <mark>name.textContent = r.name;    // text, never markup</mark>
+  <mark>li.append(name, " ", r.text); // strings are added as text</mark>
+  return li;
+}));</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Posts a review whose name and text hold a script, then opens every page that shows reviews, including AI summaries, and checks that nothing runs.</p>
+    <p class="mt0"><strong>Where it's checked</strong>security.md, section 2.5, and ugc.md</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>audit</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="secret" aria-labelledby="secret-t">
+  <p class="lesson-meta"><span class="area-tag">Security</span> <span>Attack scenario 3 of 35</span> <span>Lesson 6 of 12</span></p>
+  <h2 id="secret-t">A secret key shipped to every visitor</h2>
+  <p class="story">Anything with the <code>NEXT_PUBLIC_</code> prefix (or <code>VITE_</code>, <code>EXPO_PUBLIC_</code> and similar) is copied into the JavaScript every visitor downloads. Put the database's secret key there and anyone can read and change every row, skipping row-level security completely.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="secret-bad-c">
+      <figcaption class="code-h" id="secret-bad-c"><span class="lbl-bad">Before: .env</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code>NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+<mark>NEXT_PUBLIC_SUPABASE_SECRET_KEY=sb_secret_...</mark></code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="secret-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="secret-good-c">After: .env</span><button class="copy" type="button" data-copy-target="secret-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="secret-good-src">NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+
+# Server only: no public prefix, and never imported by browser code
+<mark>SUPABASE_SECRET_KEY=sb_secret_...</mark></code></pre>
+    </figure>
+  </div>
+  <p class="muted">Moving the key isn't enough once it has shipped. Rotate it in the provider's dashboard, because old copies are still out there. t-minus gives you the exact steps and asks before rewriting git history.</p>
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Searches the code, the git history and the built JavaScript for secret-looking values. In live mode it searches the deployed bundles too. Publishable keys meant for browsers are fine.</p>
+    <p class="mt0"><strong>Where it's checked</strong>security.md, section 2.1, stacks/supabase.md and stacks/hosting.md</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>audit</code>, <code>quick</code>, <code>live</code></p>
+  </div>
+</article>
+<article class="lesson" id="rls" aria-labelledby="rls-t">
+  <p class="lesson-meta"><span class="area-tag">Security</span> <span>Lesson 7 of 12</span></p>
+  <h2 id="rls-t">A database table anyone can read</h2>
+  <p class="story">Supabase lets the browser talk to the database directly with a public key. That's safe only when row-level security is on and each table has policies. A table created without them is readable by anyone who has the public key, which is everyone.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="rls-bad-c">
+      <figcaption class="code-h" id="rls-bad-c"><span class="lbl-bad">Before: SQL (Supabase)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code>create table notes (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users,
+  body text
+);
+<mark>-- Row-level security never turned on</mark></code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="rls-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="rls-good-c">After: SQL (Supabase)</span><button class="copy" type="button" data-copy-target="rls-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="rls-good-src"><mark>alter table notes enable row level security;</mark>
+
+create policy "Users read their own notes"
+  on notes for select
+  <mark>using ((select auth.uid()) = user_id);</mark>
+
+create policy "Users add their own notes"
+  on notes for insert
+  with check ((select auth.uid()) = user_id);</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Uses the public key to read another user's rows straight through the database's REST API, and tries functions and views that could skip the policies.</p>
+    <p class="mt0"><strong>Where it's checked</strong>stacks/supabase.md and security.md, section 2.4</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>audit</code>, <code>quick</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="reset" aria-labelledby="reset-t">
+  <p class="lesson-meta"><span class="area-tag">Security</span> <span>Attack scenario 27 of 35</span> <span>Lesson 8 of 12</span></p>
+  <h2 id="reset-t">A password reset link that goes to an attacker</h2>
+  <p class="story">The reset email builds its link from the Host header of the request. An attacker asks for a reset of your account with a forged Host. You get a real email from the app, with a link to the attacker's server. One click hands over your reset token.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="reset-bad-c">
+      <figcaption class="code-h" id="reset-bad-c"><span class="lbl-bad">Before: JavaScript (Node)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code><mark>const link = `https://${req.headers.host}/reset?token=${token}`;</mark>
+await mail.send(user.email, "Reset your password", link);</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="reset-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="reset-good-c">After: JavaScript (Node)</span><button class="copy" type="button" data-copy-target="reset-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="reset-good-src">// APP_URL is set per environment, for example https://app.example.com
+<mark>const link = new URL(`/reset?token=${encodeURIComponent(token)}`, process.env.APP_URL);</mark>
+await mail.send(user.email, "Reset your password", link.href);</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Requests a reset with a forged Host header and reads the link in the email that comes out. It must point at the configured address.</p>
+    <p class="mt0"><strong>Where it's checked</strong>security.md, section 2.2</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>audit</code>, <code>redteam</code></p>
+  </div>
+</article>
+<article class="lesson" id="csv" aria-labelledby="csv-t">
+  <p class="lesson-meta"><span class="area-tag">Security</span> <span>Lesson 9 of 12</span></p>
+  <h2 id="csv-t">A spreadsheet cell that runs when the admin opens it</h2>
+  <p class="story">A user types <code>=HYPERLINK(...)</code> or another formula as their name. Months later an admin exports users to CSV and opens it in a spreadsheet, and the formula runs on the admin's computer.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="csv-bad-c">
+      <figcaption class="code-h" id="csv-bad-c"><span class="lbl-bad">Before: JavaScript (Node)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code><mark>const csv = rows.map(r =&gt; [r.name, r.email, r.note].join(",")).join("\n");</mark></code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="csv-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="csv-good-c">After: JavaScript (Node)</span><button class="copy" type="button" data-copy-target="csv-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="csv-good-src">function cell(value) {
+  let v = String(value ?? "");
+  <mark>if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; // a formula becomes plain text</mark>
+  return `"${v.replace(/"/g, '""')}"`;     // quote it, and escape quotes
+}
+const csv = rows.map(r =&gt; [r.name, r.email, r.note].map(cell).join(",")).join("\r\n");</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Saves values starting with =, +, -, @, a tab and a carriage return, exports them, and reads the file back.</p>
+    <p class="mt0"><strong>Where it's checked</strong>security.md, section 2.5</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>audit</code></p>
+  </div>
+</article>
+<article class="lesson" id="consent" aria-labelledby="consent-t">
+  <p class="lesson-meta"><span class="area-tag">Legal</span> <span>Lesson 10 of 12</span></p>
+  <h2 id="consent-t">Trackers that load before anyone agreed</h2>
+  <p class="story">The analytics tag sits in the page head, so it runs the moment the page opens, before the cookie banner has even appeared. In many countries that needs consent first, and the Reject button has to be as easy as Accept.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="consent-bad-c">
+      <figcaption class="code-h" id="consent-bad-c"><span class="lbl-bad">Before: HTML</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code>&lt;head&gt;
+  <mark>&lt;script async src="https://analytics.example/tag.js"&gt;&lt;/script&gt;</mark>
+&lt;/head&gt;</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="consent-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="consent-good-c">After: JavaScript (browser)</span><button class="copy" type="button" data-copy-target="consent-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="consent-good-src">// Nothing loads until the visitor says yes
+function loadAnalytics() {
+  const s = document.createElement("script");
+  s.src = "https://analytics.example/tag.js";
+  s.async = true;
+  document.head.append(s);
+}
+<mark>acceptButton.addEventListener("click", () =&gt; {</mark>
+  <mark>localStorage.setItem("consent", "yes");</mark>
+  <mark>loadAnalytics();</mark>
+<mark>});</mark>
+rejectButton.addEventListener("click", () =&gt; localStorage.setItem("consent", "no"));
+if (localStorage.getItem("consent") === "yes") loadAnalytics();</code></pre>
+    </figure>
+  </div>
+  <p class="muted">It also writes the privacy policy from a map of what the code really collects and shares, marked as a draft for a lawyer.</p>
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Opens the site in a fresh browser and watches the network before touching the banner. No tracker request may leave the page until Accept is pressed.</p>
+    <p class="mt0"><strong>Where it's checked</strong>legal.md, section 4.2</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>audit</code>, <code>quick</code></p>
+  </div>
+</article>
+<article class="lesson" id="labels" aria-labelledby="labels-t">
+  <p class="lesson-meta"><span class="area-tag">Accessibility</span> <span>Lesson 11 of 12</span></p>
+  <h2 id="labels-t">A form that only works if you can see it</h2>
+  <p class="story">The placeholder disappears as soon as you type, a screen reader announces only "edit text", and the error shows up in red with no reason. Some people can't fill it in at all, and the rest have to guess.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="labels-bad-c">
+      <figcaption class="code-h" id="labels-bad-c"><span class="lbl-bad">Before: HTML</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code><mark>&lt;input type="email" placeholder="Email"&gt;</mark>
+<mark>&lt;div class="error red"&gt;Invalid&lt;/div&gt;</mark></code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="labels-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="labels-good-c">After: HTML</span><button class="copy" type="button" data-copy-target="labels-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="labels-good-src"><mark>&lt;label for="email"&gt;Email&lt;/label&gt;</mark>
+&lt;input id="email" name="email" type="email" autocomplete="email"
+       required <mark>aria-describedby="email-error"</mark> aria-invalid="true"&gt;
+&lt;p id="email-error" class="error"&gt;
+  <mark>Enter an email address with an @, like name@example.com.</mark>
+&lt;/p&gt;</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Tabs through every form with the keyboard, checks each field's accessible name and error text, and checks contrast in light and dark mode.</p>
+    <p class="mt0"><strong>Where it's checked</strong>accessibility-and-design.md (WCAG 2.2 AA)</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>ux</code></p>
+  </div>
+</article>
+<article class="lesson" id="errors" aria-labelledby="errors-t">
+  <p class="lesson-meta"><span class="area-tag">UX</span> <span>Lesson 12 of 12</span></p>
+  <h2 id="errors-t">An error message that only says &quot;Failed&quot;</h2>
+  <p class="story">When something goes wrong, people need to know what happened, why, and what to do next. "Failed" gives them none of the three, so they try the same thing again, or leave.</p>
+  <div class="pair">
+    <figure class="code bad mt0" aria-labelledby="errors-bad-c">
+      <figcaption class="code-h" id="errors-bad-c"><span class="lbl-bad">Before: JavaScript (browser)</span></figcaption>
+      <pre tabindex="0" role="group" aria-label="Broken code"><code>} catch (err) {
+  <mark>toast("Failed");</mark>
+}</code></pre>
+    </figure>
+    <figure class="code good mt0" aria-labelledby="errors-good-c">
+      <figcaption class="code-h"><span class="lbl-good" id="errors-good-c">After: JavaScript (browser)</span><button class="copy" type="button" data-copy-target="errors-good-src" aria-label="Copy the fixed code" hidden>Copy</button></figcaption>
+      <pre tabindex="0" role="group" aria-label="Fixed code"><code id="errors-good-src">} catch (err) {
+  if (err.status === 413) {
+    <mark>toast("That photo is over 10 MB. Choose a smaller one or crop it first.");</mark>
+  } else if (!navigator.onLine) {
+    toast("You're offline. Your text is still here. Reconnect and press Post again.");
+  } else {
+    toast("Your review didn't post because the server didn't answer. Try again in a minute.");
+  }
+}</code></pre>
+    </figure>
+  </div>
+  
+  <div class="checks">
+    <p class="mt0"><strong>How t-minus proves the fix</strong>Walks every flow for every role, forces the failures it can (offline, a file that's too big, a server error), and reads each message for what, why and what next.</p>
+    <p class="mt0"><strong>Where it's checked</strong>ux.md and polish-and-flows.md</p>
+    <p class="mt0"><strong>Modes that catch it</strong><code>full</code>, <code>ux</code></p>
+  </div>
+</article>
+    <section class="lesson" aria-labelledby="more-t">
+      <h2 id="more-t">Run it on your own app</h2>
+      <p class="story">These twelve are a small part of what a full run covers: 35 attack scenarios, every user flow for every role, legal pages, store rules, operations and more.</p>
+      <div class="cta mt"><a class="btn" href="./#install">Install t-minus</a><a class="btn ghost" href="./#modes">Pick a mode</a></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>t-minus is open source under the <a href="https://github.com/VikDevarStudio/t-minus/blob/main/LICENSE">MIT license</a>. It's a checklist and helper, not a guarantee.</p>
+    <p><a href="https://github.com/VikDevarStudio/t-minus">Source on GitHub</a> &nbsp; <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md">Changelog</a> &nbsp; <a href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Report a miss</a></p>
+    <p class="foot-note">This site sets no cookies, loads nothing from other sites and aims for WCAG 2.2 AA. Found a barrier? <a href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Tell us on GitHub</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

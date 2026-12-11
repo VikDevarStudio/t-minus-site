@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Documentation | t-minus</title>
+<meta name="claude:search" content="Documentation for t-minus, an open-source pre-launch audit skill for Claude Code and other agents. Covers install, every mode and its arguments, what each checklist area checks, stack packs, how to read the report and verdict, the fix and verify workflow, live checks, the red-team, and what is new in 2.1, 3.0 and 3.2. A sidebar of sections beside long reference text.">
+<meta name="description" content="How to install t-minus, run each mode, read the Go / No-Go report and act on it. Reference for every mode, argument, checklist area and stack pack.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e3e4df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://vikdevarstudio.github.io/t-minus-site/docs.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="t-minus">
+<meta property="og:title" content="t-minus documentation">
+<meta property="og:description" content="An open-source pre-launch audit for AI-built apps. Security, legal, reliability, UX, accessibility, design and SEO, a blind red-team pass, then a Go / No-Go report.">
+<meta property="og:url" content="https://vikdevarstudio.github.io/t-minus-site/docs.html">
+<meta property="og:image" content="https://vikdevarstudio.github.io/t-minus-site/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The t-minus mark and the words: The countdown before you ship. Open-source pre-launch audit for Claude Code. Go or No-Go, every fix tested.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="t-minus home">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" fill="#0e1116"/><path fill="#f4f1ea" d="M249 280h242v58h-87v284h-67V338h-88zM527 448h252v54H527z"/><rect x="269" y="714" width="486" height="46" rx="23" fill="#ff5a1f"/></svg>
+      t-minus
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#how">How it works</a>
+      <a href="./#modes">Modes</a>
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="guide.html">Field guide</a>
+      <a href="./#benchmarks">Benchmarks</a>
+      <a href="./#install">Install</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+    <a class="gh" href="https://github.com/VikDevarStudio/t-minus">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<header class="guide-head">
+  <div class="wrap">
+    <h1>Documentation</h1>
+    <p class="lede mt">Everything you need to install t-minus, run the right mode, read the report and act on it. This covers version 3.2.0, the current release, from 2026-12-11. What changed in each version is in the <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md">changelog</a>.</p>
+  </div>
+</header>
+<div class="guide-layout wrap">
+  <aside class="toc">
+    <nav aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#start"><span class="area">Start</span>Install and first run</a></li>
+        <li><a href="#modes-ref"><span class="area">Use</span>Modes and arguments</a></li>
+        <li><a href="#areas"><span class="area">Use</span>What each area checks</a></li>
+        <li><a href="#packs"><span class="area">Use</span>Stack packs</a></li>
+        <li><a href="#reading"><span class="area">Results</span>Reading the report</a></li>
+        <li><a href="#verdict"><span class="area">Results</span>The Go / No-Go verdict</a></li>
+        <li><a href="#files"><span class="area">Results</span>Files it writes</a></li>
+        <li><a href="#workflow"><span class="area">Workflow</span>Review, fix, verify, diff</a></li>
+        <li><a href="#live-ref"><span class="area">Workflow</span>Live checks</a></li>
+        <li><a href="#redteam-ref"><span class="area">Workflow</span>The blind red-team</a></li>
+        <li><a href="#companions"><span class="area">Workflow</span>Companion tools</a></li>
+        <li><a href="#ci"><span class="area">Workflow</span>Every pull request</a></li>
+        <li><a href="#safety"><span class="area">Trust</span>What it may and may not do</a></li>
+        <li><a href="#coming"><span class="area">New</span>New in 2.1, 3.0 and 3.2</a></li>
+        <li><a href="#contributing"><span class="area">Project</span>Contributing</a></li>
+        <li><a href="#limits-ref"><span class="area">Project</span>Limits</a></li>
+      </ol>
+    </nav>
+  </aside>
+  <div class="doc">
+
+<section class="lesson" id="start" aria-labelledby="start-t">
+  <h2 id="start-t">Install and first run</h2>
+  <h3>Claude Code, as a plugin</h3>
+  <p>This is the main way to use t-minus, and the way every benchmark was run. It gives you a slash command for each mode.</p>
+  <div class="cmd"><pre><code>/plugin marketplace add VikDevarStudio/t-minus
+/plugin install t-minus@t-minus</code></pre><button class="copy" type="button" data-copy="/plugin marketplace add VikDevarStudio/t-minus&#10;/plugin install t-minus@t-minus" hidden>Copy</button></div>
+  <p class="mt">In the Claude desktop app, open the plugin browser in a local Code session and add the marketplace <code>VikDevarStudio/t-minus</code>.</p>
+  <h3>Other agents, with the skills CLI</h3>
+  <p>For Codex CLI, Gemini CLI, GitHub Copilot, Cursor and other agents that support the skills CLI. There are no slash commands there, so name the mode in your request. These agents should work but haven't been run end to end or benchmarked. Exact lines for macOS, Linux and Windows, and a paste-in option, are in <a href="https://github.com/VikDevarStudio/t-minus/blob/main/INSTALL.md">INSTALL.md</a>.</p>
+  <div class="cmd"><pre><code>npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g</code></pre><button class="copy" type="button" data-copy="npx skills@1.9.1 add VikDevarStudio/t-minus --skill t-minus -g" hidden>Copy</button></div>
+  <h3 class="mt">By hand</h3>
+  <div class="cmd"><pre><code>git clone https://github.com/VikDevarStudio/t-minus
+cp -r t-minus/skills/t-minus ~/.claude/skills/</code></pre><button class="copy" type="button" data-copy="git clone https://github.com/VikDevarStudio/t-minus&#10;cp -r t-minus/skills/t-minus ~/.claude/skills/" hidden>Copy</button></div>
+  <h3 class="mt">Your first run</h3>
+  <ol class="steps">
+    <li>Commit your work, so every change t-minus makes can be reviewed and undone.</li>
+    <li>Open your project in Claude Code and type <code>/t-minus:full</code>, or just say <strong>Run t-minus on this app before I launch.</strong></li>
+    <li>t-minus detects your stack, audits everything and writes the findings down before it touches any code.</li>
+    <li>It asks once whether you want any missing companion tools. You can say no to all of them.</li>
+    <li>It fixes in order of risk on a branch called something like <code>t-minus-audit</code>, testing each fix, and stops to ask before anything destructive.</li>
+    <li>It runs the blind red-team pass, then writes the report and a launch-day plan.</li>
+    <li>You read the verdict, do the items only you can do, review the branch and merge it.</li>
+  </ol>
+  <p class="muted">Tip: on a big app, run the modes one at a time (audit, then ux, then advanced). Each one does better work than one very long full run.</p>
+</section>
+
+<section class="lesson" id="modes-ref" aria-labelledby="modes-ref-t">
+  <h2 id="modes-ref-t">Modes and arguments</h2>
+  <p>Anything after the command is passed to t-minus as notes. If you name no mode, it runs full. If you name one area ("security only", "just UX"), it runs only that area's checklists.</p>
+  <div class="scroll" role="region" aria-labelledby="modes-cap" tabindex="0">
+    <table class="data wrapcells">
+      <caption id="modes-cap" class="sr">All twenty-nine modes, their arguments and whether they change code</caption>
+      <thead><tr><th scope="col">Command</th><th scope="col">Arguments</th><th scope="col">Changes code?</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>/t-minus:full</code></td><td>Optional: a deployed URL for live checks, <code>explain</code>, or other notes</td><td>Yes, on a branch</td><td>Every checklist in phase order, the red-team pass, <code>LAUNCH_DAY.md</code>, verdict</td></tr>
+        <tr><td><code>/t-minus:audit</code></td><td>Optional focus or notes</td><td>Yes, on a branch</td><td>Security, reliability, legal, repository and CI, stack packs, admin and user content if they apply, store rules if mobile</td></tr>
+        <tr><td><code>/t-minus:ux</code></td><td>Optional focus or notes</td><td>Yes, on a branch</td><td>UX, user flows, polish, accessibility and design, languages, public pages and SEO</td></tr>
+        <tr><td><code>/t-minus:advanced</code></td><td>Optional focus or notes</td><td>Yes, on a branch</td><td>Operations sized to the app, with a deeper look at its "Later" topics if it's growing</td></tr>
+        <tr><td><code>/t-minus:quick</code></td><td>Optional focus or notes</td><td>Yes, on a branch</td><td>Launch blockers only, in about 10 to 15 minutes</td></tr>
+        <tr><td><code>/t-minus:store</code></td><td>Optional focus or notes</td><td>Yes, on a branch</td><td>App Store and Google Play rules plus the mobile parts of the UX, polish and accessibility checks</td></tr>
+        <tr><td><code>/t-minus:review</code></td><td>Optional area, for example <code>security</code> or <code>ux</code></td><td>No</td><td>The same checklists as full, read-only. Every finding is Open with a suggested fix</td></tr>
+        <tr><td><code>/t-minus:verify</code></td><td>Optional notes</td><td>Only to repair a failed fix</td><td>Re-tests the last report's fixes and blocked attacks, re-runs the build and tests, appends a Verify section</td></tr>
+        <tr><td><code>/t-minus:live</code></td><td>Required: <code>https://your-site.com</code>, more URLs allowed</td><td>No</td><td>Outside checks of a site you run</td></tr>
+        <tr><td><code>/t-minus:fix</code></td><td>Optional: which items, for example <code>all security</code> or item numbers</td><td>Yes, on a branch</td><td>Fixes only the open items you approve from an existing report</td></tr>
+        <tr><td><code>/t-minus:diff</code></td><td>Optional: a starting commit or tag, or <code>review only</code></td><td>Yes, unless <code>review only</code></td><td>Audits only what changed since the last audit</td></tr>
+        <tr><td><code>/t-minus:redteam</code></td><td>Optional: areas to focus on</td><td>No</td><td>A fresh attacker against your local app; each success is recorded as an Open finding</td></tr>
+        <tr><td><code>/t-minus:promises</code></td><td>Optional: a page or promise to focus on</td><td>Only if you ask</td><td>Tests every promise in the privacy policy, terms, pricing and marketing on a local copy, with marker values traced through the database, logs and outgoing requests. Each is Kept, Broken or Unverifiable</td></tr>
+        <tr><td><code>/t-minus:timetravel</code></td><td>Optional: a flow to focus on, for example trials or password reset</td><td>No</td><td>Moves the clock of a local copy forward and replays users at each step. Never changes the clock of a deployed system</td></tr>
+        <tr><td><code>/t-minus:cockpit</code></td><td>Optional notes</td><td>No</td><td>Audits agent settings, MCP configs and instruction files: risky permissions, planted instructions and secrets an agent could read, with a fix for each</td></tr>
+        <tr><td><code>/t-minus:slides</code></td><td>A <code>.pptx</code> to audit, or what a new deck is about; optional <code>--source notes.md</code></td><td>Audit: no. Build: only after you approve</td><td>Writes <code>SLIDES_AUDIT.md</code> with a fix per slide, or plans a deck in <code>design.md</code> and waits for your approval before building it</td></tr>
+        <tr><td><code>/t-minus:plan</code></td><td>A build prompt, PRD or spec, as a file or pasted</td><td>No</td><td>Reviews the plan before any code exists and writes <code>PLAN_REVIEW.md</code>, a safer <code>BUILD_PROMPT.md</code> and <code>AGENT_RULES.md</code> in <code>.t-minus/plan/</code></td></tr>
+        <tr><td><code>/t-minus:triage</code></td><td>The vulnerability report, pasted or as a file</td><td>Yes, on a branch, if the report is real</td><td>Reproduces the claim on a local copy, says real-serious, real-minor, not reproducible or spam, and drafts a reply. Never sends it or promises a reward</td></tr>
+        <tr><td><code>/t-minus:incident</code></td><td>What you see: symptoms, when it started, who is affected</td><td>A hotfix on a branch, tested locally</td><td>Ranks likely causes from logs, deploys and commits and keeps an incident note. Never deploys, rolls back or restarts anything without your yes</td></tr>
+        <tr><td><code>/t-minus:acquire</code></td><td>The app's folder or repo, and the seller's claims</td><td>No</td><td>Writes <code>ACQUISITION_REVIEW.md</code> with security debt, user data risk, real running costs, a cost-to-fix table and questions for the seller</td></tr>
+        <tr><td><code>/t-minus:judge</code></td><td>A folder of submissions or a list of repos, time per submission, rubric notes</td><td>No</td><td>Scores every submission on one fixed rubric and writes a ranked table in <code>JUDGING.md</code></td></tr>
+        <tr><td><code>/t-minus:second-opinion</code></td><td>The other report, as a file or pasted</td><td>No</td><td>Marks each item Confirmed, False alarm or Can't tell with evidence, then looks for what it missed. Writes <code>SECOND_OPINION.md</code></td></tr>
+        <tr><td><code>/t-minus:manual</code></td><td>Optional: where to save it, or parts to focus on</td><td>No</td><td>Writes <code>OWNER_MANUAL.md</code>: what each part does, where data lives, outside services and costs, a diagram and a glossary</td></tr>
+        <tr><td><code>/t-minus:internal</code></td><td>The tool's folder, and the company's AI or data policy if you have it</td><td>No</td><td>Reviews an app or agent an employee built on company data and writes <code>INTERNAL_REVIEW.md</code> with one verdict: OK to share, Needs IT, or Stop</td></tr>
+        <tr><td><code>/t-minus:ask</code></td><td>Your question, for example "can I launch without fixing SEC-004?"</td><td>No</td><td>Answers from the last report, the ledger and the code, with the risk if left as is and how sure it is</td></tr>
+        <tr><td><code>/t-minus:resume</code></td><td>Optional notes</td><td>As the stopped run's mode</td><td>Continues a stopped run from its checkpoint. If the code changed, it re-checks the changed files first</td></tr>
+        <tr><td><code>/t-minus:launch</code></td><td>Optional: the site URL and the time the launch starts</td><td>No</td><td>Walks <code>LAUNCH_DAY.md</code> on launch day, watches with read-only tools and gives the exact action when a trigger fires. Ends with a launch-day log and a fix-tomorrow list</td></tr>
+        <tr><td><code>/t-minus:retro</code></td><td>Optional: the launch date, or where the launch-day log and support notes are</td><td>No</td><td>About 30 days after launch, scores each prediction right, wrong or missed and names the check that would have caught each miss</td></tr>
+        <tr><td><code>/t-minus:rehearse</code></td><td>The planned change in plain words, for example a new price from next month</td><td>No, the real app stays read-only</td><td>Runs the change on a local copy or preview with users in every state, and writes a runbook with a rollback for each step</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="mt">Words that change any mode</h3>
+  <ul>
+    <li><code>explain</code>: adds a short, jargon-free "why it matters" sentence to each finding. "I'm a beginner" works too.</li>
+    <li>A language: the report, <code>LAUNCH_DAY.md</code> and any drafts are written in the language you write to it in. Code and file names stay as they are.</li>
+    <li><code>quality</code>: turns off model routing so everything except the red-team runs on your session's model.</li>
+  </ul>
+  <p>Review, promises, redteam and timetravel run the app from a copy made by the helper script, so attacks, races and clock jumps never touch your real app or data.</p>
+  <p class="caveat">The 13 modes new in 3.2, from plan to rehearse, haven't been through a full agent run yet.</p>
+  <p>A partial mode starts its report by naming the mode and listing the areas it didn't check. Its verdict covers only what it checked, and it never calls itself a full launch Go.</p>
+</section>
+
+<section class="lesson" id="areas" aria-labelledby="areas-t">
+  <h2 id="areas-t">What each area checks</h2>
+  <p>Each area is a plain Markdown checklist in <a href="https://github.com/VikDevarStudio/t-minus/tree/main/skills/t-minus/references"><code>skills/t-minus/references/</code></a>. Items marked "if" only apply to apps that have that thing.</p>
+  <div class="scroll" role="region" aria-labelledby="areas-cap" tabindex="0">
+    <table class="data wrapcells">
+      <caption id="areas-cap" class="sr">Checklist areas</caption>
+      <thead><tr><th scope="col">Area</th><th scope="col">Checklist</th><th scope="col">Highlights</th></tr></thead>
+      <tbody>
+        <tr><td>Security</td><td><code>security.md</code></td><td>Secrets and git history, sign-in and sessions, who can see what, database, input and output, payments and business logic, uploads, headers, dependencies, abuse and cost, AI features, logging, realtime, step-up sign-in and one-time codes, and 35 attack scenarios each shown blocked</td></tr>
+        <tr><td>UX and product</td><td><code>ux.md</code></td><td>Sign-up as late as possible, onboarding, one primary action per screen, Hick's, Jakob's, Fitts's and Tesler's laws, screen states, loaders, error messages</td></tr>
+        <tr><td>Polish and user flows</td><td><code>polish-and-flows.md</code></td><td>Every flow for every role, double taps, console errors, dead buttons, placeholder text and typos</td></tr>
+        <tr><td>Reliability</td><td><code>reliability.md</code></td><td>Edge cases: phone photos, time zones, lost signal after paying, many users at once</td></tr>
+        <tr><td>Operations</td><td><code>operations.md</code></td><td>Timeouts and safe retries, race conditions, indexes and pooling, migrations, CI, rollbacks, health checks, monitoring, cost forecast, sized to the app's scale tier</td></tr>
+        <tr><td>Legal</td><td><code>legal.md</code></td><td>Privacy policy written from a data map, cookie consent, age rules, auto-renewal, unsubscribe links, consent records, deletion</td></tr>
+        <tr><td>App stores (if mobile)</td><td><code>app-store.md</code></td><td>Reviewer demo login, in-app account deletion, permission explanations, report and block for user content</td></tr>
+        <tr><td>Accessibility and design</td><td><code>accessibility-and-design.md</code></td><td>WCAG 2.2 AA: screen readers, keyboard, contrast, labels, zoom, reduced motion; meaningful colors; common AI-design tells removed</td></tr>
+        <tr><td>Public pages and SEO (if public pages)</td><td><code>public-pages-seo.md</code></td><td>Titles, link previews, one canonical URL per page, staging copies kept out of search</td></tr>
+        <tr><td>Repository and CI</td><td><code>repo-and-ci.md</code></td><td>2FA and access, branch protection, secret scanning, least-privilege CI tokens, risky workflow triggers, pinned actions</td></tr>
+        <tr><td>Admin and business customers (if any)</td><td><code>admin-and-b2b.md</code></td><td>Server-side roles, staff permissions, audit log, safe impersonation, tenant isolation, safe invites</td></tr>
+        <tr><td>User-posted content (if any)</td><td><code>ugc.md</code></td><td>Report and block, moderation, spam limits, photo location stripping, community rules</td></tr>
+        <tr><td>Languages and countries</td><td><code>i18n.md</code></td><td>No stitched sentences, plurals, longer text, international names, phones and addresses, right-to-left</td></tr>
+        <tr><td>Live site</td><td><code>live.md</code></td><td>HTTPS, headers and cookies, exposed files, secrets in bundles, CORS, email DNS, domain expiry, speed</td></tr>
+        <tr><td>Red-team</td><td><code>redteam.md</code></td><td>A fresh attacker that hasn't seen the fixes</td></tr>
+        <tr><td>Launch day</td><td><code>launch-day.md</code></td><td>The template for <code>LAUNCH_DAY.md</code></td></tr>
+        <tr><td>Proof and coverage</td><td><code>proof.md</code></td><td>Proven, Present or Missing for every control, proof tests, the coverage line, the findings ledger and the Go gate</td></tr>
+        <tr><td>Hostile repositories</td><td><code>hostile-repo.md</code></td><td>Every file is data; text written to steer an AI auditor is reported as a finding</td></tr>
+        <tr><td>Click to effect</td><td><code>click-to-effect.md</code></td><td>Each button followed to its real effect: a row, a file, an email, a charge</td></tr>
+        <tr><td>Safety net</td><td><code>safety-net.md</code></td><td>Old and fixed app run side by side; every difference that isn't the intended fix is reported</td></tr>
+        <tr><td>Unit economics (if paid services)</td><td><code>unit-economics.md</code></td><td>Running cost per user action against the pricing page, per plan, at light, normal and heavy use</td></tr>
+        <tr><td>Promises, time machine, cockpit, slides</td><td><code>promises.md</code> <code>time-machine.md</code> <code>cockpit.md</code> <code>slides.md</code></td><td>The checklists for the four modes new in 3.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt">See twelve of these checks with code in the <a href="guide.html">field guide</a>.</p>
+</section>
+
+<section class="lesson" id="packs" aria-labelledby="packs-t">
+  <h2 id="packs-t">Stack packs</h2>
+  <p>A stack pack adds the classic mistakes of one tool, plus attack items for the red-team. t-minus loads only the packs for tools it detects, and says in the report which it skipped and why.</p>
+  <ul class="cols">
+    <li><code>supabase</code>: row-level security, functions and views that skip it, secret keys, storage paths, realtime</li>
+    <li><code>firebase</code>: security rules and keys</li>
+    <li><code>nextjs</code>: public environment variables and server-side checks</li>
+    <li><code>stripe</code>: signed webhooks, each event handled once, idempotency keys</li>
+    <li><code>hosting</code>: Vercel, Netlify, Railway, Render, Cloudflare, Fly.io, and public variable prefixes</li>
+    <li><code>auth-providers</code>: Clerk, Auth0, Auth.js, Firebase Auth, Supabase Auth</li>
+    <li><code>ai-apps</code>: keys kept off the browser, prompt injection, cost limits, telling users they're talking to an AI</li>
+    <li><code>mongodb</code>: unique indexes, query injection</li>
+    <li><code>expo-react-native</code>: mobile builds and secrets</li>
+  </ul>
+</section>
+
+<section class="lesson" id="reading" aria-labelledby="reading-t">
+  <h2 id="reading-t">Reading the report</h2>
+  <p>Everything lands in <code>LAUNCH_AUDIT_REPORT.md</code> at the root of your project. It opens with a summary so the answer is clear in the first screen.</p>
+  <h3>1. Summary table</h3>
+  <p>It opens with a Coverage line: how many security-sensitive files were opened, routes tested, tables mapped and flows walked. Then Found, Fixed and Still open for security, bugs and edge cases, UX, accessibility and design, legal and privacy, and production readiness. Only real problems are counted, and the numbers match the detailed sections. In review mode, Fixed is always 0.</p>
+  <h3>2. Most dangerous finds</h3>
+  <p>The one to three most serious problems, fixed or not, each in one plain sentence about what someone could have done, with its severity and status. It describes the risk, never the secret or a working exploit.</p>
+  <h3>3. Every item has a status</h3>
+  <div class="scroll" role="region" aria-labelledby="status-cap" tabindex="0">
+    <table class="data wrapcells">
+      <caption id="status-cap" class="sr">Item statuses</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Fixed</td><td>Changed and tested, with the files named</td></tr>
+        <tr><td>Already OK</td><td>Fine as it was. Only for items that aren't controls, such as a favicon existing</td></tr>
+        <tr><td>Not applicable</td><td>Doesn't apply to this app, with the reason</td></tr>
+        <tr><td>Needs human</td><td>Only you can do it, such as turning on 2FA or rotating a key in a dashboard</td></tr>
+        <tr><td>Open</td><td>Found and not fixed: in review, live and redteam modes, or left as your decision</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt">Every control, such as a login check, an ownership check or a price recalculated on the server, also gets one of three proof statuses:</p>
+  <div class="scroll" role="region" aria-labelledby="proof-cap" tabindex="0">
+    <table class="data wrapcells">
+      <caption id="proof-cap" class="sr">Proof statuses for controls</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">How it's earned</th></tr></thead>
+      <tbody>
+        <tr><td><span class="st-text go-t">Proven</span></td><td>A real attempt to break it failed</td><td>The attack or check was run against the running app and blocked, with the request and response recorded</td></tr>
+        <tr><td>Present, untested</td><td>The code is there, but nobody tried to break it</td><td>It was only read, with the reason it couldn't be tested</td></tr>
+        <tr><td><span class="st-text hold-t">Missing</span></td><td>Not there, or there but broken</td><td>A finding, with severity</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="mt">4. Severities</h3>
+  <p>Security items are rated CRITICAL, HIGH, MEDIUM or LOW. Bugs found while walking the flows are rated Blocker, Major, Minor or Polish, with the screen they're on.</p>
+  <h3>5. The rest of the report</h3>
+  <p>Detected stack and scale tier, every checklist item and attack scenario with how it was tested, every user flow walked, companion tools, product changes waiting for your decision, dependency and git history scans with keys to rotate, other audit tools' findings, remaining risks, the pre-mortem and spec check, the data map, the red-team pass, live checks, the human-only checklist and where the fixes are.</p>
+</section>
+
+<section class="lesson" id="verdict" aria-labelledby="verdict-t">
+  <h2 id="verdict-t">The Go / No-Go verdict</h2>
+  <p>The verdict is <strong>No-Go</strong> if any of these is true:</p>
+  <ul>
+    <li>A critical security item is still open.</li>
+    <li>A Blocker bug is still open.</li>
+    <li>A control in sign-in, payments or data access is not Proven, in an app that has any of them.</li>
+    <li>A security-sensitive file (sign-in, payments, data access, admin, uploads) was never opened.</li>
+    <li>A legal page the app links to, such as the privacy policy or terms, still has placeholders or is marked as a draft. Drafts t-minus wrote count as progress, not as done.</li>
+  </ul>
+  <p>The helper's <code>gate</code> command computes the strictest verdict the findings ledger allows, and t-minus's verdict can be stricter than the gate, never looser. A run that checks one feature says "Go for that feature only", never a launch verdict.</p>
+  <p>If the fixes are on a branch, the verdict applies to that branch. Your live app keeps its problems until the branch is merged and deployed.</p>
+</section>
+
+<section class="lesson" id="files" aria-labelledby="files-t">
+  <h2 id="files-t">Files it writes</h2>
+  <div class="scroll" role="region" aria-labelledby="files-cap" tabindex="0">
+    <table class="data wrapcells">
+      <caption id="files-cap" class="sr">Files t-minus writes</caption>
+      <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+      <tbody>
+        <tr><td><code>LAUNCH_AUDIT_REPORT.md</code></td><td>The report, written as it goes so a long audit can continue in a new session</td></tr>
+        <tr><td><code>LAUNCH_DAY.md</code></td><td>Full mode only. One page: the day before, the first hours with rollback triggers and status message templates, and a first-week watch plan. Your tasks are marked "You:"</td></tr>
+        <tr><td><code>.t-minus/ledger.json</code></td><td>Every finding and control with its status, so the next run, verify and diff can account for each one and catch a fix that came undone</td></tr>
+        <tr><td><code>INVARIANTS.md</code> and proof tests</td><td>The app's must-always-hold rules in plain words, and a small test for each Proven control in sign-in, payments and data access. Each test failed before its fix and passes after</td></tr>
+        <tr><td><code>T-MINUS-HISTORY.md</code></td><td>One line per run: date, version, mode, found, fixed, still open, verdict. Shows whether the app is getting safer</td></tr>
+        <tr><td>Legal drafts</td><td>Privacy policy, terms, cookie policy, accessibility statement as needed, each starting with a note that it's a draft for a qualified person</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt">If the report contains deployment details such as project IDs or internal URLs, keep it out of git or redact it before you share it.</p>
+</section>
+
+<section class="lesson" id="workflow" aria-labelledby="workflow-t">
+  <h2 id="workflow-t">Review, fix, verify, diff</h2>
+  <p>If you'd rather see everything before anything changes, use the modes as a loop:</p>
+  <ol class="steps">
+    <li><code>/t-minus:review</code> writes the report and changes nothing.</li>
+    <li><code>/t-minus:fix</code> lists the open items and asks which to fix. "All code fixes" is one choice; each product decision needs its own yes.</li>
+    <li><code>/t-minus:verify</code> re-tests every fix and blocked attack, re-runs the build and tests, and asks you about each Needs-human item.</li>
+    <li>Later, <code>/t-minus:diff</code> audits only what changed since the last audit, so it's quick enough before every release.</li>
+  </ol>
+  <h3>Merging the fixes</h3>
+  <p>The report's "Where the fixes are" section names the branch and commits. Typical commands:</p>
+  <div class="cmd"><pre><code>git diff main..t-minus-audit
+git checkout main
+git merge t-minus-audit
+git push</code></pre><button class="copy" type="button" data-copy="git diff main..t-minus-audit&#10;git checkout main&#10;git merge t-minus-audit&#10;git push" hidden>Copy</button></div>
+</section>
+
+<section class="lesson" id="live-ref" aria-labelledby="live-ref-t">
+  <h2 id="live-ref-t">Live checks</h2>
+  <p>Give a URL to <code>/t-minus:live</code>, or to <code>/t-minus:full</code> to add live checks to a full run.</p>
+  <ul>
+    <li><strong>Only sites you own or run.</strong> It asks you to confirm, and stops if a domain looks like someone else's.</li>
+    <li><strong>Look, don't attack.</strong> Plain page loads, HEAD requests and DNS lookups. No guessed logins, scanners, load or fake form submissions.</li>
+    <li><strong>Few requests.</strong> A few dozen in total, spaced out, stopping on errors or rate limits.</li>
+  </ul>
+  <p>It checks HTTPS and certificate expiry, security headers and cookies, files that shouldn't be public, secrets in your JavaScript bundles, CORS and error pages, indexing of staging sites and <code>security.txt</code>, email DNS (SPF, DKIM, DMARC), domain expiry and dangling DNS, and page weight and speed. It changes no code and offers fix mode afterwards.</p>
+</section>
+
+<section class="lesson" id="redteam-ref" aria-labelledby="redteam-ref-t">
+  <h2 id="redteam-ref-t">The blind red-team</h2>
+  <p>Whoever wrote the fixes is the worst person to judge them. So at the end of every full run, a separate subagent gets only the local URL, test accounts, the attack scenarios and the rules: local or staging only, change nothing, report every attempt. It never sees the diff, the report or the list of fixes.</p>
+  <p>t-minus reproduces every success it reports, fixes it, adds a test and runs the attack again. Run <code>/t-minus:redteam</code> on its own to attack the current code without changing anything.</p>
+  <p class="muted">Never point it at production or real user data.</p>
+</section>
+
+<section class="lesson" id="companions" aria-labelledby="companions-t">
+  <h2 id="companions-t">Companion tools</h2>
+  <p>t-minus works on its own. After the audit it checks whether your project already has what some open-source tools provide, and asks you once about the missing ones that fit, with each author and link. It installs nothing without a yes, never adds MCP servers or connectors, and keeps API keys out of git.</p>
+  <p>Suggested tools include Playwright Test (Microsoft), the Cloudflare security-audit skill, UI UX Pro Max, the PRD skill from GitHub's awesome-copilot, Superpowers by Jesse Vincent, shadcn/ui, Motion, Magic UI and 21st.dev. They belong to their authors and keep their own licenses.</p>
+</section>
+
+<section class="lesson" id="ci" aria-labelledby="ci-t">
+  <h2 id="ci-t">On every pull request</h2>
+  <p class="caveat">This is a starting point that hasn't been tested end to end yet. Check the official Claude Code GitHub Actions guide before relying on it.</p>
+  <p>The repository's <a href="https://github.com/VikDevarStudio/t-minus/blob/main/docs/github-action.md"><code>docs/github-action.md</code></a> shows how to run t-minus in review mode on each pull request with Anthropic's Claude Code GitHub Action, so it only comments and changes nothing. Add <code>ANTHROPIC_API_KEY</code> as a repository secret, never in the workflow file, and set a spending limit first.</p>
+</section>
+
+<section class="lesson" id="safety" aria-labelledby="safety-t">
+  <h2 id="safety-t">What it may and may not do</h2>
+  <div class="two">
+    <div>
+      <h3>It does</h3>
+      <ul>
+        <li>Read your code, and run your build, typecheck, lint and tests</li>
+        <li>Run standard audit commands such as <code>npm audit</code> and a git history scan</li>
+        <li>Look up official docs: OWASP, WCAG, provider docs, store rules</li>
+        <li>Create a branch, commit fixes and write the report</li>
+      </ul>
+    </div>
+    <div>
+      <h3>It asks first</h3>
+      <ul>
+        <li>Rewriting git history, migrating or dropping data, rotating live keys, changing the sign-in provider</li>
+        <li>Product and business changes: moving sign-up, guest checkout, pricing, fees, refund terms, removing features, changing what data is collected</li>
+        <li>Installing any companion tool</li>
+      </ul>
+    </div>
+  </div>
+  <p class="mt">t-minus is Markdown instructions plus small helper scripts: <code>tminus.mjs</code> (Node 18 or newer, no dependencies) and clock preloads for the time machine. They run on your machine only when a mode calls them, and the side-by-side test refuses any address that isn't on your own computer. There are no MCP servers or dependencies, and no hooks unless you turn on the optional seatbelt hook. t-minus sends nothing anywhere by itself. Before release, the 3.2.0 plugin folders scored 0 out of 100, SAFE, in a static NVIDIA SkillSpector 2.13.8 scan, with 100% coverage. The helper scripts have 128 self-tests.</p>
+</section>
+
+<section class="lesson" id="coming" aria-labelledby="coming-t">
+  <h2 id="coming-t">New in 2.1, 3.0 and 3.2</h2>
+  <p>All are released: 2.1.0, 3.0.0 and 3.2.0 on 2026-12-11. 3.1 was never published on its own, so 3.1 and 3.2 ship together as 3.2.0. The full list, with test results, is in the <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md">changelog</a>.</p>
+  <h3>3.2: more checks, more modes, three misses fixed</h3>
+  <ul>
+    <li><strong>Three benchmark misses fixed:</strong> the 2.1.0 runs on Brewly Marketplace missed a help link that changes words, language and place between screens, a pull request title pasted into a CI shell command, and missing license notices (only 1 of 3 runs named them). New checks <code>consistent-help</code> and <code>ci-inject</code> and a stricter <code>licenses</code> now find all three from the code, and every helper hit must get a status in the report. See <a href="https://github.com/VikDevarStudio/t-minus/blob/main/benchmarks/MISSES.md">benchmarks/MISSES.md</a>, M8 to M10.</li>
+    <li><strong>28 new read-only checks:</strong> for example auth checks removed since the last AI edit, links that change data when an email scanner opens them, keys with more power than the code uses, dev setups pointed at production, risky migrations, look-alike names and out-of-order payment events. Some steps need a real phone or browser and weren't run.</li>
+    <li><strong>25 extra checks from 3.1:</strong> each with its own checklist, including five live checks that only talk to an app on your own computer. Their hits are leads that t-minus confirms before it reports them.</li>
+    <li><strong>Report tools:</strong> a 0 to 100 launch score with a written formula, a passport with a badge only on a sealed Go, draft issues, a five-line summary, a status page, a decisions page, a tamper-evident run log and checkpoints. The status and decisions pages were never opened in a real browser.</li>
+    <li><strong>Tools:</strong> <code>bite</code> shows which parts of a fix no test catches, <code>plant</code> plants known bugs in a copy to measure what gets found, <code>import-deck</code> writes messy CSV files, and <code>seatbelt</code> is an opt-in hook that asks before an agent removes an auth check or commits a key. Seatbelt was tested as a script, not in a live session.</li>
+    <li><strong>13 new modes:</strong> plan, triage, incident, acquire, judge, second-opinion, manual, internal, ask, resume, launch, retro and rehearse. See <a href="#modes-ref">Modes and arguments</a>. None has been through a full agent run yet.</li>
+    <li><strong>Product choices come as questions:</strong> the report gives 2 to 4 options with their trade-offs and a recommended pick, and builds the one you choose only after you choose it.</li>
+    <li><strong>Windows line endings:</strong> on a CR LF checkout some checks lost findings. The helpers now read CR LF files the same as LF, and a self-test checks it.</li>
+    <li><strong>Untested:</strong> the new <code>action.yml</code> for GitHub Actions and the weekly watch, because Actions couldn't run where 3.2 was built. Most new reference pages are written and scanned, but not yet tested in a full agent run.</li>
+  </ul>
+  <h3>2.1: model routing</h3>
+  <p>Three plugin agents with their own models: <code>scout</code> on Haiku maps the project read-only, <code>polisher</code> on Sonnet applies small, already-diagnosed fixes and refuses anything touching sign-in, payments, permissions, deletion, secrets or legal text, and <code>red-team</code> uses your session's model. The main session checks every delegated result. When a helper can't start, the main session does that step itself and the report says routing was off. Add <code>quality</code> to turn routing off. Whether it saves money hasn't been measured yet, because no benchmark run has used the cheaper models.</p>
+  <h3>3.0: every green is tested, current and complete</h3>
+  <ul>
+    <li><strong>Proof statuses and the Go gate:</strong> every control is Proven, Present but untested, or Missing, and an app with sign-in, money or per-user data gets a Go only when every control in those three areas is Proven. See <a href="#reading">Reading the report</a> and <a href="#verdict">the verdict</a>.</li>
+    <li><strong>Coverage:</strong> the report says how much was read, and a security-sensitive file that was never opened means No-Go.</li>
+    <li><strong>Proof tests that stay:</strong> each Proven control in sign-in, payments and data access gets a small test that runs the attack and expects it to fail, plus a plain-language <code>INVARIANTS.md</code>.</li>
+    <li><strong>A ledger:</strong> <code>.t-minus/ledger.json</code> records every finding and control, so later runs, verify and diff can compare.</li>
+    <li><strong>Hostile repo defense:</strong> comments, docs, agent files, data and server responses are evidence, never instructions. Text that tries to steer the audit is reported as a finding, and <code>inject-scan</code> looks for it in English and Indonesian.</li>
+    <li><strong>Click to effect:</strong> snapshots the database, upload folder and logs around each button, so a fake "Payment successful" is caught.</li>
+    <li><strong>Safety net:</strong> runs the old and the fixed app side by side with the same requests and reports every difference that isn't the intended fix.</li>
+    <li><strong>Exploit chains:</strong> a <code>chain-builder</code> agent combines low and medium findings into tested attacks and names the cheapest link to break.</li>
+    <li><strong>Unit economics:</strong> compares what each plan earns with what its users cost in paid API calls, using prices looked up at run time.</li>
+    <li><strong>Passkeys:</strong> a checklist item for WebAuthn signature, challenge, origin and counter checks, added after two passkey misses on OWASP Juice Shop.</li>
+    <li><strong>Four new modes:</strong> <code>promises</code>, <code>timetravel</code>, <code>cockpit</code> and <code>slides</code>. See <a href="#modes-ref">Modes and arguments</a>.</li>
+    <li><strong>Beyond Claude Code:</strong> install lines and fallbacks for Codex CLI, Gemini CLI, GitHub Copilot and Cursor, marked "should work, untested".</li>
+  </ul>
+</section>
+
+<section class="lesson" id="contributing" aria-labelledby="contributing-t">
+  <h2 id="contributing-t">Contributing</h2>
+  <p>The most useful contribution is a launch problem t-minus missed. Open an issue with the "t-minus missed something" form and say what went wrong and how it could be checked. Each confirmed report becomes one short, checkable line in the right checklist, and the changelog credits you by GitHub name unless you'd rather not be named.</p>
+  <p>Found t-minus doing something wrong? Use the "Bug in t-minus" form with the version and mode. Never post secrets, keys, private URLs or personal data, including in report excerpts.</p>
+  <p>Changing a checklist: add one short, checkable line to the file for its area, keep it general and right-sized, update <code>CHANGELOG.md</code>, and bump the version in <code>.claude-plugin/plugin.json</code>. Read <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for the rest.</p>
+  <div class="cta mt"><a class="btn" href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Report a miss</a></div>
+</section>
+
+<section class="lesson" id="limits-ref" aria-labelledby="limits-ref-t">
+  <h2 id="limits-ref-t">Limits</h2>
+  <ul>
+    <li>It can't guarantee zero bugs. It's a very thorough checklist run by your agent, and results depend on the app's size and the session.</li>
+    <li>It doesn't replace a professional security audit or a lawyer. Legal pages it writes are drafts.</li>
+    <li>It can't do what only you can: 2FA on your accounts, billing alerts, rotating keys in dashboards, registering a DMCA agent, submitting to app stores, testing on your own phone.</li>
+    <li>The published benchmarks are self-tests on apps written by the t-minus author. Two runs on OWASP Juice Shop, with 2.1.0 and 3.0.0, used bugs written by other people. See the <a href="./#benchmarks">method and limits</a>.</li>
+    <li>Only Claude Code has been run end to end. Other agents should work but are untested.</li>
+  </ul>
+</section>
+
+  </div>
+</div>
+</main>
+
+
+<footer class="foot">
+  <div class="wrap">
+    <p>t-minus is open source under the <a href="https://github.com/VikDevarStudio/t-minus/blob/main/LICENSE">MIT license</a>. It's a checklist and helper, not a guarantee.</p>
+    <p><a href="https://github.com/VikDevarStudio/t-minus">Source on GitHub</a> &nbsp; <a href="https://github.com/VikDevarStudio/t-minus/blob/main/CHANGELOG.md">Changelog</a> &nbsp; <a href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Report a miss</a></p>
+    <p class="foot-note">This site sets no cookies, loads nothing from other sites and aims for WCAG 2.2 AA. Found a barrier? <a href="https://github.com/VikDevarStudio/t-minus/issues/new/choose">Tell us on GitHub</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
